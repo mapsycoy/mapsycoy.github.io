@@ -14,6 +14,8 @@ test('page bounds and bounded navigation',()=>{
 for(const route of ['','ko/','en/']) test(`${route||'default'} hub order, independent 8-post limits and no-JS links`,async()=>{
  const doc=parse(await readFile(new URL(`../dist/${route}blog/index.html`,import.meta.url),'utf8'));
  const cards=find(doc,n=>attr(n,'class')==='series-card');
+ assert.equal(find(doc,n=>['data-series-controls','data-series-previous','data-series-next'].some(a=>attr(n,a)!==undefined)).length,0);
+ assert.equal(find(doc,n=>attr(n,'data-series-track')!==undefined).length,1);
  const numbers=cards.map(card=>Number(find(card,n=>attr(n,'class')==='series-card-kicker')[0].childNodes[0].value.match(/\d+/)[0]));
  assert.deepEqual(numbers,[3,1]);
  const lists=find(doc,n=>n.tagName==='blog-hub-list');

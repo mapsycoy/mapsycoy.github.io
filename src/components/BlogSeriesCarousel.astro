@@ -14,14 +14,6 @@ const isKo = lang === "ko";
 ---
 
 <blog-series-carousel class="series-carousel" aria-label={isKo ? "시리즈" : "Series"}>
-  <div class="series-carousel-controls" data-series-controls hidden>
-    <button type="button" data-series-previous aria-label={isKo ? "이전 시리즈" : "Previous series"} disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-    </button>
-    <button type="button" data-series-next aria-label={isKo ? "다음 시리즈" : "Next series"}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-    </button>
-  </div>
   <div class="series-carousel-track" data-series-track>
     {groups.map((group) => (
       <button
@@ -85,12 +77,6 @@ const isKo = lang === "ko";
 
 <style>
   .series-carousel { display: block; min-width: 0; }
-  .series-carousel-controls { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px; }
-  .series-carousel-controls[hidden] { display: none; }
-  .series-carousel-controls button { display: grid; place-items: center; width: 40px; height: 36px; padding: 0; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
-  .series-carousel-controls button:disabled { opacity: 0.3; cursor: default; }
-  .series-carousel-controls button:not(:disabled):hover { border-color: var(--accent); background: var(--soft); }
-  .series-carousel-controls svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
   .series-carousel-track { position: relative; display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 0; }
   .series-carousel-track::-webkit-scrollbar { display: none; }
   .series-card { display: flex; flex-direction: column; flex: 0 0 calc((100% - 16px) / 2); min-width: 0; min-height: 280px; padding: 20px 22px 15px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; scroll-snap-align: start; scroll-margin-top: 150px; transition: background-color 160ms ease, border-color 160ms ease; }
@@ -134,7 +120,6 @@ const isKo = lang === "ko";
     .series-card { flex-basis: calc((100% - 32px) / 3); }
   }
   @media (max-width: 680px) {
-    .series-carousel-controls button { width: 44px; height: 44px; }
     .series-carousel-track { gap: 12px; }
     .series-card { flex-basis: calc(100% - 28px); min-height: 285px; padding: 17px 18px 12px; }
     .series-card-title { font-size: 1.22rem; }
@@ -156,30 +141,14 @@ const isKo = lang === "ko";
     connectedCallback() {
       this.cleanup?.();
       const track = this.querySelector<HTMLElement>("[data-series-track]");
-      const controls = this.querySelector<HTMLElement>("[data-series-controls]");
-      const previous = this.querySelector<HTMLButtonElement>("[data-series-previous]");
-      const next = this.querySelector<HTMLButtonElement>("[data-series-next]");
       const cards = Array.from(this.querySelectorAll<HTMLButtonElement>("[data-series-open]"));
       const panels = Array.from(this.querySelectorAll<HTMLDialogElement>("[data-series-panel]"));
-      if (!track || !controls || !previous || !next) return;
+      if (!track) return;
       const controller = new AbortController();
       const options = { signal: controller.signal };
       const panelFor = (card: HTMLButtonElement) => panels.find((panel) => panel.id === card.dataset.seriesOpen);
       const cardFor = (panel: HTMLDialogElement) => cards.find((card) => card.dataset.seriesOpen === panel.id);
       const scrollBehavior = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" as const : "smooth" as const;
-      const updateControls = () => {
-        const overflow = track.scrollWidth - track.clientWidth;
-        controls.hidden = overflow <= 2;
-        previous.disabled = track.scrollLeft <= 2;
-        next.disabled = track.scrollLeft >= overflow - 2;
-      };
-      const move = (direction: number) => {
-        const first = cards[0];
-        if (!first) return;
-        const step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
-        const target = (Math.round(track.scrollLeft / step) + direction) * step;
-        track.scrollTo({ left: target, behavior: scrollBehavior() });
-      };
       const closePanel = async (panel: HTMLDialogElement) => {
         if (!panel.open || panel.hasAttribute("data-closing")) return;
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -218,13 +187,9 @@ const isKo = lang === "ko";
         } else {
           panels.filter((panel) => panel.open).forEach((panel) => { void closePanel(panel); });
         }
-        updateControls();
       };
 
       cards.forEach((card) => card.addEventListener("click", () => openPanel(card), options));
-      previous.addEventListener("click", () => move(-1), options);
-      next.addEventListener("click", () => move(1), options);
-      track.addEventListener("scroll", updateControls, { ...options, passive: true });
       track.addEventListener("keydown", (event) => {
         if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
         const index = cards.indexOf(document.activeElement as HTMLButtonElement);
@@ -254,11 +219,7 @@ const isKo = lang === "ko";
       });
       window.addEventListener("hashchange", openLinkedSeries, options);
       window.addEventListener("pageshow", openLinkedSeries, options);
-      const observer = new ResizeObserver(updateControls);
-      observer.observe(track);
-      cards.forEach((card) => observer.observe(card));
-      document.fonts.ready.then(() => { if (!controller.signal.aborted) updateControls(); });
-      this.cleanup = () => { controller.abort(); observer.disconnect(); };
+      this.cleanup = () => controller.abort();
       openLinkedSeries();
     }
 
