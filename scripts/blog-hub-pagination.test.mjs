@@ -15,7 +15,7 @@ for(const route of ['','ko/','en/']) test(`${route||'default'} hub order, indepe
  const doc=parse(await readFile(new URL(`../dist/${route}blog/index.html`,import.meta.url),'utf8'));
  const cards=find(doc,n=>attr(n,'class')==='series-card');
  const numbers=cards.map(card=>Number(find(card,n=>attr(n,'class')==='series-card-kicker')[0].childNodes[0].value.match(/\d+/)[0]));
- assert.ok(numbers.length>=3); assert.deepEqual(numbers,[...numbers].sort((a,b)=>b-a));
+ assert.deepEqual(numbers,[3,1]);
  const lists=find(doc,n=>n.tagName==='blog-hub-list');
  assert.equal(lists.length,2);
  assert.deepEqual(lists.map(n=>attr(n,'data-page-param')),['writingPage','newsPage']);

@@ -15,22 +15,6 @@
       "en": "This series explores how AI can support children in making meaning while preserving their imagination and agency."
     }
   },
-  "communicating-intent": {
-    "number": 2,
-    "status": "active",
-    "label": {
-      "ko": "협업 개선",
-      "en": "Improving Collaboration"
-    },
-    "title": {
-      "ko": "AI로 더 잘 협업할 수 있을까?",
-      "en": "Can AI Help Us Collaborate Better?"
-    },
-    "description": {
-      "ko": "의도를 나누고 업무를 조율하는 과정에서, AI가 협업을 돕기 위한 조건을 살펴봅니다.",
-      "en": "This series explores the conditions under which AI can help us collaborate as we share intentions and coordinate work."
-    }
-  },
   "ip-inheritance": {
     "number": 3,
     "status": "active",
