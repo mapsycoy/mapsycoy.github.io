@@ -17,7 +17,7 @@ for(const route of ['','ko/','en/']) test(`${route||'default'} hub order, indepe
  assert.equal(find(doc,n=>['data-series-controls','data-series-previous','data-series-next'].some(a=>attr(n,a)!==undefined)).length,0);
  assert.equal(find(doc,n=>attr(n,'data-series-track')!==undefined).length,1);
  const numbers=cards.map(card=>Number(find(card,n=>attr(n,'class')==='series-card-kicker')[0].childNodes[0].value.match(/\d+/)[0]));
- assert.deepEqual(numbers,[3,1]);
+ assert.deepEqual(numbers,[2,1]);
  const lists=find(doc,n=>n.tagName==='blog-hub-list');
  assert.equal(lists.length,2);
  assert.deepEqual(lists.map(n=>attr(n,'data-page-param')),['writingPage','newsPage']);
