@@ -8,9 +8,6 @@ workType: independent
 artistOrRole:
   ko: 제작자
   en: Maker
-cardRole:
-  ko: "파도를 모티브로 한 가상 리듬 게임 영상 제작"
-  en: "Created a video concept for a wave-inspired rhythm game"
 venue:
   ko: 논스케일드 갤러리, 서울
   en: NONSCALED Gallery, Seoul

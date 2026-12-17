@@ -8,9 +8,6 @@ workType: collaborative
 artistOrRole:
   ko: 마티스 파트 전담 디자이너
   en: Design Lead for Henri Matisse part
-cardRole:
-  ko: "앙리 마티스 파트 디자인 리드"
-  en: "Design lead for the Henri Matisse segment"
 venue:
   ko: 세종문화회관
   en: Sejong Center for the Performing Arts

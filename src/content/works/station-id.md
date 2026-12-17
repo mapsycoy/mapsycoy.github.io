@@ -8,9 +8,6 @@ workType: independent
 artistOrRole:
   ko: 제작자
   en: Maker
-cardRole:
-  ko: "아크릴 원화를 그려 프레임 단위로 스캔·영상 제작"
-  en: "Painted and scanned acrylic artwork frame by frame for the video"
 venue:
   ko: 국민대 조형대
   en: KMU Design

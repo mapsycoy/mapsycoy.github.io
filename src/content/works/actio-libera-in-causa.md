@@ -8,9 +8,6 @@ workType: independent
 artistOrRole:
   ko: 제작자
   en: Maker
-cardRole:
-  ko: "종이에 펜으로 그린 원화를 스캔해 영상 제작"
-  en: "Made the film from scanned pen drawings"
 venue:
   ko: 국민대 조형대
   en: KMU Design

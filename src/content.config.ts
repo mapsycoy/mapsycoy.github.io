@@ -98,7 +98,6 @@ const works = defineCollection({
     status: statusSchema,
     workType: workTypeSchema,
     artistOrRole: localizedTextSchema.optional(),
-    cardRole: localizedTextSchema.optional(),
     venue: localizedTextSchema.optional(),
     locationMap: z.string().optional(),
     summary: localizedTextSchema.optional(),

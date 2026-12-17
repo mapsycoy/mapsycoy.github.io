@@ -8,9 +8,6 @@ workType: collaborative
 artistOrRole:
   ko: 모션 디자이너
   en: Motion Designer
-cardRole:
-  ko: "이중섭 파트 영상 3편의 모션 작업"
-  en: "Motion design for three films in the Lee Jung-seop segment"
 venue:
   ko: 세종문화회관
   en: Sejong Center for the Performing Arts

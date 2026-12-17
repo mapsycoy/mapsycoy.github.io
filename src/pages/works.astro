@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import WorkCardDetails from "../components/WorkCardDetails.astro";
 import { getWorks, type WorkItem } from "../data/works";
 import { defaultLanguage, localize, type Language } from "../utils/i18n";
 
@@ -65,7 +64,7 @@ const workSections = [
           <div class="works-grid">
             {section.works.map((work) => (
               <article class="work-card" data-work-card data-tags={getTagText(work)}>
-                <a class="work-card-link" href={`/works/${work.id}/`} aria-label={`Open ${localize(work.data.title, lang)} project detail`} aria-describedby={`work-role-${work.id}`}>
+                <a class="work-card-link" href={`/works/${work.id}/`} aria-label={`Open ${localize(work.data.title, lang)} project detail`}>
                   <div class="work-media" aria-label={`${localize(work.data.title, lang)} media preview`}>
                     {work.data.thumbnail ? (
                       <img src={work.data.thumbnail} alt={`${localize(work.data.title, lang)} project thumbnail`} loading="lazy" />
@@ -75,7 +74,16 @@ const workSections = [
                     )}
                   </div>
 
-                  <WorkCardDetails work={work} lang={lang} />
+                  <div class="work-card-body">
+                    <div class="work-card-heading">
+                      <h2>{localize(work.data.title, lang)}</h2>
+                      <span>{work.data.year}</span>
+                    </div>
+
+                    <ul class="work-tags" aria-label={`${localize(work.data.title, lang)} tags`}>
+                      {getTags(work).map((tag) => <li>{tag}</li>)}
+                    </ul>
+                  </div>
                 </a>
               </article>
             ))}
