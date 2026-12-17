@@ -12,7 +12,7 @@
   },
   "education": [
     {
-      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@74849b94e64ad3decb8228cf26d472a27ae7da2d/uploads/cv/cv-logo-yonsei.svg",
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@c0ff02667a3a30cd4e31e9df8abc5e728451b766/uploads/cv/cv-logo-yonsei-monochrome.svg",
       "institution": {
         "ko": "연세대학교 커뮤니케이션대학원",
         "en": "Yonsei University, Grad School of Communication & Arts"
@@ -67,7 +67,7 @@
         }
       },
       {
-        "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-snue.webp",
+        "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@25d3b157e7e8df5c2263d3e7052e8715340e0db1/uploads/cv/cv-logo-snue-general.svg",
         "alt": {
           "ko": "",
           "en": "SNUE"
@@ -106,7 +106,7 @@
           "ko": "",
           "en": "2010 / 2012 - 2013 / 2016 - 2017"
         },
-        "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-snue.webp",
+        "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@25d3b157e7e8df5c2263d3e7052e8715340e0db1/uploads/cv/cv-logo-snue-general.svg",
         "alt": {
           "ko": "SNUE",
           "en": "SNUE"
@@ -135,13 +135,12 @@
         "ko": "2025.12 - 2026.05",
         "en": "Dec 2025 - May 2026"
       },
-      "logoDark": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@7823ba1ceb5680ddd15ddaf0831dfb1b78aaabd2/uploads/cv/cv-logo-nexon-dark.svg",
       "media": [],
       "employmentType": {
         "ko": "인턴십",
         "en": "Internship"
       },
-      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-nexon.webp",
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@a47c26170c6a6c81edac6ac542e02dd35a6713b7/uploads/cv/cv-logo-nexon-monochrome.svg",
       "organization": {
         "ko": "넥슨코리아",
         "en": "NEXON KOREA"
@@ -311,7 +310,7 @@
         "ko": "1년 9개월",
         "en": "1 yr 9 mos"
       },
-      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-snue.webp",
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@25d3b157e7e8df5c2263d3e7052e8715340e0db1/uploads/cv/cv-logo-snue-general.svg",
       "subEntries": [
         {
           "title": {
