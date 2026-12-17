@@ -2968,12 +2968,22 @@ html[lang="ko"] .cv-page {
 }
 
 .cv-certificate {
+  position: relative;
   align-self: end;
   display: grid;
   min-width: 0;
   gap: 8px;
   margin-block-start: 2px;
   margin-inline-start: calc(var(--cv-school-mark) + var(--cv-school-gap));
+}
+
+.cv-certificate::before {
+  content: "";
+  position: absolute;
+  inset-block: 2px 0;
+  inset-inline-start: calc(0px - var(--cv-school-mark) / 2 - var(--cv-school-gap) - 1px);
+  border-inline-start: 2px solid var(--line);
+  pointer-events: none;
 }
 
 .cv-certificate-title {
