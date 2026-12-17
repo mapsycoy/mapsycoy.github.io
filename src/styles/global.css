@@ -2954,7 +2954,7 @@ html[lang="ko"] .cv-page {
 
 .cv-profile-education {
   --cv-school-mark: 38px;
-  --cv-school-gap: 12px;
+  --cv-school-gap: 24px;
   display: grid;
   gap: 14px;
   min-width: 0;
@@ -3110,6 +3110,7 @@ html[lang="en"] .cv-certificate-meta {
 
 @media (max-width: 680px) {
   .cv-profile-main { gap: 20px; }
+  .cv-profile-education { --cv-school-gap: 16px; }
 
   .cv-profile-header {
     grid-template-columns: 90px minmax(0, 1fr);
