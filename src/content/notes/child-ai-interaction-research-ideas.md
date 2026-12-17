@@ -3,10 +3,6 @@ title: 아동-AI 상호작용 연구 아이디어 3안
 titleEn: Three Rough Ideas for Child–AI Interaction Research
 date: 2026-09-04
 status: working
-tags:
-  - Child AI
-  - Research Idea
-  - HCI
 series: child-ai
 seriesOrder: 11
 ---

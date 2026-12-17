@@ -3,8 +3,6 @@ title: 어린이 철학, P4C
 titleEn: Philosophy for Children, P4C
 date: 2026-08-23
 status: working
-tags:
-  - P4C
 series: child-ai
 seriesOrder: 10
 ---

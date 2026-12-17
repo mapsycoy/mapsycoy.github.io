@@ -1,11 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import BlogFilterNav from "./BlogFilterNav.astro";
 import NotesSearch from "./NotesSearch.astro";
 import NoteGraph from "./NoteGraph.astro";
 import type { NoteEntry } from "../data/notes";
 import { createNoteGraph } from "../data/noteGraph";
-import type { Language } from "../utils/i18n";
+import { withLanguage, type Language } from "../utils/i18n";
 
 type Props = {
   notes: NoteEntry[];
@@ -16,15 +15,19 @@ const { notes, lang } = Astro.props;
 const graph = createNoteGraph(notes, lang);
 const copy = lang === "ko"
   ? {
+      blog: "블로그",
       description: "개인 과제물과 연구 구상을 연결하는 노트. 글 사이에서 만나는 질문과 달라지는 생각을 기록합니다.",
     }
   : {
+      blog: "Blog",
       description: "Notes connecting individual coursework and research ideas, tracing shared questions and changes in thinking. Written in Korean.",
     };
 ---
 
 <Layout title="Notes" description={copy.description} lang={lang}>
-  <BlogFilterNav lang={lang} activeNotes />
+  <div class="blog-filters">
+    <a class="work-back-link" href={withLanguage(lang, "/blog/")} aria-label={copy.blog}>&#8592;</a>
+  </div>
   <div class="blog-inline-search notes-inline-search" style="min-height: 48px;">
     <NotesSearch lang={lang} />
   </div>

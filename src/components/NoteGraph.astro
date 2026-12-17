@@ -1,5 +1,5 @@
 ---
-import type { NoteGraphData, NoteGraphNode } from "../data/noteGraph";
+import type { NoteGraphData } from "../data/noteGraph";
 type Props = { graph: NoteGraphData; mode: "global" | "local"; currentId?: string; lang: "ko" | "en" };
 const { graph, mode, currentId, lang } = Astro.props;
 const nodeById = new Map(graph.nodes.map((node) => [node.id, node]));
@@ -8,11 +8,9 @@ const nodes = mode === "local" ? graph.nodes.filter((node) => node.id === curren
 const nodeIds = new Set(nodes.map((node) => node.id));
 const edges = graph.edges.filter((edge) => nodeIds.has(edge.source) && nodeIds.has(edge.target) && (mode === "global" || edge.source === currentId || edge.target === currentId));
 const hasLocalConnections = mode === "global" || nodes.length > 1;
-const outgoing = currentId ? (graph.outgoing[currentId] ?? []).map((id) => nodeById.get(id)).filter(Boolean) as NoteGraphNode[] : [];
-const backlinks = currentId ? (graph.backlinks[currentId] ?? []).map((id) => nodeById.get(id)).filter(Boolean) as NoteGraphNode[] : [];
 const copy = lang === "ko"
-  ? { global: "GLOBAL GRAPH", local: "LOCAL GRAPH", relationships: "연결 목록", linksTo: "LINKS TO", linkedFrom: "LINKED FROM", seriesLink: "시리즈 소속", conceptLink: "개념 연결", bothLink: "시리즈 소속 및 개념 연결" }
-  : { global: "GLOBAL GRAPH", local: "LOCAL GRAPH", relationships: "Note connections", linksTo: "LINKS TO", linkedFrom: "LINKED FROM", seriesLink: "Series membership", conceptLink: "Conceptual link", bothLink: "Series membership and conceptual link" };
+  ? { global: "GLOBAL GRAPH", local: "LOCAL GRAPH", relationships: "연결 목록", seriesLink: "시리즈 소속", conceptLink: "개념 연결", bothLink: "시리즈 소속 및 개념 연결" }
+  : { global: "GLOBAL GRAPH", local: "LOCAL GRAPH", relationships: "Note connections", seriesLink: "Series membership", conceptLink: "Conceptual link", bothLink: "Series membership and conceptual link" };
 const payload = JSON.stringify({ nodes, edges, currentId }).replace(/</g, "\\u003c");
 ---
 
@@ -24,10 +22,6 @@ const payload = JSON.stringify({ nodes, edges, currentId }).replace(/</g, "\\u00
     {edges.length > 0 && <ul class="sr-only" aria-label={copy.relationships}>{edges.map((edge) => <li><span>{edge.kind === "series" ? copy.seriesLink : edge.kind === "both" ? copy.bothLink : copy.conceptLink}: </span><a href={nodeById.get(edge.source)?.url}>{nodeById.get(edge.source)?.title}</a><span aria-hidden="true"> → </span><a href={nodeById.get(edge.target)?.url}>{nodeById.get(edge.target)?.title}</a></li>)}</ul>}
   </section>
 )}
-{mode === "local" && (outgoing.length > 0 || backlinks.length > 0) && <nav class="note-backlinks" aria-label={copy.relationships}>
-  {outgoing.length > 0 && <section><h2>{copy.linksTo}</h2><ul>{outgoing.map((node) => <li><a href={node.url}>{node.title}</a></li>)}</ul></section>}
-  {backlinks.length > 0 && <section><h2>{copy.linkedFrom}</h2><ul>{backlinks.map((node) => <li><a href={node.url}>{node.title}</a></li>)}</ul></section>}
-</nav>}
 
 <script>
   type ClientGraphNode = { id: string; title: string; graphLabel: string; url: string; linkCount: number; series?: string; kind: "hub" | "core" | "bridge" | "satellite" | "standalone"; clusterId?: string; importanceScore: number };

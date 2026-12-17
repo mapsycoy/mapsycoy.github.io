@@ -5328,8 +5328,7 @@ html[lang="ko"] .blog-series-description {
 }
 .note-graph-local .note-graph-heading { border-bottom: 0; }
 .note-graph-global .note-graph-heading { border-bottom: 0; }
-.note-graph-heading h2,
-.note-backlinks h2 {
+.note-graph-heading h2 {
   margin: 0;
   color: var(--text);
   font-family: var(--font-mono);
@@ -5417,18 +5416,6 @@ html[lang="ko"] .blog-series-description {
 .note-graph-canvas a:focus text { fill: var(--text); font-weight: 600; }
 .note-graph-canvas a:focus { outline: none; }
 .note-graph-canvas a:focus .note-graph-node-shape { stroke: var(--text); stroke-width: 2.4; }
-.note-backlinks a { color: inherit; text-underline-offset: 3px; }
-.note-backlinks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  margin: 0 0 48px;
-  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
-}
-.note-backlinks section { border-top: 1px solid var(--line); }
-.note-backlinks h2 { padding: 9px 0; border-bottom: 1px solid var(--line); }
-.note-backlinks ul { margin: 0; padding: 0; list-style: none; }
-.note-backlinks li { padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.76rem; }
 .note-wikilink { text-decoration-style: dotted; }
 .note-wikilink-unresolved {
   color: var(--muted);
@@ -5822,7 +5809,6 @@ html[lang="ko"] .blog-series-description {
   border: 2px dashed var(--line);
   color: var(--muted);
 }
-.note-footer { margin-top: 30px; padding: 10px 0 64px; }
 @media (max-width: 640px) {
   @media (prefers-reduced-motion: reduce) {
   .blog-notes-entry-fold { transition: none; }
@@ -5845,7 +5831,6 @@ html[lang="ko"] .blog-series-description {
   .note-graph-canvas svg { min-height: 190px; }
   .note-graph-canvas text { font-size: 9.5px; }
   .note-graph-node text { opacity: 1; }
-  .note-backlinks { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .note-graph-node-shape,

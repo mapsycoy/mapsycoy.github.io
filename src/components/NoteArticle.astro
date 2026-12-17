@@ -20,7 +20,7 @@ type Props = {
 const { note, lang } = Astro.props;
 const { Content, headings } = await render(note);
 const tocHeadings = headings.filter((heading) => heading.depth === 2);
-const { date, updated, tags } = note.data;
+const { date, updated } = note.data;
 const localizedTitle = getNoteTitle(note, lang);
 const [allPosts, allNotes] = await Promise.all([getBlogPosts(), getNotes()]);
 const graph = createNoteGraph(allNotes, lang);
@@ -28,12 +28,10 @@ const seriesPosition = getSeriesEntryPosition(allPosts, allNotes, { kind: "note"
 const copy = lang === "ko"
   ? {
       description: "통계와 연구방법을 공부하며 쌓은 작업 로그.",
-      tags: "태그",
       toc: "목차",
     }
   : {
       description: "A study note and learning log. Written in Korean.",
-      tags: "Tags",
       toc: "Contents",
     };
 ---
@@ -50,7 +48,6 @@ const copy = lang === "ko"
     <div class="pagefind-meta" hidden aria-hidden="true">
       <span data-pagefind-filter="Kind:Note"></span>
       {(updated ?? date) && <span data-pagefind-meta={`date:${(updated ?? date)?.toISOString()}`}></span>}
-      <span data-pagefind-meta={`tags:${tags.join(" ")}`}></span>
       {seriesPosition && <span data-pagefind-filter={`Series:${localize(series[seriesPosition.seriesId].title, lang)}`}></span>}
       {seriesPosition && <span data-pagefind-meta={`series:Series ${formatSeriesNumber(series[seriesPosition.seriesId].number)} · ${seriesPosition.index + 1}/${seriesPosition.entries.length}`}></span>}
     </div>
@@ -78,13 +75,6 @@ const copy = lang === "ko"
     </div>
 
     <NoteGraph graph={graph} mode="local" currentId={note.id} lang={lang} />
-    <footer class="note-footer">
-      {tags.length > 0 && (
-        <ul class="work-tags" aria-label={copy.tags}>
-          {tags.map((tag) => <li>{tag}</li>)}
-        </ul>
-      )}
-    </footer>
     {seriesPosition && <BlogSeriesNav entries={seriesPosition.entries} index={seriesPosition.index} seriesId={seriesPosition.seriesId} lang={lang} placement="footer" />}
   </article>
 </Layout>

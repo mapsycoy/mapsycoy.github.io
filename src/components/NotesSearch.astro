@@ -82,7 +82,7 @@ const copy = lang === "ko"
       const localMatches = (term) => {
         const normalized = term.toLocaleLowerCase();
         return nodes.filter((node) =>
-          [node.title, node.graphLabel, ...(node.tags || [])]
+          [node.title, node.graphLabel]
             .join(" ")
             .toLocaleLowerCase()
             .includes(normalized)

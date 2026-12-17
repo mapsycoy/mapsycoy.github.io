@@ -12,7 +12,6 @@ export type NoteGraphNode = {
   url: string;
   date?: string;
   updated?: string;
-  tags?: string[];
   linkCount: number;
   series?: string;
   kind: "hub" | "core" | "bridge" | "satellite" | "standalone";
@@ -174,7 +173,6 @@ export const createNoteGraph = (notes: NoteEntry[], lang: "ko" | "en" = "ko"): N
     url: withLanguage(lang, `/blog/notes/${note.id.split("/").map(encodeURIComponent).join("/")}/`),
     date: note.data.date?.toISOString(),
     updated: note.data.updated?.toISOString(),
-    tags: note.data.tags,
     linkCount: degree[note.id].size,
     series: note.data.series,
     kind: autoKind.get(note.id) ?? "standalone",

@@ -3,10 +3,6 @@ title: 질문을 타인에게 건네는 일
 titleEn: Sharing Questions with Others
 date: 2026-09-20
 status: working
-tags:
-  - 개인 과제
-  - 연구자의 위치
-  - 공동 탐구
 series: child-ai
 ---
 

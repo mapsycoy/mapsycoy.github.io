@@ -175,7 +175,6 @@ const notes = defineCollection({
     date: z.coerce.date().optional(),
     updated: z.coerce.date().optional(),
     status: z.enum(["draft", "working", "settled"]).default("working"),
-    tags: z.array(z.string()).default([]),
     series: seriesIdSchema.optional(),
     seriesOrder: z.number().int().positive().optional(),
     seriesHub: z.boolean().default(false),
