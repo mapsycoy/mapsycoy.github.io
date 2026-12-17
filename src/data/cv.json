@@ -67,14 +67,14 @@
         }
       },
       {
-        "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@25d3b157e7e8df5c2263d3e7052e8715340e0db1/uploads/cv/cv-logo-snue-general.svg",
+        "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@66d3bd115a662ac8ecaa4022f2520d0dfb11ffa0/uploads/cv/cv-logo-snue-wordmark.svg",
         "alt": {
           "ko": "",
           "en": "SNUE"
         }
       },
       {
-        "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-sen.svg",
+        "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@330accdd22f0c3c7b8989035ee6ea319b448df58/uploads/cv/cv-logo-sen-wordmark.svg",
         "alt": {
           "ko": "",
           "en": "SMOE"
@@ -85,7 +85,7 @@
       {
         "institution": {
           "ko": "예술의전당",
-          "en": "SAC"
+          "en": "Seoul Arts Center"
         },
         "period": {
           "ko": "",
@@ -100,13 +100,13 @@
       {
         "institution": {
           "ko": "서울교육대학교",
-          "en": "SNUE"
+          "en": "Seoul National University of Education"
         },
         "period": {
           "ko": "",
           "en": "2010 / 2012 - 2013 / 2016 - 2017"
         },
-        "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@25d3b157e7e8df5c2263d3e7052e8715340e0db1/uploads/cv/cv-logo-snue-general.svg",
+        "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@66d3bd115a662ac8ecaa4022f2520d0dfb11ffa0/uploads/cv/cv-logo-snue-wordmark.svg",
         "alt": {
           "ko": "SNUE",
           "en": "SNUE"
@@ -115,13 +115,13 @@
       {
         "institution": {
           "ko": "서울특별시교육청",
-          "en": "SMOE"
+          "en": "Seoul Metropolitan Office of Education"
         },
         "period": {
           "ko": "",
           "en": "2011"
         },
-        "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-sen.svg",
+        "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@330accdd22f0c3c7b8989035ee6ea319b448df58/uploads/cv/cv-logo-sen-wordmark.svg",
         "alt": {
           "ko": "SMOE",
           "en": "SMOE"
@@ -307,7 +307,7 @@
         "ko": "1년 9개월",
         "en": "1 yr 9 mos"
       },
-      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@25d3b157e7e8df5c2263d3e7052e8715340e0db1/uploads/cv/cv-logo-snue-general.svg",
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@66d3bd115a662ac8ecaa4022f2520d0dfb11ffa0/uploads/cv/cv-logo-snue-wordmark.svg",
       "subEntries": [
         {
           "title": {
