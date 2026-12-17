@@ -12,7 +12,7 @@
   },
   "education": [
     {
-      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@c0ff02667a3a30cd4e31e9df8abc5e728451b766/uploads/cv/cv-logo-yonsei-monochrome.svg",
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@74849b94e64ad3decb8228cf26d472a27ae7da2d/uploads/cv/cv-logo-yonsei.svg",
       "institution": {
         "ko": "연세대학교 커뮤니케이션대학원",
         "en": "Yonsei University, Grad School of Communication & Arts"
@@ -28,7 +28,7 @@
       "description": []
     },
     {
-      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@cfb0a9458fb4b44f0eca0cf28d1ecde76727c2f3/uploads/cv/cv-logo-kookmin-symbol.svg",
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@4e4d93026396d991ed245e357ee343e8b4f467aa/uploads/cv/cv-logo-kookmin-symbol-color.svg",
       "institution": {
         "ko": "국민대학교 조형대학",
         "en": "Kookmin University, College of Design"
