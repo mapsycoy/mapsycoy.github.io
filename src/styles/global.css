@@ -3230,6 +3230,10 @@ html[lang="en"] .cv-certificate-meta {
   object-fit: contain;
 }
 
+.cv-entry-logo img[src$="/cv-logo-studio-jbbj.webp"] {
+  border-radius: 16.6667%;
+}
+
 .cv-entry-logo-text {
   text-transform: uppercase;
 }
