@@ -140,7 +140,8 @@
         "ko": "인턴십",
         "en": "Internship"
       },
-      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@a47c26170c6a6c81edac6ac542e02dd35a6713b7/uploads/cv/cv-logo-nexon-monochrome.svg",
+      "logoDark": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@7823ba1ceb5680ddd15ddaf0831dfb1b78aaabd2/uploads/cv/cv-logo-nexon-dark.svg",
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-nexon.webp",
       "organization": {
         "ko": "넥슨코리아",
         "en": "NEXON KOREA"
