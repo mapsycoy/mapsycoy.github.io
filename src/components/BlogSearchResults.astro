@@ -25,7 +25,6 @@ const searchPath = languagePrefix + "/blog/search/";
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m15.5 15.5 4 4" /></svg>
         </button>
         <input id="blog-search-input" class="blog-search-input" name="q" type="search" placeholder={isKo ? "글 검색" : "Search posts"} autocomplete="off" pattern=".*[^ ].*" required />
-        <button class="blog-search-clear" type="button" hidden>{isKo ? "지우기" : "Clear"}</button>
       </div>
     </form>
 
@@ -66,7 +65,6 @@ const searchPath = languagePrefix + "/blog/search/";
 
       const input = mount.querySelector(".blog-search-input");
       const form = mount.querySelector(".blog-search-form");
-      const clear = mount.querySelector(".blog-search-clear");
       const filtersRoot = mount.querySelector(".blog-search-filters");
       const status = mount.querySelector(".blog-search-status");
       const resultsRoot = mount.querySelector(".blog-search-results");
@@ -121,7 +119,6 @@ const searchPath = languagePrefix + "/blog/search/";
 
       const runSearch = async ({ sync = true } = {}) => {
         const term = input.value.trim();
-        clear.hidden = !term;
         updateContext(term);
         if (sync) syncLocation(term);
         const currentSearchId = ++searchId;
@@ -154,11 +151,6 @@ const searchPath = languagePrefix + "/blog/search/";
         input.addEventListener("input", () => {
           clearTimeout(debounceTimer);
           debounceTimer = setTimeout(() => runSearch(), 180);
-        });
-        clear.addEventListener("click", () => {
-          input.value = "";
-          runSearch();
-          input.focus();
         });
         filtersRoot.addEventListener("change", (event) => {
           activeFormat = event.target.value;
