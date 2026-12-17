@@ -2881,220 +2881,175 @@ html[lang="ko"] .cv-page {
   font-family: "Space Grotesk", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
 }
 
+/* CV profile and education share the same grid in both languages. */
 .cv-profile-main {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 42px;
-  align-items: stretch;
-  padding: 0 0 32px;
-}
-
-.cv-profile-identity {
-  display: grid;
-  gap: 12px;
-  align-items: stretch;
+  grid-template-columns: max(358px, 37.25%) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 0 0 40px;
 }
 
 .cv-profile-photo {
   position: relative;
-  width: 220px;
-  height: 100%;
-  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid var(--line);
-  background:
-    radial-gradient(circle, rgba(23, 23, 23, 0.2) 0 1px, transparent 1.35px),
-    var(--soft);
-  background-size: 6px 6px;
-  isolation: isolate;
-}
-
-.cv-profile-photo::after {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 34%, rgba(23, 23, 23, 0.1)),
-    linear-gradient(90deg, rgba(47, 79, 72, 0.14), rgba(239, 237, 231, 0.08) 48%, rgba(23, 23, 23, 0.1)),
-    radial-gradient(circle at 52% 38%, transparent 46%, rgba(23, 23, 23, 0.24) 100%);
-  content: "";
-  mix-blend-mode: soft-light;
-  opacity: 0.9;
-  pointer-events: none;
+  background: var(--soft);
 }
 
 .cv-profile-photo img {
+  position: absolute;
+  top: 0;
+  left: -6.25%;
   display: block;
-  width: 100%;
+  width: 112.5%;
+  max-width: none;
   height: 100%;
   object-fit: cover;
+  object-position: center 10.3%;
 }
 
-.cv-profile-name-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  margin: 0 0 4px;
+.cv-profile-education {
+  --cv-school-mark: 38px;
+  --cv-school-gap: 12px;
+  display: grid;
+  align-self: stretch;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 16px;
+  min-width: 0;
 }
 
 .cv-profile-name {
   margin: 0;
   font-size: 1.8rem;
   font-weight: 700;
-  line-height: 1.3;
-}
-
-.cv-profile-location {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.35;
-}
-
-.cv-profile-education {
-  display: grid;
-  gap: 0;
-}
-
-.cv-profile-heading {
-  padding-bottom: 18px;
-  margin-bottom: 14px;
+  line-height: 1.2;
 }
 
 .cv-profile-education-item {
-  position: relative;
-  padding-top: 0;
+  display: grid;
+  grid-template-columns: var(--cv-school-mark) minmax(0, 1fr);
+  gap: var(--cv-school-gap);
+  align-items: start;
 }
 
-
-.cv-profile-education-item:first-of-type {
-  padding-top: 0;
+.cv-school-logo img {
+  display: block;
+  width: var(--cv-school-mark);
+  height: var(--cv-school-mark);
+  object-fit: contain;
 }
-
-.cv-profile-education-item + .cv-profile-education-item {
-  margin-top: 32px;
-}
-
-
 
 .cv-profile-education-title {
-  display: block;
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.35;
 }
 
-.cv-profile-education-minor {
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 400;
-}
-
-.cv-profile-education-minor::before {
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  margin: 0 7px;
-  border-radius: 50%;
-  background: currentColor;
-  content: "";
-  vertical-align: 0.22em;
-}
-
 .cv-profile-education-institution {
   margin: 0;
-  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.cv-profile-education-minor {
+  color: var(--muted);
+}
+
+.cv-school-content > .cv-entry-description {
   font-size: 0.9rem;
   line-height: 1.4;
 }
 
 .cv-certificate {
+  align-self: end;
   display: grid;
-  gap: 6px;
+  min-width: 0;
+  gap: 8px;
+  margin-block-start: 2px;
+  margin-inline-start: calc(var(--cv-school-mark) + var(--cv-school-gap));
+}
+
+.cv-certificate-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .cv-certificate-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  align-items: center;
+  display: grid;
+  gap: 5px;
 }
 
 .cv-certificate-entry {
-  display: inline-flex;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 8px;
   align-items: center;
   min-width: 0;
 }
 
-.cv-certificate-entry .cv-certificate-logo {
-  min-width: 30px;
-  max-width: 38px;
-  height: 26px;
-}
-
-.cv-certificate-entry .cv-certificate-logo img {
-  max-width: 38px;
-}
-
-.cv-certificate-meta {
-  display: grid;
-  gap: 1px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-weight: 500;
-  line-height: 1.16;
-}
-
-.cv-certificate-meta span:first-child {
-  color: var(--text);
-  font-size: 0.64rem;
-  font-weight: 550;
-}
-.cv-certificate-logos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-
 .cv-certificate-logo {
-  position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: auto;
-  min-width: 42px;
-  max-width: 140px;
-  height: 42px;
-  overflow: hidden;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-weight: 600;
-  line-height: 1.15;
-  text-align: center;
+  justify-content: start;
+  height: 24px;
 }
 
 .cv-certificate-logo img {
   display: block;
+  max-width: 32px;
+  max-height: 24px;
   width: auto;
-  height: 100%;
-  filter: none;
+  height: auto;
   object-fit: contain;
 }
 
-.cv-certificate-logo span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  background: var(--soft);
+.cv-certificate-meta {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+html[lang="en"] .cv-certificate-meta {
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+}
+
+.cv-certificate-meta > span:first-child {
+  color: var(--text);
+  font-size: 0.77rem;
+}
+
+@media (max-width: 860px) {
+  .cv-profile-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .cv-profile-education {
+    grid-template-rows: auto;
+    gap: 20px;
+  }
+  .cv-certificate {
+    margin-block-start: 16px;
+  }
+}
+
+@media (max-width: 365px) {
+  .cv-certificate-meta,
+  html[lang="en"] .cv-certificate-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+  }
 }
 
 .cv-section-block {
@@ -3447,6 +3402,7 @@ html[lang="ko"] .cv-page {
   filter: none;
 }
 
+.cv-page .cv-school-logo img,
 .cv-page .cv-certificate-logo img {
   filter: none;
 }
@@ -3819,30 +3775,6 @@ html[lang="ko"] .cv-page {
     bottom: auto;
     transform: none;
   }
-
-  .cv-profile-main {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    align-items: start;
-    padding-bottom: 32px;
-  }
-
-  .cv-profile-identity {
-    align-items: start;
-    gap: 12px;
-  }
-
-  .cv-profile-photo {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 1;
-  }
-
-  .cv-profile-photo img {
-    object-position: center top;
-  }
-
 
   .cv-entry {
     grid-template-columns: 42px minmax(0, 1fr);

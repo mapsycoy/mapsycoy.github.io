@@ -1,8 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import CvDescriptionItem from "../components/CvDescriptionItem.astro";
+import CvProfile from "../components/CvProfile.astro";
 import { marked } from "marked";
-import { artsGiftedEducationCertificate, education, experiences, profile, projects, publications, type MediaItem } from "../data/cv";
+import { experiences, projects, publications, type MediaItem } from "../data/cv";
 import { defaultLanguage, localize, type Language } from "../utils/i18n";
 
 const lang: Language = defaultLanguage;
@@ -16,16 +17,6 @@ const localizedDescriptionHtml = (line: any) =>
     .replaceAll("<a href=", '<a target="_blank" rel="noreferrer" href=');
 const descriptionListClass = (lines: any[]) =>
   `cv-entry-description${lines.length > 1 ? " cv-entry-description-bulleted" : ""}`;
-const educationDescriptionLines = (item: any) => (item.description ?? []).filter((line: any) => {
-  const minorKo = localize(item.minor, "ko");
-  return !minorKo || localize(line?.line ?? line, "ko") !== minorKo;
-});
-const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEducationCertificate.logos.map((logo) => ({
-  institution: logo.alt,
-  period: undefined,
-  logo: logo.src,
-  alt: logo.alt,
-}));
 const publicationEmptyText = {
   ko: "준비 중",
   en: "Manuscripts in preparation.",
@@ -41,60 +32,7 @@ const publicationVenueLine = (item: any) => {
 
 <Layout title="CV" description="Kim Junyeop's curriculum vitae, including education, experience, and selected projects." lang={lang}>
   <div class="cv-page">
-    <section class="cv-profile-main" aria-label="Profile summary">
-      <div class="cv-profile-identity">
-        <div class="cv-profile-photo" aria-hidden={!profile.photo}>
-          {profile.photo && <img src={profile.photo} alt="" loading="lazy" onerror="this.hidden=true" />}
-        </div>
-      </div>
-      <div class="cv-profile-education" aria-label="Education">
-        <div class="cv-profile-heading">
-          <div class="cv-profile-name-row">
-            <p class="cv-profile-name">{localize(profile.name, lang)}</p>
-            {profile.location && <p class="cv-profile-location">{localize(profile.location, lang)}</p>}
-          </div>
-        </div>
-        {education.map((item) => (
-          <article class="cv-profile-education-item">
-            <h2 class="cv-profile-education-title">
-              {localize(item.degree, lang)}
-              {item.minor && localize(item.minor, lang) && <span class="cv-profile-education-minor">{localize(item.minor, lang)}</span>}
-            </h2>
-            <p class="cv-profile-education-institution">{localize(item.institution, lang)}</p>
-            <p class="cv-entry-period">{localize(item.period, lang)}</p>
-            {educationDescriptionLines(item).length > 0 && (
-              <ul class={descriptionListClass(educationDescriptionLines(item))}>
-                {educationDescriptionLines(item).map((line: any) => (
-                  <CvDescriptionItem line={line} lang={lang} showMarker={educationDescriptionLines(item).length > 1} />
-                ))}
-              </ul>
-            )}
-          </article>
-        ))}
-        <article class="cv-profile-education-item cv-certificate">
-          <h2 class="cv-profile-education-title">
-            <span>{localize(artsGiftedEducationCertificate.title, lang)}</span>
-          </h2>
-          <div class="cv-certificate-list" aria-label={`${localize(artsGiftedEducationCertificate.title, lang)} certificates`}>
-            {certificateItems.map((item, index) => (
-              <div class="cv-certificate-entry">
-                <div class="cv-certificate-logo" aria-hidden="true">
-                  {item.logo ? (
-                    <img src={item.logo} alt="" loading="lazy" onerror="this.hidden=true" />
-                  ) : (
-                    <span>Logo {index + 1}</span>
-                  )}
-                </div>
-                <p class="cv-certificate-meta">
-                  <span>{localize(item.institution, lang) || localize(item.alt, lang)}</span>
-                  {item.period && localize(item.period, lang) && <span>{localize(item.period, lang)}</span>}
-                </p>
-              </div>
-            ))}
-          </div>
-        </article>
-      </div>
-    </section>
+    <CvProfile lang={lang} />
 
     <section class="cv-section-block" aria-labelledby="experience-heading">
       <h2 class="cv-section-header" id="experience-heading">Experience</h2>

@@ -12,12 +12,13 @@
   },
   "education": [
     {
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@74849b94e64ad3decb8228cf26d472a27ae7da2d/uploads/cv/cv-logo-yonsei.svg",
       "institution": {
         "ko": "연세대학교 커뮤니케이션대학원",
         "en": "Yonsei University, Grad School of Communication & Arts"
       },
       "degree": {
-        "ko": "공학석사과정(HCI디자인)",
+        "ko": "HCI 디자인 석사과정",
         "en": "MS Student (HCI Design)"
       },
       "period": {
@@ -27,6 +28,7 @@
       "description": []
     },
     {
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@61acbaba52ae1e477b20370d54420efbaa1b6340/uploads/cv/cv-logo-kookmin.svg",
       "institution": {
         "ko": "국민대학교 조형대학",
         "en": "Kookmin University, College of Design"
