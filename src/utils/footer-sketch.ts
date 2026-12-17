@@ -4,8 +4,8 @@ type Flower = { slot: number; x: number; growth: number; variant: Variant };
 export const MAX_FLOWERS = 40;
 const LEGACY_SLOT_SPAN = 9;
 export const flowerForms = [
-  { stem: 'M0 0Q2-6 .5-12T1-20', leaves: [{ at: .34, direction: -1, length: 7, rise: 5, width: 6 }, { at: .64, direction: 1, length: 7, rise: 5, width: 6 }] },
-  { stem: 'M0 0Q-1-8-2-17Q-3-24-1-30', leaves: [{ at: .25, direction: -1, length: 8, rise: 7, width: 2.5 }, { at: .48, direction: 1, length: 8, rise: 7, width: 2.5 }, { at: .72, direction: -1, length: 7, rise: 7, width: 2.5 }] },
+  { stem: 'M0 0Q2-6 .5-12T1-20', leaves: [{ at: .34, direction: -1, length: 7, rise: 5, width: 6 }, { at: .55, direction: 1, length: 7, rise: 5, width: 6 }] },
+  { stem: 'M0 0Q-1-8-2-17Q-3-24-1-30', leaves: [{ at: .25, direction: -1, length: 8, rise: 7, width: 2.5 }, { at: .48, direction: 1, length: 8, rise: 7, width: 2.5 }, { at: .64, direction: -1, length: 7, rise: 7, width: 2.5 }] },
   { stem: 'M0 0Q3-7 2-13Q1-18 3-23', leaves: [{ at: .42, direction: 1, length: 9, rise: 3.5, width: 8 }] },
 ] as const;
 type Walk = { from: number; to: number; steps: number; duration: number; lean: number; planting: boolean; speed?: number; progressStart?: number };

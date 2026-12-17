@@ -358,7 +358,15 @@ const { walkSpeed = 1 } = Astro.props;
           });
           if (variant === 2) put(parts.cup, 'd', cupInk);
           const length = parts.stem.getTotalLength(), tip = parts.stem.getPointAtLength(length);
-          parts.anchors = flowerForms[variant].leaves.map(leaf => parts.stem.getPointAtLength(length * leaf.at));
+          parts.anchors = flowerForms[variant].leaves.map((leaf, index) => {
+            const { direction: d, length: blade, rise, width } = leaf;
+            const base = f(d * blade * .30), lift = f(-rise * .22);
+            // A short, open petiole meets the stem at (0, 0). The closed
+            // blade starts farther out, leaving the junction unfilled.
+            put(parts.leaves[index].querySelector('path')!, 'd',
+              `M0 0Q${f(d * blade * .16)} ${f(-rise * .07)} ${base} ${lift} M${base} ${lift}Q${f(d * blade * .45)} ${f(-rise * .78 - width * .28)} ${f(d * blade)} ${f(-rise)} Q${f(d * blade * .68)} ${f(-rise * .34 + width * .12)} ${base} ${lift}Z`);
+            return parts.stem.getPointAtLength(length * leaf.at);
+          });
           put(parts.bloom, 'transform', `translate(${f(tip.x)} ${f(tip.y)})`);
         }
         const stages = flowerStages(growth);
@@ -368,11 +376,9 @@ const { walkSpeed = 1 } = Astro.props;
         for (const [index, leaf] of parts.leaves.entries()) {
           const form = flowerForms[variant].leaves[index];
           if (!form) { put(leaf, 'visibility', 'hidden'); continue; }
-          const anchor = parts.anchors[index], opening = leafOpening(stages.stem, form.at), direction = form.direction;
-          put(leaf, 'transform', `translate(${f(anchor.x)} ${f(anchor.y)})`);
+          const anchor = parts.anchors[index], opening = leafOpening(stages.stem, form.at);
           put(leaf, 'visibility', opening > .001 ? 'visible' : 'hidden');
-          const { length, rise, width } = form;
-          put(leaf.querySelector('path')!, 'd', `M0 0Q${f(direction * 3 * opening)} ${f(-opening)} ${f(direction * length * opening)} ${f(-rise * opening)}Q${f(direction * 3 * opening)} ${f(-width * opening)} 0 0Z`);
+          if (opening > .001) put(leaf, 'transform', `translate(${f(anchor.x)} ${f(anchor.y)}) scale(${f(opening)})`);
         }
         put(parts.bud, 'visibility', stages.bud > .001 ? 'visible' : 'hidden');
         put(parts.bud, 'd', `M0 0Q${f(-3 * stages.bud)} ${f(-3 * stages.bud)} 0 ${f(-6 * stages.bud)}Q${f(3 * stages.bud)} ${f(-3 * stages.bud)} 0 0Z`);
