@@ -10,71 +10,42 @@ interface Props {
 const { item, lang } = Astro.props;
 const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
 ---
-<article class="cv-military-service">
+<article class="cv-entry cv-military-service">
   <div class="cv-military-body">
     <h3 class="cv-military-kind">{title}</h3>
     <p class="cv-military-identity">
       <span>{localize(item.organization, lang)}</span>
-      <span class="cv-military-rank"> · {localize(item.role, lang)}</span>
+      <span class="cv-military-rank"> · {localize(item.role, lang)}</span><span class="cv-entry-period cv-military-period"> · {localize(item.period, lang)}</span>
     </p>
     {(item.description ?? []).map((entry) => (
       <p class="cv-military-description">{localize("line" in entry ? entry.line : entry, lang)}</p>
     ))}
   </div>
-  <p class="cv-entry-period cv-military-period">{localize(item.period, lang)}</p>
 </article>
 
 <style>
-  .cv-military-service {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 16px;
-    margin-inline-start: 20px;
-    border-inline-start: 2px solid var(--muted);
-    padding: 4px 0 4px 11px;
+  .cv-entry.cv-military-service {
+    padding-block: 4px;
   }
 
-  .cv-military-body { min-width: 0; }
+  .cv-military-service::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 20px;
+    border-inline-start: 2px solid var(--line);
+  }
+
+  .cv-military-body {
+    grid-column: 2;
+    min-width: 0;
+  }
 
   .cv-military-kind,
   .cv-military-identity,
   .cv-military-description,
   .cv-military-period {
-    margin: 0;
-  }
-
-  .cv-military-kind {
-    color: var(--muted);
-    font-size: 0.72rem;
-    font-weight: 650;
-    line-height: 1.4;
-  }
-
-  .cv-military-identity {
-    font-size: 0.85rem;
-    line-height: 1.45;
-  }
-
-  .cv-military-rank,
-  .cv-military-description {
-    color: var(--muted);
-    font-size: 0.77rem;
-  }
-
-  .cv-military-description { margin-top: 3px; }
-
-  .cv-military-period {
+    display: inline-block;
     white-space: nowrap;
-    justify-self: end;
-  }
-
-  @media (max-width: 520px) {
-    .cv-military-service {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
-    }
-
-    .cv-military-period { justify-self: start; }
   }
 </style>
