@@ -55,66 +55,23 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
         <span>{localize(artsGiftedEducationCertificate.title, lang)}</span>
       </h2>
       <div class="cv-certificate-list" aria-label={`${localize(artsGiftedEducationCertificate.title, lang)} certificates`}>
-        {certificateItems.map((item) => {
-          const name = localize(item.institution, lang) || localize(item.alt, lang);
-          const period = item.period && localize(item.period, lang);
-          const wordmark = item.logo?.endsWith("-wordmark.svg");
-          return (
-            <div class:list={["cv-certificate-entry", { "cv-certificate-entry-wordmark": wordmark }]}>
-              <div class="cv-certificate-logo" aria-hidden={wordmark ? undefined : "true"}>
-                {item.logo && <img src={item.logo} alt={wordmark ? name : ""} loading="lazy" onerror={wordmark ? undefined : "this.hidden=true"} />}
-              </div>
-              {wordmark
-                ? (period && <p class="cv-certificate-period">{period}</p>)
-                : <p class="cv-certificate-meta">
-                    <span>{name}</span>
-                    {period && <span>{period}</span>}
-                  </p>}
+        {certificateItems.map((item) => (
+          <div class="cv-certificate-entry">
+            <div class="cv-certificate-logo" aria-hidden="true">
+              {item.logo && <img src={item.logo} alt="" loading="lazy" onerror="this.hidden=true" />}
             </div>
-          );
-        })}
+            <p class="cv-certificate-meta">
+              <span>{localize(item.institution, lang) || localize(item.alt, lang)}</span>
+              {item.period && localize(item.period, lang) && <span>{localize(item.period, lang)}</span>}
+            </p>
+          </div>
+        ))}
       </div>
     </article>
   </div>
 </section>
 
 <style>
-  .cv-certificate-entry.cv-certificate-entry-wordmark {
-    grid-template-columns: minmax(0, 134px) minmax(0, 1fr);
-    column-gap: 12px;
-    min-height: 36px;
-  }
-
-  .cv-certificate-entry-wordmark .cv-certificate-logo {
-    height: auto;
-  }
-
-  .cv-certificate-entry-wordmark .cv-certificate-logo img {
-    max-width: 100%;
-    max-height: 29px;
-    width: auto;
-    height: auto;
-  }
-
-  .cv-certificate-entry-wordmark .cv-certificate-logo img[src$="/cv-logo-sac-wordmark.svg"] {
-    width: 88px;
-  }
-
-  .cv-certificate-period {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.72rem;
-    line-height: 1.35;
-  }
-
-  :global(:root[data-theme="dark"]) .cv-certificate-entry-wordmark .cv-certificate-logo img[src$="/cv-logo-sen-wordmark.svg"] {
-    background: #fff;
-    padding: 3px 4px;
-    box-sizing: content-box;
-    max-width: calc(100% - 8px);
-    border-radius: 2px;
-  }
-
   .cv-profile-education-minor {
     display: inline-block;
     max-width: 100%;
