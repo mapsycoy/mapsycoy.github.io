@@ -3013,6 +3013,7 @@ html[lang="ko"] .cv-page {
 
 .cv-certificate-logo img[src$="/cv-logo-sen.svg"] {
   width: 28px;
+  margin-inline: auto;
 }
 
 @media (min-width: 981px) {
