@@ -2989,7 +2989,7 @@ html[lang="ko"] .cv-page {
 .cv-certificate-title {
   margin: 0;
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
 }
