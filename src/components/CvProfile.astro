@@ -88,6 +88,40 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
   </section>
 </section>
 
+<script>
+  // Match the text height in both dimensions when the available width allows.
+  function observeEnglishCvPortrait() {
+    const header = document.querySelector<HTMLElement>('html[lang="en"] .cv-profile-header');
+    if (!header?.querySelector(".cv-profile-photo") || header.dataset.portraitObserved) return;
+    header.dataset.portraitObserved = "true";
+    const desktop = window.matchMedia("(min-width: 681px)");
+    let frame = 0;
+    const queueMeasure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!desktop.matches) return;
+        const width = Math.round(header.getBoundingClientRect().height) + "px";
+        if (header.style.getPropertyValue("--cv-portrait-track") !== width) {
+          header.style.setProperty("--cv-portrait-track", width);
+        }
+      });
+    };
+    const observer = new ResizeObserver(queueMeasure);
+    observer.observe(header);
+    desktop.addEventListener("change", queueMeasure);
+    queueMeasure();
+    document.addEventListener("astro:before-swap", () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", queueMeasure);
+      cancelAnimationFrame(frame);
+      delete header.dataset.portraitObserved;
+    }, { once: true });
+  }
+
+  observeEnglishCvPortrait();
+  document.addEventListener("astro:page-load", observeEnglishCvPortrait);
+</script>
+
 <style>
   .cv-profile-education-minor {
     display: inline-block;

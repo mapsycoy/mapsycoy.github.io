@@ -3083,9 +3083,15 @@ html[lang="en"] .cv-certificate-meta {
 }
 
 @media (min-width: 681px) {
-  html[lang="en"] .cv-profile-header > .cv-profile-photo,
-  html[lang="en"] .cv-profile-about {
-    align-self: end;
+  html[lang="en"] .cv-profile-header:has(> .cv-profile-photo) {
+    grid-template-columns: min(var(--cv-portrait-track, 144px), 38%) minmax(0, 1fr);
+  }
+
+  html[lang="en"] .cv-profile-header > .cv-profile-photo {
+    /* Let the text set the height, not the image's aspect ratio. */
+    contain: size;
+    aspect-ratio: auto;
+    align-self: stretch;
   }
 }
 
