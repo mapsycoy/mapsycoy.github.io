@@ -3139,12 +3139,12 @@ html[lang="en"] .cv-certificate-meta {
 }
 
 
-.cv-profile-main + .cv-section-block {
+.cv-profile-main ~ .cv-section-block[aria-labelledby="experience-heading"] {
   padding-top: 32px;
   border-top: 0;
 }
 
-.cv-profile-main + .cv-section-block::before,
+.cv-profile-main ~ .cv-section-block[aria-labelledby="experience-heading"]::before,
 .cv-section-block + .cv-section-block::before {
   position: absolute;
   top: -1px;
