@@ -3005,17 +3005,6 @@ html[lang="ko"] .cv-page {
   object-fit: contain;
 }
 
-/* Keep the complete SAC wordmark at the guide's 20 mm minimum width. */
-.cv-certificate-list:has(img[src$="/cv-logo-sac-wordmark.svg"]) .cv-certificate-entry {
-  grid-template-columns: 76px minmax(0, 1fr);
-}
-
-.cv-certificate-logo img[src$="/cv-logo-sac-wordmark.svg"] {
-  width: 76px;
-  max-width: 76px;
-  height: auto;
-}
-
 .cv-certificate-meta {
   display: grid;
   grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
