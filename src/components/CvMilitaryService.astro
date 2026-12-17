@@ -12,11 +12,13 @@ const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
 ---
 <article class="cv-entry cv-military-service">
   <div class="cv-military-body">
-    <p class="cv-military-kind">{title}</p>
-    <h3 class="cv-military-identity">{localize(item.organization, lang)}</h3>
-    <p class="cv-military-facts">
-      <span class="cv-military-rank">{localize(item.role, lang)}</span>
-      <span class="cv-entry-period cv-military-period">{localize(item.period, lang)}</span>
+    <div class="cv-military-heading">
+      <h3 class="cv-entry-title">{localize(item.role, lang)}</h3>
+      <p class="cv-entry-period cv-military-period">{localize(item.period, lang)}</p>
+    </div>
+    <p class="cv-entry-meta cv-military-meta">
+      <span class="cv-entry-organization">{localize(item.organization, lang)}</span>
+      <span> · {title}</span>
     </p>
     {(item.description ?? []).map((entry) => (
       <p class="cv-military-description">{localize("line" in entry ? entry.line : entry, lang)}</p>
@@ -26,7 +28,8 @@ const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
 
 <style>
   .cv-entry.cv-military-service {
-    padding-block: 4px;
+    padding-block: 5px;
+    margin-block: 12px;
   }
 
   .cv-military-service::before {
@@ -42,48 +45,32 @@ const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
     min-width: 0;
   }
 
-  .cv-military-body > .cv-military-kind,
-  .cv-military-body > .cv-military-identity,
-  .cv-military-body > .cv-military-facts,
-  .cv-military-body > .cv-military-description {
-    margin: 0;
-    white-space: normal;
-  }
-
-  .cv-military-body > .cv-military-kind {
-    display: block;
-    color: var(--muted);
-    font-size: 0.72rem;
-    font-weight: 650;
-    line-height: 1.4;
-  }
-
-  .cv-military-identity {
-    font-size: 0.92rem;
-    line-height: 1.45;
-    font-weight: 650;
-  }
-
-  .cv-military-body > .cv-military-facts {
+  .cv-military-heading {
     display: flex;
-    gap: 0 8px;
     flex-wrap: wrap;
+    gap: 2px 9px;
     align-items: baseline;
-    margin-top: 2px;
+    margin: 0 0 2px;
   }
 
-  .cv-military-rank,
-  .cv-military-period,
-  .cv-military-body > .cv-military-description {
-    color: var(--muted);
-    font-size: 0.77rem;
-    line-height: 1.45;
+  .cv-military-heading > .cv-entry-title,
+  .cv-military-heading > .cv-military-period {
+    margin: 0;
   }
 
   .cv-military-period { white-space: nowrap; }
 
+  .cv-military-body > .cv-military-meta,
   .cv-military-body > .cv-military-description {
     display: block;
-    margin-top: 3px;
+    white-space: normal;
+    margin: 0;
+  }
+
+  .cv-military-body > .cv-military-description {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.77rem;
+    line-height: 1.45;
   }
 </style>
