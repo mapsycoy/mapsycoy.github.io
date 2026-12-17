@@ -63,21 +63,21 @@
         "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@d1ad9853aefcea3fe73c4910cc887e0eabba9227/uploads/cv/cv-logo-sac-type-c.svg",
         "alt": {
           "ko": "",
-          "en": "SAC"
+          "en": "Seoul Arts Center"
         }
       },
       {
         "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@25d3b157e7e8df5c2263d3e7052e8715340e0db1/uploads/cv/cv-logo-snue-general.svg",
         "alt": {
           "ko": "",
-          "en": "SNUE"
+          "en": "Seoul National University of Education"
         }
       },
       {
         "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-sen.svg",
         "alt": {
           "ko": "",
-          "en": "SMOE"
+          "en": "Seoul Metropolitan Office of Education"
         }
       }
     ],
@@ -85,7 +85,7 @@
       {
         "institution": {
           "ko": "예술의전당",
-          "en": "SAC"
+          "en": "Seoul Arts Center"
         },
         "period": {
           "ko": "",
@@ -94,13 +94,13 @@
         "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@d1ad9853aefcea3fe73c4910cc887e0eabba9227/uploads/cv/cv-logo-sac-type-c.svg",
         "alt": {
           "ko": "SAC",
-          "en": "SAC"
+          "en": "Seoul Arts Center"
         }
       },
       {
         "institution": {
           "ko": "서울교육대학교",
-          "en": "SNUE"
+          "en": "Seoul National University of Education"
         },
         "period": {
           "ko": "",
@@ -109,13 +109,13 @@
         "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@25d3b157e7e8df5c2263d3e7052e8715340e0db1/uploads/cv/cv-logo-snue-general.svg",
         "alt": {
           "ko": "SNUE",
-          "en": "SNUE"
+          "en": "Seoul National University of Education"
         }
       },
       {
         "institution": {
           "ko": "서울특별시교육청",
-          "en": "SMOE"
+          "en": "Seoul Metropolitan Office of Education"
         },
         "period": {
           "ko": "",
@@ -124,7 +124,7 @@
         "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-logo-sen.svg",
         "alt": {
           "ko": "SMOE",
-          "en": "SMOE"
+          "en": "Seoul Metropolitan Office of Education"
         }
       }
     ]
