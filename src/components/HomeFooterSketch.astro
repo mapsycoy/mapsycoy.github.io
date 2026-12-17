@@ -15,7 +15,7 @@ const { walkSpeed = 1 } = Astro.props;
         </g>
         <g data-bloom transform="translate(1 -21)">
           <path data-bud class="sketch-fill" d="M0 0Z" />
-          {Array.from({ length: 8 }, (_, index) => <path data-petal={index} class="sketch-fill" d="M0 -2Z" />)}
+          {Array.from({ length: 8 }, (_, index) => <path data-petal={index} class="sketch-fill" d="M0 0Z" vector-effect="non-scaling-stroke" />)}
           <path data-cup class="sketch-fill" d="M0 0Z" visibility="hidden" />
           <path data-flower-center d="M-1-3Q2-5 3-2Q3 1 0 1Q-3 0-1-3Z" fill="currentColor" stroke="none" />
         </g>
@@ -97,6 +97,29 @@ const { walkSpeed = 1 } = Astro.props;
   const put = (node: Element, name: string, value: string | number) => {
     const text = String(value); if (node.getAttribute(name) !== text) node.setAttribute(name, text);
   };
+  // Drawn profiles use the bloom center as their origin. Rotation places
+  // each shape once; opening only changes its scale, not its outline.
+  const petalInk = [
+    [
+      [-7, "M-.6 .7C-2.2-1-4.2-3.9-3.1-6.2C-2.5-7.6-.5-8.1.4-6.8C1.6-7.3 3-6.1 2.8-4.3C2.5-2.1 1.6-.3.6 .7Z", 1.03],
+      [66, "M-.7 .5C-2.5-1.7-3-4.6-1.9-6.4C-.9-7.9 1.5-7.5 2.4-6.1C3.4-4.8 2.2-1.9.5 .8Z", .94],
+      [136, "M-.8 .8Q-3.2-2.3-2.9-4.6C-2.6-6.1-.7-6.2.4-5.9C2.6-5.8 3.1-3.2 1.6-1.2L.5 .6Z", 1.05],
+      [207, "M-.7 .5C-2.6-1.1-4-4.5-2.5-6.1C-1.5-7.3.5-6.8 1.6-5.8C3.2-4.4 1.8-1.5.5 .7Z", .90],
+      [281, "M-.6 .6C-2.6-1.8-2.8-4.2-2-5.5C-1.3-7 .7-7.5 2-6.2C3.8-4.5 2.7-2.4.7 .6Z", .98],
+    ],
+    [
+      [-11, "M-.5 .5Q-2-3.4-1.4-6.5Q-1.1-8.8.4-9Q1.7-8.1 1-5L.5 .6Z", .97],
+      [32, "M-.5 .6Q-2.5-4.2-.8-7.5Q.2-9.1 1-7.5Q2-4.7.4 .6Z", .89],
+      [82, "M-.7 .5Q-1.8-2.7-1.3-6.8Q-.8-8 0-7.9Q1.6-6.9.9-4.7L.5 .7Z", 1.03],
+      [126, "M-.6 .7Q-2.2-3.1-1.2-6.1Q-.8-7.5.6-7.2Q2.3-6.4 1.5-4L.5 .7Z", .94],
+      [174, "M-.5 .6Q-1.7-2.7-1.4-5.8Q-1.3-7.3 0-7.6Q1.5-7 1.2-4.2L.4 .6Z", .95],
+      [221, "M-.6 .7Q-2.6-2.5-1.4-5.9Q-.8-7.4.3-7Q2-6.4 1.1-3.1L.5 .5Z", 1.02],
+      [268, "M-.6 .5Q-1.9-3-1.6-6.6Q-1.3-8.1.2-8.4Q1.7-7.5.9-4.3L.5 .5Z", .90],
+      [313, "M-.6 .6Q-2.2-3.2-1.6-6.2Q-1.1-8.2.4-8Q1.7-6.9 1.1-4.8L.5 .6Z", .99],
+    ],
+    [],
+  ] as const;
+  const cupInk = "M0 0C-3.9-.2-6.1-3.8-6.5-8.3Q-4.9-8.2-3-6.5Q-2.1-9.6-.3-10.2Q1.2-9.8 2.1-7.4Q4.3-8.9 5.7-9Q6-5.6 4.8-3.3Q3.1-.6 0 0Z";
   type InkPoint = { x: number; y: number; padding: number };
   class HomeFooterSketch extends HTMLElement {
     private world!: FooterAIWorld;
@@ -120,6 +143,8 @@ const { walkSpeed = 1 } = Astro.props;
     private frame = 0;
     private lastTime = 0;
     private lastPaint = 0;
+    private stageWidth = 0;
+    private gardenFrame?: { world: FooterAIWorld; width: number; scale: number; count: number; growing: number };
     private leaving = false;
     private pendingLanguage?: string;
     private chatState = 'closed';
@@ -147,6 +172,7 @@ const { walkSpeed = 1 } = Astro.props;
         petals: [...group.querySelectorAll<SVGPathElement>('[data-petal]')], cup: group.querySelector('[data-cup]')!, center: group.querySelector('[data-flower-center]')!, variant: -1, anchors: [],
       }));
       this.seed = this.querySelector('[data-seed]')!;
+      this.gardenFrame = undefined;
       for (const path of this.querySelectorAll<SVGPathElement>('[data-ground-ink],[data-body]')) {
         const length = path.getTotalLength(), padding = Number(path.getAttribute('stroke-width') || 0) / 2;
         for (let i = 0; i <= 120; i++) {
@@ -212,7 +238,9 @@ const { walkSpeed = 1 } = Astro.props;
     }
     private measure() {
       const stage = this.querySelector<HTMLElement>('.sketch-stage')!;
-      const scale = Math.max(1, this.getBoundingClientRect().height) / SCENE_HEIGHT;
+      const bounds = this.getBoundingClientRect();
+      this.stageWidth = bounds.width;
+      const scale = Math.max(1, bounds.height) / SCENE_HEIGHT;
       const width = stage.getBoundingClientRect().width / scale;
       if (this.world) { this.world.displayScale = scale; this.world.resize(width); }
       else { this.world = this.restoreWorld(width) ?? new FooterAIWorld(Math.random, width); this.world.displayScale = scale; }
@@ -273,26 +301,43 @@ const { walkSpeed = 1 } = Astro.props;
       const turn = reduced ? 0 : w.turn, amount = Math.abs(turn);
       const { sx, skew, shift, dx, dy } = aiProjection(turn);
       put(this.front, 'transform', `matrix(${f(sx)} ${f(skew)} 0 1 ${f(shift)} 0)`);
-      // Both faces share the original curved edge, not an approximate rectangle.
-      // One depth vector moves every back-edge point, including both corners.
-      const shared = this.edges.get(turn > 0 ? 'left' : 'right')!.map(p => ({ x: p.x * sx + shift, y: p.y + p.x * skew }));
-      const back = shared.map(p => ({ x: p.x + dx, y: p.y + dy }));
-      const sidePoints = [...shared, ...back.slice().reverse()];
-      const pathPoints = (points: { x: number; y: number }[]) => points.map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`).join(' ');
-      put(this.side, 'd', pathPoints(sidePoints) + 'Z');
-      put(this.sideOutline, 'd', pathPoints([shared[0], ...back, shared[shared.length - 1]]));
-      for (const part of [this.side, this.sideOutline]) put(part, 'visibility', amount > .015 ? 'visible' : 'hidden');
+      const showSide = amount > .015;
+      put(this.side, 'visibility', showSide ? 'visible' : 'hidden');
+      put(this.sideOutline, 'visibility', showSide ? 'visible' : 'hidden');
       const radians = angle * Math.PI / 180, sin = Math.sin(radians), cos = Math.cos(radians);
-      // The supporting ink edge stays planted while the opposite edge lifts.
       let support = -Infinity;
       for (const p of this.points) support = Math.max(support, (p.x * sx + shift) * sin + (p.y + p.x * skew) * cos + p.padding);
-      if (amount > .015) for (const p of sidePoints) support = Math.max(support, p.x * sin + p.y * cos + .55);
+      if (showSide) {
+        // Both faces share the original curved edge, not a rectangle.
+        const shared = this.edges.get(turn > 0 ? 'left' : 'right')!.map(p => ({ x: p.x * sx + shift, y: p.y + p.x * skew }));
+        const back = shared.map(p => ({ x: p.x + dx, y: p.y + dy }));
+        const sidePoints = [...shared, ...back.slice().reverse()];
+        const pathPoints = (points: { x: number; y: number }[]) => points.map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`).join(' ');
+        put(this.side, 'd', pathPoints(sidePoints) + 'Z');
+        put(this.sideOutline, 'd', pathPoints([shared[0], ...back, shared[shared.length - 1]]));
+        for (const p of sidePoints) support = Math.max(support, p.x * sin + p.y * cos + .55);
+      }
       put(this.character, 'transform', `translate(${f(x)} ${f(FLOOR - support)})`);
       put(this.body, 'transform', `rotate(${f(angle)})`);
       put(this.antenna, 'transform', `rotate(${f(reduced ? 0 : w.antenna + (listening ? -gesture * 2 : replying ? Math.sin(t * 6) * 4 : 0))} 24 36.5)`);
       put(this.face, 'transform', `translate(${f(reduced ? 0 : w.gaze)} 51.5) scale(1 ${reduced || active ? 1 : w.blink}) translate(0 -51.5)`);
-      const stageWidth = this.getBoundingClientRect().width;
-      this.style.setProperty('--chat-bubble-x', `${Math.max(33,Math.min(stageWidth - 33,x * this.world.displayScale))}px`);
+      const bubbleX = `${Math.max(33, Math.min(this.stageWidth - 33, x * w.displayScale))}px`;
+      if (this.style.getPropertyValue('--chat-bubble-x') !== bubbleX) this.style.setProperty('--chat-bubble-x', bubbleX);
+      this.renderGarden();
+      put(this.seed, 'visibility', !reduced && w.seed.visible ? 'visible' : 'hidden');
+      put(this.seed, 'transform', `translate(${f(w.seed.x)} ${f(FLOOR + w.seed.y)})`);
+      this.dataset.time = String(Math.round(w.time)); this.dataset.phase = reduced ? 'rest' : w.phase;
+
+    }
+    private renderGarden() {
+      const w = this.world;
+      // Only the newly planted flower grows. A still garden does no SVG work
+      // while the robot walks, looks around, or replies.
+      const growing = w.garden.at(-1)?.growth ?? 0;
+      const previous = this.gardenFrame;
+      if (previous?.world === w && previous.width === w.width && previous.scale === w.displayScale
+        && previous.count === w.garden.length && previous.growing === growing) return;
+      this.gardenFrame = { world: w, width: w.width, scale: w.displayScale, count: w.garden.length, growing };
       const visible = new Set(w.visibleGarden.map(flower => flower.slot));
       for (const [index, parts] of this.flowers.entries()) {
         const flower = w.garden[index];
@@ -303,52 +348,54 @@ const { walkSpeed = 1 } = Astro.props;
         put(parts.group, 'display', shown ? 'inline' : 'none');
         if (!shown || !flower) continue;
         const growth = flower.growth, variant = flower.variant;
+        const profile = petalInk[variant];
         if (parts.variant !== variant) {
           parts.variant = variant; put(parts.group, 'data-variant', variant);
           put(parts.stem, 'd', flowerForms[variant].stem);
+          profile.forEach(([, path, weight], index) => {
+            put(parts.petals[index], 'd', path);
+            put(parts.petals[index], 'stroke-width', weight);
+          });
+          if (variant === 2) put(parts.cup, 'd', cupInk);
           const length = parts.stem.getTotalLength(), tip = parts.stem.getPointAtLength(length);
           parts.anchors = flowerForms[variant].leaves.map(leaf => parts.stem.getPointAtLength(length * leaf.at));
           put(parts.bloom, 'transform', `translate(${f(tip.x)} ${f(tip.y)})`);
         }
-      const stages = flowerStages(growth);
-      put(parts.group, 'transform', `translate(${f(w.flowerPosition(flower.slot))} ${FLOOR})`);
-      put(parts.group, 'opacity', 1);
-      put(parts.stem, 'stroke-dasharray', 1); put(parts.stem, 'stroke-dashoffset', f(1 - stages.stem));
-      for (const [index, leaf] of parts.leaves.entries()) {
-        const form = flowerForms[variant].leaves[index];
-        if (!form) { put(leaf, 'visibility', 'hidden'); continue; }
-        const anchor = parts.anchors[index], opening = leafOpening(stages.stem, form.at), direction = form.direction;
-        put(leaf, 'transform', `translate(${f(anchor.x)} ${f(anchor.y)})`);
-        put(leaf, 'visibility', opening > .001 ? 'visible' : 'hidden');
-        const { length, rise, width } = form;
-        put(leaf.querySelector('path')!, 'd', `M0 0Q${f(direction * 3 * opening)} ${f(-opening)} ${f(direction * length * opening)} ${f(-rise * opening)}Q${f(direction * 3 * opening)} ${f(-width * opening)} 0 0Z`);
-      }
-      put(parts.bud, 'visibility', stages.bud > .001 ? 'visible' : 'hidden');
-      put(parts.bud, 'd', `M0 0Q${f(-3 * stages.bud)} ${f(-3 * stages.bud)} 0 ${f(-6 * stages.bud)}Q${f(3 * stages.bud)} ${f(-3 * stages.bud)} 0 0Z`);
-      put(parts.bud, 'opacity', f(1 - stages.petals));
-      const petalCount = variant === 0 ? 5 : variant === 1 ? 8 : 0;
-      for (const [index, petal] of parts.petals.entries()) {
+        const stages = flowerStages(growth);
+        put(parts.group, 'transform', `translate(${f(w.flowerPosition(flower.slot))} ${FLOOR})`);
+        put(parts.group, 'opacity', 1);
+        put(parts.stem, 'stroke-dasharray', 1); put(parts.stem, 'stroke-dashoffset', f(1 - stages.stem));
+        for (const [index, leaf] of parts.leaves.entries()) {
+          const form = flowerForms[variant].leaves[index];
+          if (!form) { put(leaf, 'visibility', 'hidden'); continue; }
+          const anchor = parts.anchors[index], opening = leafOpening(stages.stem, form.at), direction = form.direction;
+          put(leaf, 'transform', `translate(${f(anchor.x)} ${f(anchor.y)})`);
+          put(leaf, 'visibility', opening > .001 ? 'visible' : 'hidden');
+          const { length, rise, width } = form;
+          put(leaf.querySelector('path')!, 'd', `M0 0Q${f(direction * 3 * opening)} ${f(-opening)} ${f(direction * length * opening)} ${f(-rise * opening)}Q${f(direction * 3 * opening)} ${f(-width * opening)} 0 0Z`);
+        }
+        put(parts.bud, 'visibility', stages.bud > .001 ? 'visible' : 'hidden');
+        put(parts.bud, 'd', `M0 0Q${f(-3 * stages.bud)} ${f(-3 * stages.bud)} 0 ${f(-6 * stages.bud)}Q${f(3 * stages.bud)} ${f(-3 * stages.bud)} 0 0Z`);
+        put(parts.bud, 'opacity', f(1 - stages.petals));
+        const tilt = [-3, 4, 0, 6, -5][flower.slot % 5];
+        for (const [index, petal] of parts.petals.entries()) {
+          const shape = profile[index];
+          const delay = ((index * 3) % parts.petals.length) * .025;
+          const opening = Math.max(0, (stages.petals - delay) / (1 - delay));
+          put(petal, 'visibility', shape && opening > .001 ? 'visible' : 'hidden');
+          if (shape && opening > .001) {
+            const spread = .55 + opening * .45;
+            put(petal, 'transform', `translate(0 -2) rotate(${shape[0] + tilt}) scale(${f(opening * spread)} ${f(opening)})`);
+          }
+        }
         const open = stages.petals;
-        put(petal, 'visibility', index < petalCount && open > .001 ? 'visible' : 'hidden');
-        if (index >= petalCount) continue;
-        const a = -Math.PI / 2 + index * Math.PI * 2 / petalCount;
-        const radius = (variant === 1 ? 8.2 : 6) + [.8, -.3, .4, -.5, .2, -.4, .3, -.2][index];
-        const polar = (angle: number, r: number) => ({ x: Math.cos(angle) * r, y: -2 + Math.sin(angle) * r });
-        const spread = variant === 1 ? .24 : .65;
-        const left = polar(a - .35, 1.2), right = polar(a + .35, 1.2), c1 = polar(a - spread, 1.8 + open * 3.8), c2 = polar(a + spread, 1.8 + open * 3.8);
-        const tip = { x: Math.cos(a) * radius * open, y: -6 * (1 - open) + (-2 + Math.sin(a) * radius) * open };
-        put(petal, 'visibility', open > .001 ? 'visible' : 'hidden');
-        put(petal, 'd', `M${f(left.x)} ${f(left.y)}Q${f(c1.x)} ${f(c1.y)} ${f(tip.x)} ${f(tip.y)}Q${f(c2.x)} ${f(c2.y)} ${f(right.x)} ${f(right.y)}Z`);
+        put(parts.cup, 'visibility', variant === 2 && open > .001 ? 'visible' : 'hidden');
+        if (variant === 2) put(parts.cup, 'transform', `rotate(${tilt * .55}) scale(${f(.15 + .85 * open)} ${f(.60 + .40 * open)})`);
+        put(parts.center, 'opacity', variant === 2 ? 0 : f(Math.max(0, Math.min(1, (open - .4) / .6))));
       }
-      const open = stages.petals, cupWidth = .15 + .85 * open, cupHeight = 6 + 3 * open;
-      put(parts.cup, 'visibility', variant === 2 && open > .001 ? 'visible' : 'hidden');
-      put(parts.cup, 'd', `M0 0Q${f(-6 * cupWidth)} -1 ${f(-6 * cupWidth)} ${f(-cupHeight)}Q${f(-2 * cupWidth)} ${f(-cupHeight * .55)} 0 ${f(-cupHeight - open)}Q${f(2 * cupWidth)} ${f(-cupHeight * .55)} ${f(6 * cupWidth)} ${f(-cupHeight)}Q${f(6 * cupWidth)} -1 0 0Z`);
-      put(parts.center, 'opacity', variant === 2 ? 0 : f(Math.max(0, Math.min(1, (stages.petals - .4) / .6))));
-      }
-      put(this.seed, 'visibility', !reduced && w.seed.visible ? 'visible' : 'hidden');
-      put(this.seed, 'transform', `translate(${f(w.seed.x)} ${f(FLOOR + w.seed.y)})`);
-      this.dataset.time = String(Math.round(w.time)); this.dataset.phase = reduced ? 'rest' : w.phase;
-      this.dataset.flowers = String(visible.size); this.dataset.storedFlowers = String(w.garden.length); this.dataset.capacity = String(w.capacity);
+      this.dataset.flowers = String(visible.size);
+      this.dataset.storedFlowers = String(w.garden.length);
+      this.dataset.capacity = String(w.capacity);
     }
     disconnectedCallback() {
       this.saveSession(); this.running = false; cancelAnimationFrame(this.frame); this.frame = 0; this.lastTime = 0;
