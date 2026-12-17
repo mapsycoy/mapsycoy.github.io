@@ -60,7 +60,7 @@
     },
     "logos": [
       {
-        "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@d1ad9853aefcea3fe73c4910cc887e0eabba9227/uploads/cv/cv-logo-sac-type-c.svg",
+        "src": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@2160c5844b57870703d50be0a56f4e5ded9b6c85/uploads/cv/cv-logo-sac-type-c-adaptive.svg",
         "alt": {
           "ko": "",
           "en": "Seoul Arts Center"
@@ -91,7 +91,7 @@
           "ko": "",
           "en": "2008 - 2012"
         },
-        "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@d1ad9853aefcea3fe73c4910cc887e0eabba9227/uploads/cv/cv-logo-sac-type-c.svg",
+        "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@2160c5844b57870703d50be0a56f4e5ded9b6c85/uploads/cv/cv-logo-sac-type-c-adaptive.svg",
         "alt": {
           "ko": "SAC",
           "en": "Seoul Arts Center"
