@@ -8,6 +8,9 @@ workType: independent
 artistOrRole:
   ko: 제작자
   en: Maker
+cardRole:
+  ko: "AI 역할극과 생성 영상을 연결한 웹 데모 제작"
+  en: "Created a web demo combining AI role-play and generated video"
 venue:
   ko: 국민대 조형대
   en: KMU Design

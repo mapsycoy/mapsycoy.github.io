@@ -401,6 +401,13 @@ collections:
             name: en
             widget: string
             required: false
+      - label: Card contribution / 카드 역할 한 줄
+        name: cardRole
+        widget: object
+        required: false
+        fields:
+          - { label: Korean, name: ko, widget: string, required: false }
+          - { label: English, name: en, widget: string, required: false }
       - label: Venue
         name: venue
         widget: object

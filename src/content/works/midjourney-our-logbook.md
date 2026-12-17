@@ -8,6 +8,9 @@ workType: independent
 artistOrRole:
   ko: 제작자
   en: Maker
+cardRole:
+  ko: "미술영재아카데미 출신들의 근황을 담은 다큐멘터리 제작"
+  en: "Produced a documentary about former students of the Art Gifted Academy"
 venue:
   ko: 서울예술의전당
   en: Seoul Arts Center

@@ -8,6 +8,9 @@ workType: collaborative
 artistOrRole:
   ko: 외부 협업
   en: External Contributor
+cardRole:
+  ko: "프로젝트 이름·세계관·콘텐츠 제작"
+  en: "Project naming, worldbuilding, and content production"
 venue:
   ko: 에임인텔리전스, 서울 · 교토, 일본
   en: Aim Intelligence, Seoul · Kyoto, Japan

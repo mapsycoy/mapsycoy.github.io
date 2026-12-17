@@ -8,6 +8,9 @@ workType: collaborative
 artistOrRole:
   ko: 제작자
   en: Maker
+cardRole:
+  ko: "참가사 의뢰 일러스트·3D 루프 영상 제작"
+  en: "Commissioned illustration and 3D loop animation for exhibitors"
 venue:
   ko: 수원메쎄 /  송도컨벤시아
   en: Suwon Messe / Songdo Convensia

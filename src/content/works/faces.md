@@ -8,6 +8,9 @@ workType: collaborative
 artistOrRole:
   ko: 컨셉아티스트 · 일러스트레이터
   en: Concept Artist · Illustrator
+cardRole:
+  ko: "3D 단편영화 콘셉트 아트·포스터 일러스트"
+  en: "Concept art and poster illustration for the 3D short"
 venue:
   ko: 국민대 조형대
   en: KMU Design

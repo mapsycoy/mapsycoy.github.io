@@ -8,6 +8,9 @@ workType: collaborative
 artistOrRole:
   ko: 애니메이터 · 일러스트레이터
   en: " Animator · Illustrator"
+cardRole:
+  ko: "일부 에피소드 애니메이션·일러스트 작업"
+  en: "Animation and illustration for selected episodes"
 venue:
   ko: 스튜디오 장삐쭈
   en: Studio JBBJ
