@@ -2884,7 +2884,7 @@ html[lang="ko"] .cv-page {
 /* CV profile and education share the same grid in both languages. */
 .cv-profile-main {
   display: grid;
-  grid-template-columns: minmax(0, 37.25%) minmax(0, 1fr);
+  grid-template-columns: max(358px, 37.25%) minmax(0, 1fr);
   gap: 28px;
   align-items: start;
   padding: 0 0 40px;
@@ -2959,17 +2959,6 @@ html[lang="ko"] .cv-page {
   color: var(--muted);
 }
 
-.cv-profile-education-minor::before {
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  margin: 0 7px;
-  border-radius: 50%;
-  background: currentColor;
-  content: "";
-  vertical-align: 0.22em;
-}
-
 .cv-school-content > .cv-entry-description {
   font-size: 0.9rem;
   line-height: 1.4;
@@ -2980,7 +2969,7 @@ html[lang="ko"] .cv-page {
   display: grid;
   min-width: 0;
   gap: 8px;
-  margin-block-start: 16px;
+  margin-block-start: 2px;
   margin-inline-start: calc(var(--cv-school-mark) + var(--cv-school-gap));
 }
 
@@ -3050,11 +3039,8 @@ html[lang="en"] .cv-certificate-meta {
     grid-template-rows: auto;
     gap: 20px;
   }
-  .cv-profile-education-minor {
-    display: block;
-  }
-  .cv-profile-education-minor::before {
-    content: none;
+  .cv-certificate {
+    margin-block-start: 16px;
   }
 }
 
