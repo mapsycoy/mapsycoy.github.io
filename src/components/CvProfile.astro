@@ -34,17 +34,11 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
     </div>
     <section class="cv-profile-about" aria-labelledby="cv-about-title">
       <h2 id="cv-about-title" class="cv-profile-label">About</h2>
-      {lang === "ko" ? (
-        <>
-          <p>MAPSYCOY는 오독에서 시작된 이름입니다. 어려서 높이 뛴다고 ‘마사이’라 불리던 저는 친구들이 그 철자를 <i lang="en">ma psy</i>로 잘못 알면서 ‘맵시’가 되었고, <i lang="en">mapsy</i>는 이미 주인이 있어 끝 글자를 맞춰 <i lang="en">coy</i>를 덧붙였습니다.</p>
-          <p>글을 쓸 때만큼은 이 이름이 태어난 방식 그대로, 제가 미처 생각하지 못한 해석이 스며들 빈칸을 남겨둡니다.</p>
-        </>
-      ) : (
-        <>
-          <p>MAPSYCOY began with a misreading. As a kid, I jumped high enough to earn the nickname “Masai.” My friends thought it was spelled <i>ma psy</i> and started calling me “Maepsi” (<span lang="ko">맵시</span>). When I found that <i>mapsy</i> was already taken, I added <i>coy</i> to echo the final letter.</p>
-          <p>When I write, I leave room for readings I hadn’t thought of, much like the one that gave me this name.</p>
-        </>
-      )}
+      <p>
+        {lang === "ko"
+          ? "그림을 그리고 콘텐츠를 만들던 저는 지금 글을 쓰고 연구합니다. AI가 많은 것을 바꾸는 시대에, 그래도 바뀌지 않는 것들을요. 아이가 그림에 담는 상상, 오래 함께한 캐릭터를 향한 애착 같은 것들입니다."
+          : "I used to draw and make content. Now I write and do research. I’m interested in what stays with us even as AI changes so much: the imagination a child puts into a drawing, or the affection we feel for a character we’ve known for years."}
+      </p>
     </section>
   </div>
   <section class="cv-profile-education" aria-labelledby="cv-education-title">
