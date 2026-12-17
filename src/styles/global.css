@@ -2890,9 +2890,12 @@ html[lang="ko"] .cv-page {
   padding: 0 0 40px;
 }
 
+.cv-profile-identity {
+  align-self: end;
+}
+
 .cv-profile-photo {
   position: relative;
-  align-self: end;
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
