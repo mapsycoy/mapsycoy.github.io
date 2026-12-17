@@ -1,0 +1,80 @@
+---
+import type { ExperienceItem } from "../data/cv";
+import { localize, type Language } from "../utils/i18n";
+
+interface Props {
+  item: ExperienceItem;
+  lang: Language;
+}
+
+const { item, lang } = Astro.props;
+const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
+---
+<article class="cv-military-service">
+  <div class="cv-military-body">
+    <h3 class="cv-military-kind">{title}</h3>
+    <p class="cv-military-identity">
+      <span>{localize(item.organization, lang)}</span>
+      <span class="cv-military-rank"> · {localize(item.role, lang)}</span>
+    </p>
+    {(item.description ?? []).map((entry) => (
+      <p class="cv-military-description">{localize("line" in entry ? entry.line : entry, lang)}</p>
+    ))}
+  </div>
+  <p class="cv-entry-period cv-military-period">{localize(item.period, lang)}</p>
+</article>
+
+<style>
+  .cv-military-service {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+    margin-inline-start: 20px;
+    border-inline-start: 2px solid var(--muted);
+    padding: 4px 0 4px 11px;
+  }
+
+  .cv-military-body { min-width: 0; }
+
+  .cv-military-kind,
+  .cv-military-identity,
+  .cv-military-description,
+  .cv-military-period {
+    margin: 0;
+  }
+
+  .cv-military-kind {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .cv-military-identity {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .cv-military-rank,
+  .cv-military-description {
+    color: var(--muted);
+    font-size: 0.77rem;
+  }
+
+  .cv-military-description { margin-top: 3px; }
+
+  .cv-military-period {
+    white-space: nowrap;
+    justify-self: end;
+  }
+
+  @media (max-width: 520px) {
+    .cv-military-service {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+
+    .cv-military-period { justify-self: start; }
+  }
+</style>

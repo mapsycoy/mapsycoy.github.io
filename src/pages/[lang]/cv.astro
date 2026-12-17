@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import CvDescriptionItem from "../../components/CvDescriptionItem.astro";
 import CvProfile from "../../components/CvProfile.astro";
+import CvMilitaryService from "../../components/CvMilitaryService.astro";
 import { marked } from "marked";
 import { experiences, projects, publications, type MediaItem } from "../../data/cv";
 import { getLanguageFromParams, languages, localize, type Language } from "../../utils/i18n";
@@ -41,7 +42,9 @@ const publicationVenueLine = (item: any) => {
     <section class="cv-section-block" aria-labelledby="experience-heading">
       <h2 class="cv-section-header" id="experience-heading">Experience</h2>
       <div class="cv-list">
-        {experiences.map((item) => (
+        {experiences.map((item) => item.employmentType?.en === "Military Service" ? (
+          <CvMilitaryService item={item} lang={lang} />
+        ) : (
           <article class="cv-entry">
             <div class="cv-entry-logo" aria-hidden="true">
               {item.logo && (
