@@ -2942,6 +2942,10 @@ html[lang="ko"] .cv-page {
   object-fit: contain;
 }
 
+.cv-school-logo img[src$="/cv-logo-yonsei.svg"] {
+  transform: scale(1.05);
+}
+
 .cv-profile-education-title {
   margin: 0;
   font-size: 1rem;
