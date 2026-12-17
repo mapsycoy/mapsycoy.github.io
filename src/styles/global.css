@@ -3079,7 +3079,14 @@ html[lang="ko"] .cv-page {
 }
 
 html[lang="en"] .cv-certificate-meta {
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, min(57%, 17rem)) minmax(0, 1fr);
+}
+
+@media (min-width: 681px) {
+  html[lang="en"] .cv-profile-header > .cv-profile-photo,
+  html[lang="en"] .cv-profile-about {
+    align-self: end;
+  }
 }
 
 .cv-certificate-meta > span:first-child {
