@@ -2976,6 +2976,12 @@ html[lang="ko"] .cv-page {
   align-items: start;
 }
 
+/* Match the 32px between standard Experience entries (14px grid gap + 18px). */
+.cv-profile-education-item + .cv-profile-education-item,
+.cv-profile-education-item + .cv-certificate {
+  margin-block-start: 18px;
+}
+
 .cv-school-logo img {
   display: block;
   width: var(--cv-school-mark);
