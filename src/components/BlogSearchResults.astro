@@ -4,6 +4,7 @@ import { defaultLanguage, type Language } from "../utils/i18n";
 
 type Props = { lang?: Language };
 const { lang = defaultLanguage } = Astro.props;
+const formats = [...blogTags, "Note"];
 const isKo = lang === "ko";
 const languagePrefix = lang === defaultLanguage ? "" : "/" + lang;
 const blogPath = languagePrefix + "/blog/";
@@ -35,7 +36,7 @@ const searchPath = languagePrefix + "/blog/search/";
           <input type="radio" name="blog-search-format" data-filter-name="Format" value="" />
           <span>All</span>
         </label>
-        {blogTags.map((tag) => (
+        {formats.map((tag) => (
           <label>
             <input type="radio" name="blog-search-format" data-filter-name="Format" value={tag} />
             <span>{tag}</span>
@@ -53,7 +54,7 @@ const searchPath = languagePrefix + "/blog/search/";
   <p id="pagefind-search-fallback" class="blog-search-notice" hidden>{isKo ? "검색 색인을 찾지 못했습니다. 검색은 npm run build 이후의 미리보기에서 동작합니다." : "No search index found. Search works in the preview after npm run build."}</p>
 </section>
 
-<script is:inline define:vars={{ isKo, searchPath, blogTags }}>
+<script is:inline define:vars={{ isKo, searchPath, formats }}>
   (() => {
     const PAGE_SIZE = 8;
 
@@ -70,7 +71,7 @@ const searchPath = languagePrefix + "/blog/search/";
       const resultsRoot = mount.querySelector(".blog-search-results");
       const more = mount.querySelector(".blog-search-more");
       const initialParams = new URLSearchParams(location.search);
-      let activeFormat = blogTags.includes(initialParams.get("format")) ? initialParams.get("format") : "";
+      let activeFormat = formats.includes(initialParams.get("format")) ? initialParams.get("format") : "";
       let pagefind;
       let searchId = 0;
       let visibleCount = PAGE_SIZE;

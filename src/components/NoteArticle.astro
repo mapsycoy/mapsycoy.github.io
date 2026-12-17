@@ -47,6 +47,8 @@ const copy = lang === "ko"
   <article class="note-post" data-pagefind-body>
     <div class="pagefind-meta" hidden aria-hidden="true">
       <span data-pagefind-filter="Kind:Note"></span>
+      <span data-pagefind-filter="Format:Note"></span>
+      <span data-pagefind-meta="format:Note"></span>
       {(updated ?? date) && <span data-pagefind-meta={`date:${(updated ?? date)?.toISOString()}`}></span>}
       {seriesPosition && <span data-pagefind-filter={`Series:${localize(series[seriesPosition.seriesId].title, lang)}`}></span>}
       {seriesPosition && <span data-pagefind-meta={`series:Series ${formatSeriesNumber(series[seriesPosition.seriesId].number)} · ${seriesPosition.index + 1}/${seriesPosition.entries.length}`}></span>}
