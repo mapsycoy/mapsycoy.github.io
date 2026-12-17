@@ -32,19 +32,19 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
           {item.logo && <img src={item.logo} alt="" width="38" height="38" onerror="this.hidden=true" />}
         </div>
         <div class="cv-school-content">
-        <h2 class="cv-profile-education-title">{localize(item.institution, lang)}</h2>
-        <p class="cv-profile-education-institution">
-          {localize(item.degree, lang)}
-          {item.minor && localize(item.minor, lang) && <span class="cv-profile-education-minor">{localize(item.minor, lang)}</span>}
-        </p>
-        <p class="cv-entry-period">{localize(item.period, lang)}</p>
-        {educationDescriptionLines(item).length > 0 && (
-          <ul class={descriptionListClass(educationDescriptionLines(item))}>
-            {educationDescriptionLines(item).map((line: any) => (
-              <CvDescriptionItem line={line} lang={lang} showMarker={educationDescriptionLines(item).length > 1} />
-            ))}
-          </ul>
-        )}
+          <h2 class="cv-profile-education-title">{localize(item.degree, lang)}</h2>
+          <p class="cv-profile-education-institution">{localize(item.institution, lang)}</p>
+          {item.minor && localize(item.minor, lang) && (
+            <p class="cv-profile-education-institution cv-profile-education-minor">{localize(item.minor, lang)}</p>
+          )}
+          <p class="cv-entry-period">{localize(item.period, lang)}</p>
+          {educationDescriptionLines(item).length > 0 && (
+            <ul class={descriptionListClass(educationDescriptionLines(item))}>
+              {educationDescriptionLines(item).map((line: any) => (
+                <CvDescriptionItem line={line} lang={lang} showMarker={educationDescriptionLines(item).length > 1} />
+              ))}
+            </ul>
+          )}
         </div>
       </article>
     ))}
