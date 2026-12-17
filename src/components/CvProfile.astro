@@ -18,14 +18,37 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
 }));
 ---
 
-<section class="cv-profile-main" aria-label="Profile summary">
-  <div class="cv-profile-identity">
-    <div class="cv-profile-photo" aria-hidden={!profile.photo}>
-      {profile.photo && <img src={profile.photo} alt="" fetchpriority="high" onerror="this.hidden=true" />}
+<section class="cv-profile-main" aria-labelledby="cv-profile-name">
+  <div class="cv-profile-header">
+    {profile.photo && (
+      <div class="cv-profile-photo">
+        <img src={profile.photo} alt="" width="144" height="144" fetchpriority="high" onerror="this.hidden=true" />
+      </div>
+    )}
+    <div class="cv-profile-identity">
+      <h1 id="cv-profile-name" class="cv-profile-name">{localize(profile.name, lang)}</h1>
+      <p class="cv-profile-affiliation">
+        <span>{localize(education[0].institution, lang)}</span>
+        <span class="cv-profile-program">{localize(education[0].degree, lang)}</span>
+      </p>
     </div>
+    <section class="cv-profile-about" aria-labelledby="cv-about-title">
+      <h2 id="cv-about-title" class="cv-profile-label">About</h2>
+      {lang === "ko" ? (
+        <>
+          <p>MAPSYCOY는 오독에서 시작된 이름입니다. 어려서 높이 뛴다고 ‘마사이’라 불리던 저는 친구들이 그 철자를 <i lang="en">ma psy</i>로 잘못 알면서 ‘맵시’가 되었고, <i lang="en">mapsy</i>는 이미 주인이 있어 끝 글자를 맞춰 <i lang="en">coy</i>를 덧붙였습니다.</p>
+          <p>글을 쓸 때만큼은 이 이름이 태어난 방식 그대로, 제가 미처 생각하지 못한 해석이 스며들 빈칸을 남겨둡니다.</p>
+        </>
+      ) : (
+        <>
+          <p>MAPSYCOY began with a misreading. As a kid, I jumped high enough to earn the nickname “Masai.” My friends thought it was spelled <i>ma psy</i> and started calling me “Maepsi” (<span lang="ko">맵시</span>). When I found that <i>mapsy</i> was already taken, I added <i>coy</i> to echo the final letter.</p>
+          <p>When I write, I leave room for readings I hadn’t thought of, much like the one that gave me this name.</p>
+        </>
+      )}
+    </section>
   </div>
-  <div class="cv-profile-education" aria-label="Education">
-    <h1 class="cv-profile-name">{localize(profile.name, lang)}</h1>
+  <section class="cv-profile-education" aria-labelledby="cv-education-title">
+    <h2 id="cv-education-title" class="cv-profile-label">Education</h2>
     {education.map((item) => (
       <article class="cv-profile-education-item">
         <div class="cv-school-logo" aria-hidden="true">
@@ -68,7 +91,7 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
         ))}
       </div>
     </article>
-  </div>
+  </section>
 </section>
 
 <style>
