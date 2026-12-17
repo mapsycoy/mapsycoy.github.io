@@ -2959,11 +2959,6 @@ html[lang="ko"] .cv-page {
   color: var(--muted);
 }
 
-.cv-school-content > .cv-entry-description {
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
 .cv-certificate {
   align-self: end;
   display: grid;
