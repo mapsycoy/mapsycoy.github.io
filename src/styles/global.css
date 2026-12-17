@@ -3007,6 +3007,16 @@ html[lang="ko"] .cv-page {
   object-fit: contain;
 }
 
+.cv-certificate-logo img[src$="/cv-logo-sen.svg"] {
+  width: 28px;
+}
+
+@media (min-width: 861px) {
+  .cv-certificate-entry:last-child .cv-certificate-logo:has(img[src$="/cv-logo-sen.svg"]) {
+    min-height: 0;
+  }
+}
+
 .cv-certificate-meta {
   display: grid;
   grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
