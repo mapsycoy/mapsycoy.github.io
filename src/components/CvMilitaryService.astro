@@ -15,7 +15,7 @@ const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
     <h3 class="cv-military-kind">{title}</h3>
     <p class="cv-military-identity">
       <span>{localize(item.organization, lang)}</span>
-      <span class="cv-military-rank"> · {localize(item.role, lang)}</span><span class="cv-entry-period cv-military-period"> · {localize(item.period, lang)}</span>
+      <span class="cv-military-rank"> · {localize(item.role, lang)}</span>{" "}<span class="cv-entry-period cv-military-period"> · {localize(item.period, lang)}</span>
     </p>
     {(item.description ?? []).map((entry) => (
       <p class="cv-military-description">{localize("line" in entry ? entry.line : entry, lang)}</p>
