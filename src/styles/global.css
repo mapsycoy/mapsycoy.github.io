@@ -2892,6 +2892,7 @@ html[lang="ko"] .cv-page {
 
 .cv-profile-photo {
   position: relative;
+  align-self: end;
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
@@ -2917,7 +2918,7 @@ html[lang="ko"] .cv-page {
   display: grid;
   align-self: stretch;
   grid-template-rows: auto auto auto 1fr;
-  gap: 16px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -3011,7 +3012,7 @@ html[lang="ko"] .cv-page {
   width: 28px;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 981px) {
   .cv-certificate-entry:last-child .cv-certificate-logo:has(img[src$="/cv-logo-sen.svg"]) {
     min-height: 0;
   }
@@ -3037,7 +3038,7 @@ html[lang="en"] .cv-certificate-meta {
   font-size: 0.77rem;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .cv-profile-main {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
