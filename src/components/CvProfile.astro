@@ -42,7 +42,7 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
     </section>
   </div>
   <section class="cv-profile-education" aria-labelledby="cv-education-title">
-    <h2 id="cv-education-title" class="cv-profile-label">Education</h2>
+    <h2 id="cv-education-title" class="cv-section-header">Education</h2>
     {education.map((item) => (
       <article class="cv-profile-education-item">
         <div class="cv-school-logo" aria-hidden="true">
@@ -123,6 +123,10 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
 </script>
 
 <style>
+  .cv-profile-education > .cv-section-header {
+    margin-bottom: 4px; /* The education grid adds the other 14px. */
+  }
+
   .cv-profile-education-minor {
     display: inline-block;
     max-width: 100%;
