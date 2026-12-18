@@ -3,16 +3,16 @@
     "number": 1,
     "status": "active",
     "label": {
-      "ko": "아이 곁의 AI",
-      "en": "AI Beside the Child"
+      "ko": "아동 AI 리터러시",
+      "en": "Children’s AI Literacy"
     },
     "title": {
-      "ko": "아이 곁의 AI, 무엇을 남겨둘 것인가",
-      "en": "AI Beside the Child: What Should Be Left for the Child to Do?"
+      "ko": "아동 AI 리터러시",
+      "en": "Children’s AI Literacy"
     },
     "description": {
-      "ko": "아이의 상상력과 주체성을 지키면서 의미를 만들어 가는 과정을 돕는 AI의 조건을 살펴봅니다.",
-      "en": "This series explores how AI can support children in making meaning while preserving their imagination and agency."
+      "ko": "생성형 AI를 통한 아동의 표현력 증강 가능성 탐구",
+      "en": "Exploring the potential of generative AI to augment children’s expressive abilities"
     }
   },
   "ip-inheritance": {
