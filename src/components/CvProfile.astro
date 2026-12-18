@@ -32,7 +32,7 @@ const credentials: Credential[] = [
   {
     title: { ko: "The Future of Retail: Reimagining the Samsung Retail Experience", en: "The Future of Retail: Reimagining the Samsung Retail Experience" },
     issuer: { ko: "POLI.design", en: "POLI.design" },
-    participation: { ko: "역량 인증 배지", en: "Competency badge" },
+    participation: { ko: "과정 이수", en: "Course completion" },
     issued: { ko: "2026.12", en: "Dec 2026" },
     issuedISO: "2026-12",
     logo: `${credentialLogos}/cv-logo-polidesign.svg`,
@@ -137,7 +137,7 @@ const credentials: Credential[] = [
           </p>
           {item.href && (
             <p class="cv-credential-link">
-              <a href={item.href}>{lang === "ko" ? "배지 확인" : "View badge"} <span aria-hidden="true">↗</span></a>
+              <a href={item.href}>{lang === "ko" ? "역량 인증 배지 보기" : "View competency badge"} <span aria-hidden="true">↗</span></a>
             </p>
           )}
         </div>
