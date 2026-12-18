@@ -1,7 +1,7 @@
 ---
 import CvDescriptionItem from "./CvDescriptionItem.astro";
 import { artsGiftedEducationCertificate, education, profile } from "../data/cv";
-import { localize, type Language } from "../utils/i18n";
+import { localize, type Language, type LocalizedText } from "../utils/i18n";
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const descriptionListClass = (lines: unknown[]) =>
@@ -16,6 +16,32 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
   logo: logo.src,
   alt: logo.alt,
 }));
+type Credential = {
+  title: LocalizedText;
+  issuer: LocalizedText;
+  participation: LocalizedText;
+  issued: LocalizedText;
+  issuedISO: string;
+  href?: string;
+};
+
+const credentials: Credential[] = [
+  {
+    title: { ko: "The Future of Retail: Reimagining the Samsung Retail Experience", en: "The Future of Retail: Reimagining the Samsung Retail Experience" },
+    issuer: { ko: "POLI.design", en: "POLI.design" },
+    participation: { ko: "과정 참여", en: "Course participation" },
+    issued: { ko: "2026.12", en: "Dec 2026" },
+    issuedISO: "2026-12",
+    href: "https://app.myopenbadge.com/receive/KpjATsxYyV-885d9ed8de2ebe43624af6a1f50854b1-a2k7jB8L0Kuc-31797591721/LtxB-9aca508e640715748e4daebb0ca1fd82-vp17GX-4/public",
+  },
+  {
+    title: { ko: "메타버스 아카데미 3기", en: "Metaverse Academy, 3rd Cohort" },
+    issuer: { ko: "한국전파진흥협회", en: "Korea Radio Promotion Association" },
+    participation: { ko: "자율전공 수료", en: "Independent Study Track · Completed" },
+    issued: { ko: "2024.12", en: "Dec 2024" },
+    issuedISO: "2024-12",
+  },
+];
 ---
 
 <section class="cv-profile-main" aria-labelledby="cv-profile-name">
@@ -87,6 +113,29 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
   </section>
 </section>
 
+<section class="cv-section-block cv-credentials" aria-labelledby="cv-credentials-heading">
+  <h2 id="cv-credentials-heading" class="cv-section-header">Certifications</h2>
+  <div class="cv-list">
+    {credentials.map((item) => (
+      <article class="cv-entry cv-credential">
+        <div class="cv-entry-main">
+          <h3 class="cv-entry-title">{localize(item.title, lang)}</h3>
+          <p class="cv-entry-meta">
+            <span class="cv-entry-organization">{localize(item.issuer, lang)}</span>
+            <span> · {localize(item.participation, lang)}</span>
+          </p>
+          <p class="cv-entry-period">
+            <time datetime={item.issuedISO}>{localize(item.issued, lang)}</time>
+            {item.href && (
+              <span> · <a href={item.href}>{lang === "ko" ? "배지 확인" : "View badge"} <span aria-hidden="true">↗</span></a></span>
+            )}
+          </p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
 <script>
   // Match the text height in both dimensions when the available width allows.
   function observeEnglishCvPortrait() {
@@ -122,6 +171,24 @@ const certificateItems = artsGiftedEducationCertificate.items ?? artsGiftedEduca
 </script>
 
 <style>
+  .cv-credentials {
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .cv-credential > .cv-entry-main {
+    grid-column: 2;
+  }
+
+  .cv-credential .cv-entry-title {
+    overflow-wrap: anywhere;
+  }
+
+  .cv-credential .cv-entry-period a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
   .cv-profile-about > p:first-child {
     margin-top: 0;
   }
