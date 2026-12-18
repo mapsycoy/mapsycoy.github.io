@@ -2929,6 +2929,7 @@ html[lang="ko"] .cv-page {
 
 html[lang="en"] .cv-profile-about p {
   font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  line-height: 1.42;
 }
 
 .cv-profile-about p + p { margin-top: 8px; }
