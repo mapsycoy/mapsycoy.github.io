@@ -88,7 +88,7 @@ const paginationItems = (() => {
 {hub && currentPage === 1 ? (
   <div class="blog-hub">
     <BlogSeriesCarousel posts={hubPosts} notes={notes} lang={lang} />
-    <div class="blog-hub-lists">
+    <div class="blog-hub-lists" data-two-lists={nonSeriesPosts.length > 0 && posts.length > 0 ? "" : undefined}>
       <BlogHubList posts={nonSeriesPosts} lang={lang} sectionId="other-writing" pageParam="writingPage" title={lang === "ko" ? "시리즈 외 글" : "Other writing"} />
       <BlogHubList posts={posts} lang={lang} sectionId="news-archive" pageParam="newsPage" title="News / Archive" />
     </div>
@@ -197,7 +197,7 @@ const paginationItems = (() => {
   }
 
   @media (min-width: 1024px) {
-    .blog-hub-lists:has(> :global(#other-writing)):has(> :global(#news-archive)) {
+    .blog-hub-lists[data-two-lists] {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
@@ -205,7 +205,7 @@ const paginationItems = (() => {
       border-top: 1px solid var(--line);
       padding-top: 25px;
     }
-    .blog-hub-lists:has(> :global(#other-writing)):has(> :global(#news-archive)) > :global(.blog-news-archive) { min-width: 0; }
-    .blog-hub-lists:has(> :global(#other-writing)):has(> :global(#news-archive)) > :global(.blog-news-archive)::before { content: none; }
+    .blog-hub-lists[data-two-lists] > :global(.blog-news-archive) { min-width: 0; }
+    .blog-hub-lists[data-two-lists] > :global(.blog-news-archive)::before { content: none; }
   }
 </style>
