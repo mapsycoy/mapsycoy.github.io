@@ -3134,6 +3134,9 @@ html[lang="en"] .cv-profile-header > .cv-profile-photo {
 }
 
 @media (max-width: 365px) {
+  .cv-certificate-entry { align-items: start; }
+  .cv-certificate-logo { min-height: 0; }
+
   .cv-certificate-meta,
   html[lang="en"] .cv-certificate-meta {
     grid-template-columns: minmax(0, 1fr);
