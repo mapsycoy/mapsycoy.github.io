@@ -94,13 +94,14 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     --series-dot: #a9b0b6;
     --series-ip-paper: #e4ddf0;
     --series-child-paper: #f6edb8;
+    --series-note-ink: #262625;
+    --series-note-muted: #605d54;
+    --series-note-edge: rgb(38 38 37 / 17%);
     position: relative; display: block; min-width: 0;
     margin: 8px 0 18px;
   }
   :global(html[data-theme="dark"]) .series-carousel {
     --series-dot: #586575;
-    --series-ip-paper: #4b405b;
-    --series-child-paper: #5f5436;
   }
   .series-carousel::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -122,7 +123,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     .series-carousel-track[data-panning] { cursor: grabbing; user-select: none; }
   }
   .series-card-stack {
-    --series-paper: color-mix(in srgb, var(--bg) 94%, var(--text));
+    --series-paper: #eceae4;
     display: grid; justify-items: start; flex: 0 0 auto;
   }
   .series-card-stack[data-series-id="ip-inheritance"] { --series-paper: var(--series-ip-paper); }
@@ -133,12 +134,12 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     display: grid; align-content: center; gap: 2px;
     box-sizing: border-box; width: var(--series-mini-size); aspect-ratio: 1; text-align: center; padding: 2px 4px;
     font-size: 0.64rem; line-height: 1.1; word-break: keep-all; text-decoration: none;
-    border: 1px solid var(--line); color: var(--text);
+    border: 1px solid var(--series-note-edge); color: var(--series-note-ink);
     background: var(--series-paper);
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
     transform: rotate(-2.8deg);
   }
-  .series-mini-postit time { font-size: 0.58rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .series-mini-postit time { font-size: 0.58rem; color: var(--series-note-muted); font-variant-numeric: tabular-nums; }
   .series-mini-postit:hover { border-color: var(--muted); }
   .series-mini-postit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .series-card {
@@ -151,7 +152,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   /* Keep the hit area still while the paper and its artwork rotate together. */
   .series-card-face {
     position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
-    border: 1px solid var(--line); background: var(--series-paper);
+    border: 1px solid var(--series-note-edge); background: var(--series-paper); color: var(--series-note-ink);
     transform: translate3d(0, var(--drop), 0) rotate(var(--tilt));
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
     /* Keep the paper on the same compositing layer after it straightens. */
@@ -171,7 +172,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   .series-card-face::before {
     position: absolute; top: 9px; left: 10px;
     font-size: 0.67rem; font-weight: 500; line-height: 1;
-    font-variant-numeric: tabular-nums; color: var(--muted);
+    font-variant-numeric: tabular-nums; color: var(--series-note-muted);
     content: attr(data-series-number);
   }
   /* The label is outside the scroll track, so overflow never clips it. */
