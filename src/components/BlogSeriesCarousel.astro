@@ -84,22 +84,22 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
 </blog-series-carousel>
 
 <style>
-  .series-carousel { --series-card-size: 126px; --series-mini-size: 88px; display: block; min-width: 0; }
+  .series-carousel { --series-card-size: 126px; --series-mini-size: 60px; display: block; min-width: 0; }
   .series-carousel-track {
     position: relative; display: flex; align-items: flex-start; flex-wrap: wrap;
     gap: 19px; padding: 11px 7px 12px;
   }
   .series-card-stack { display: grid; justify-items: start; }
   .series-mini-postit {
-    display: grid; align-content: center; gap: 3px;
-    box-sizing: border-box; width: var(--series-mini-size); aspect-ratio: 1; text-align: center; scroll-margin-top: 150px; margin: 9px 0 0 8px; padding: 4px 7px;
-    font-size: 0.7rem; line-height: 1.2; word-break: keep-all; text-decoration: none;
+    display: grid; align-content: center; gap: 2px;
+    box-sizing: border-box; width: var(--series-mini-size); aspect-ratio: 1; text-align: center; scroll-margin-top: 150px; margin: 9px 0 0 8px; padding: 2px 4px;
+    font-size: 0.64rem; line-height: 1.1; word-break: keep-all; text-decoration: none;
     border: 1px solid var(--line); color: var(--text);
     background: color-mix(in srgb, var(--bg) 94%, var(--text));
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
     transform: rotate(-1.2deg);
   }
-  .series-mini-postit time { font-size: 0.61rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .series-mini-postit time { font-size: 0.58rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .series-mini-postit:hover { border-color: var(--muted); }
   .series-mini-postit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .series-card-stack[data-has-mini] .series-card::after { top: auto; bottom: calc(100% + 7px); }
@@ -172,7 +172,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   @keyframes series-backdrop-exit { from { opacity: 1; } to { opacity: 0; } }
   @media (max-width: 680px) {
     .series-carousel-track { gap: 16px; padding: 10px 6px 12px; }
-    .series-carousel { --series-card-size: 102px; --series-mini-size: 78px; }
+    .series-carousel { --series-card-size: 102px; --series-mini-size: 56px; }
     .series-mini-postit { margin-left: 4px; }
     .series-card-art { width: 82px; height: 52px; }
     .series-card::before { top: 7px; left: 8px; }
