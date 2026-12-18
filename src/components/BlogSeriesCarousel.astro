@@ -21,19 +21,16 @@ const isKo = lang === "ko";
         type="button"
         class="series-card"
         data-series-open={`series-panel-${group.id}`}
+        data-series-title={localize(group.metadata.title, lang)}
         aria-haspopup="dialog"
         aria-controls={`series-panel-${group.id}`}
         aria-label={`${localize(group.metadata.title, lang)} — ${isKo ? "글 목록 열기" : "View posts"}`}
       >
-        <span class="series-card-kicker">Series {String(group.metadata.number).padStart(2, "0")}</span>
-        <span class:list={["series-card-title", hasKoreanText(localize(group.metadata.title, lang)) && "ko-title"]}>{localize(group.metadata.title, lang)}</span>
-        <span class="series-card-description">{localize(group.metadata.description, lang)}</span>
-        <span class="series-card-bottom">
-          <span class="series-card-art" aria-hidden="true">
-            {group.id === "child-ai" && <SeriesOneIllustration />}
-            {group.id === "ip-inheritance" && <InheritanceSeriesIllustration />}
-          </span>
+        <span class="series-card-art" aria-hidden="true">
+          {group.id === "child-ai" && <SeriesOneIllustration />}
+          {group.id === "ip-inheritance" && <InheritanceSeriesIllustration />}
         </span>
+        {group.id !== "child-ai" && group.id !== "ip-inheritance" && <span class="series-card-fallback">{localize(group.metadata.title, lang)}</span>}
       </button>
     ))}
   </div>
@@ -77,18 +74,44 @@ const isKo = lang === "ko";
 
 <style>
   .series-carousel { display: block; min-width: 0; }
-  .series-carousel-track { position: relative; display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 0; }
-  .series-carousel-track::-webkit-scrollbar { display: none; }
-  .series-card { display: flex; flex-direction: column; flex: 0 0 calc((100% - 16px) / 2); min-width: 0; min-height: 280px; padding: 20px 22px 15px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; scroll-snap-align: start; scroll-margin-top: 150px; transition: background-color 160ms ease, border-color 160ms ease; }
-  .series-card:hover { border-color: var(--accent); background: var(--soft); }
-  .series-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  .series-card-kicker { font-size: 0.67rem; font-weight: 400; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .series-card-title { display: block; margin: 9px 0; font-size: 1.25rem; line-height: 1.4; font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
-  .series-card-description { font-size: 0.78rem; line-height: 1.7; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
-  .series-card-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: auto; padding-top: 12px; }
-  .series-card-art { width: 128px; height: 80px; margin-left: auto; flex: 0 0 128px; }
-  .series-card-art :global(.blog-series-illustration),
+  .series-carousel-track {
+    position: relative; display: flex; align-items: center; flex-wrap: wrap;
+    gap: 19px; padding: 11px 7px 12px;
+  }
+  .series-card {
+    --paper: color-mix(in srgb, var(--bg) 94%, var(--text));
+    --tilt: -1.9deg; --drop: 1px;
+    position: relative; display: grid; place-items: center; flex: 0 0 126px;
+    width: 126px; height: 112px; padding: 0; border: 1px solid var(--line); border-radius: 0;
+    background: var(--paper); color: var(--text); font: inherit; cursor: pointer;
+    transform: translateY(var(--drop)) rotate(var(--tilt));
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    scroll-margin-top: 150px;
+  }
+  .series-card:nth-child(even) { --tilt: 1.5deg; --drop: 4px; }
+  .series-card:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--bg) 89%, var(--text)); border-color: var(--muted);
+    transform: translateY(-1px) rotate(0);
+    box-shadow: 0 2px 5px color-mix(in srgb, var(--text) 10%, transparent);
+    z-index: 1;
+  }
+  .series-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .series-card::after {
+    position: absolute; top: calc(100% + 12px); left: 0;
+    padding: 5px 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    font-size: 0.72rem; line-height: 1.4; width: max-content; max-width: min(170px, 56vw);
+    word-break: keep-all; opacity: 0; pointer-events: none;
+    content: attr(data-series-title);
+  }
+  @media (hover: hover) { .series-card:hover::after { opacity: 1; } }
+  .series-card:focus-visible::after { opacity: 1; }
+  .series-card-art { display: block; width: 99px; height: 62px; }
+  .series-card-art:empty { display: none; }
+  .series-card-art :global(.blog-series-illustration) { width: 100%; height: 100%; margin: 0; color: inherit; }
+  .series-card-fallback { font-size: 0.72rem; padding: 8px; word-break: keep-all; }
   .series-drawer-art :global(.blog-series-illustration) { width: 128px; height: 80px; margin: 0; color: inherit; }
+  .series-card-kicker { font-size: 0.67rem; font-weight: 400; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
   .series-drawer { position: fixed; inset: 0 0 0 auto; width: min(560px, 55vw); max-width: 100%; height: 100vh; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--bg); color: var(--text); overflow: hidden; }
   .series-drawer[open] { display: flex; flex-direction: column; animation: series-drawer-enter 200ms ease-out; }
@@ -116,20 +139,17 @@ const isKo = lang === "ko";
   @keyframes series-drawer-enter { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
   @keyframes series-drawer-exit { from { transform: translateX(0); opacity: 1; } to { transform: translateX(24px); opacity: 0; } }
   @keyframes series-backdrop-exit { from { opacity: 1; } to { opacity: 0; } }
-  @media (min-width: 1024px) {
-    .series-card { flex-basis: calc((100% - 32px) / 3); }
-  }
   @media (max-width: 680px) {
-    .series-carousel-track { gap: 12px; }
-    .series-card { flex-basis: calc(100% - 28px); min-height: 285px; padding: 17px 18px 12px; }
-    .series-card-title { font-size: 1.22rem; }
+    .series-carousel-track { gap: 16px; padding: 10px 6px 12px; }
+    .series-card { width: 102px; height: 91px; flex-basis: 102px; }
+    .series-card-art { width: 82px; height: 52px; }
+    .series-card:nth-child(even)::after { left: auto; right: 0; }
     .series-drawer { width: 100%; border-left: 0; }
     .series-drawer-top { padding: max(12px, env(safe-area-inset-top)) 0 4px 20px; }
     .series-drawer-intro { padding: 0 20px 18px; }
     .series-drawer-intro h2 { font-size: 1.4rem; }
     .series-drawer-scroll { padding-right: 20px; padding-left: 20px; }
   }
-  @media (max-width: 360px) { .series-card { flex-basis: 100%; } }
   @media (max-height: 540px) { .series-drawer-art { display: none; } .series-drawer-intro p { margin-top: 8px; } }
   @media (prefers-reduced-motion: reduce) { .series-card { transition: none; } .series-drawer[open] { animation: none; } }
 </style>
