@@ -38,10 +38,12 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
         </span>
       </button>
       {miniPostits.filter((item) => item.data.series === group.id).map((item) => (
-        <a id={`mini-${item.id}`} class="series-mini-postit" href={miniPostitPath(item.id, lang)} aria-label={isKo ? item.data.title : item.data.titleEn}>
-          <span>{isKo ? item.data.label : item.data.labelEn}</span>
-          <time datetime={item.data.date.toISOString().slice(0, 10)}>{item.data.date.toISOString().slice(0, 7).replace("-", ".")}</time>
-        </a>
+        <div id={`mini-${item.id}`} class="series-mini-postit-target">
+          <a class="series-mini-postit" href={miniPostitPath(item.id, lang)} aria-label={isKo ? item.data.title : item.data.titleEn}>
+            <span>{isKo ? item.data.label : item.data.labelEn}</span>
+            <time datetime={item.data.date.toISOString().slice(0, 10)}>{item.data.date.toISOString().slice(0, 7).replace("-", ".")}</time>
+          </a>
+        </div>
       ))}
       </div>
     ))}
@@ -91,9 +93,11 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     gap: 19px; padding: 11px 7px 12px;
   }
   .series-card-stack { display: grid; justify-items: start; }
+  /* The return link scrolls here without focusing the interactive card. */
+  .series-mini-postit-target { scroll-margin-top: 150px; margin: 9px 0 0 8px; }
   .series-mini-postit {
     display: grid; align-content: center; gap: 2px;
-    box-sizing: border-box; width: var(--series-mini-size); aspect-ratio: 1; text-align: center; scroll-margin-top: 150px; margin: 9px 0 0 8px; padding: 2px 4px;
+    box-sizing: border-box; width: var(--series-mini-size); aspect-ratio: 1; text-align: center; padding: 2px 4px;
     font-size: 0.64rem; line-height: 1.1; word-break: keep-all; text-decoration: none;
     border: 1px solid var(--line); color: var(--text);
     background: color-mix(in srgb, var(--bg) 94%, var(--text));
@@ -183,7 +187,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   @media (max-width: 680px) {
     .series-carousel-track { gap: 16px; padding: 10px 6px 12px; }
     .series-carousel { --series-card-size: 102px; --series-mini-size: 56px; }
-    .series-mini-postit { margin-left: 4px; }
+    .series-mini-postit-target { margin-left: 4px; }
     .series-card-art { width: 82px; height: 52px; }
     .series-card-face::before { top: 7px; left: 8px; }
     .series-card-stack:nth-child(even) .series-card::after { left: auto; right: 0; }
@@ -253,6 +257,15 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
       };
 
       cards.forEach((card) => card.addEventListener("click", () => openPanel(card), options));
+      track.querySelectorAll<HTMLAnchorElement>(".series-mini-postit").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          // Don't let history restore a keyboard ring for a pointer navigation.
+          // Keyboard activation and opening in another tab keep their normal focus.
+          if (event.defaultPrevented || event.detail === 0 || event.button !== 0 ||
+              event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          if (document.activeElement === link) link.blur();
+        }, options);
+      });
       track.addEventListener("keydown", (event) => {
         if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
         const index = cards.indexOf(document.activeElement as HTMLButtonElement);
