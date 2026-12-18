@@ -136,7 +136,7 @@ const credentials: Credential[] = [
             <time datetime={item.issuedISO}>{localize(item.issued, lang)}</time>
           </p>
           {item.href && (
-            <p class="cv-credential-link">
+            <p class="cv-entry-description">
               <a href={item.href}>{lang === "ko" ? "역량 인증 배지 보기" : "View competency badge"} <span aria-hidden="true">↗</span></a>
             </p>
           )}
@@ -190,15 +190,6 @@ const credentials: Credential[] = [
     overflow-wrap: anywhere;
   }
 
-  .cv-credential-link {
-    margin: 6px 0 0;
-    font-size: 0.85rem;
-  }
-
-  .cv-credential-link a {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
 
   .cv-profile-about > p:first-child {
     margin-top: 0;
