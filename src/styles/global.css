@@ -3327,7 +3327,8 @@ html[lang="en"] .cv-profile-header > .cv-profile-photo {
   object-fit: contain;
 }
 
-.cv-entry-logo img[src$="/cv-logo-studio-jbbj.webp"] {
+.cv-entry-logo img[src$="/cv-logo-studio-jbbj.webp"],
+.cv-entry-logo img[src$="/cv-logo-polidesign.svg"] {
   border-radius: 16.6667%;
 }
 
