@@ -1,13 +1,11 @@
 ---
 import { getBlogPostSlug, getBlogPosts, getNewsPosts, sortBlogPosts } from "../data/blog";
-import { getNotes, getNoteTitle } from "../data/notes";
 import { defaultLanguage, localize, type Language } from "../utils/i18n";
 
 type Props = { lang?: Language };
 
 const { lang = defaultLanguage } = Astro.props;
 const posts = await getBlogPosts();
-const notes = await getNotes();
 const recentPosts = [
   ...sortBlogPosts(posts.filter((post) => post.data.tag === "Essay")).slice(0, 1).map((post) => ({
     href: `/blog/${getBlogPostSlug(post)}/`, track: post.data.tag, title: localize(post.data.title, lang),
@@ -17,11 +15,6 @@ const recentPosts = [
   })),
   ...getNewsPosts(posts).slice(0, 1).map((post) => ({
     href: `/blog/${getBlogPostSlug(post)}/`, track: post.data.tag, title: localize(post.data.title, lang),
-  })),
-  ...notes.slice(0, 1).map((note) => ({
-    href: `/blog/notes/${note.id}/`,
-    track: lang === "en" ? "Note \u00b7 KO" : "Note",
-    title: getNoteTitle(note, lang),
   })),
 ];
 const languagePrefix = lang === defaultLanguage ? "" : `/${lang}`;

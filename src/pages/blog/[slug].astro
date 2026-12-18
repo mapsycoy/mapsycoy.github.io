@@ -5,7 +5,6 @@ import BlogSeriesNav from "../../components/BlogSeriesNav.astro";
 import { render } from "astro:content";
 import { formatTitlePunctuation, getBlogPostSlug, getBlogPosts, getPostDateLabel, hasKoreanText, type BlogPost } from "../../data/blog";
 import { formatSeriesNumber, series } from "../../data/series";
-import { getNotes } from "../../data/notes";
 import { getSeriesEntryPosition } from "../../data/seriesEntries";
 import { defaultLanguage, localize, type Language } from "../../utils/i18n";
 import { smartenText } from "../../utils/smartTypography.mjs";
@@ -29,8 +28,7 @@ type Props = {
 };
 
 const { post, allPosts, lang = defaultLanguage } = Astro.props;
-const allNotes = await getNotes();
-const seriesPosition = getSeriesEntryPosition(allPosts, allNotes, { kind: "blog", item: post });
+const seriesPosition = getSeriesEntryPosition(allPosts, { kind: "blog", item: post });
 const postTitle = formatTitlePunctuation(localize(post.data.title, lang));
 const { Content, headings } = await render(post);
 const heroImageCaption = localize(post.data.heroImageCaption, lang).trim();

@@ -1,0 +1,29 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import TocRail from "./TocRail.astro";
+import { withLanguage, type Language } from "../utils/i18n";
+
+type Props = { item: CollectionEntry<"miniPostits">; lang: Language };
+const { item, lang } = Astro.props;
+const isKo = lang === "ko";
+const title = isKo ? item.data.title : item.data.titleEn;
+const date = item.data.date.toISOString().slice(0, 10);
+const { Content, headings } = await render(item);
+---
+<Layout title={title} description={isKo ? "아동 AI 리터러시의 초기 연구 구상" : "Early research ideas, written in Korean."} lang={lang} ogType="article" publishedTime={item.data.date.toISOString()}>
+  <article class="note-post">
+    <a class="work-back-link" href={`${withLanguage(lang, "/blog")}#mini-${item.id}`} aria-label={isKo ? "아동 AI 시리즈로 돌아가기" : "Back to the Children’s AI series"}>←</a>
+    <header class="note-header">
+      <div class="note-header-meta">{isKo ? "미니 포스트잇" : "Mini post-it"} · <time datetime={date}>{date.replaceAll("-", ".")}</time></div>
+      <h1 class:list={["note-title", isKo && "ko-title"]}>{title}</h1>
+      {!isKo && <p>This early draft is available in Korean.</p>}
+    </header>
+    <div class="note-content-shell">
+      {isKo && <TocRail headings={headings.filter((heading) => heading.depth === 2)} label="목차" />}
+      <div lang="ko" class="note-body">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Layout>

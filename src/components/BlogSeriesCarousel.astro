@@ -2,20 +2,23 @@
 import SeriesOneIllustration from "./SeriesOneIllustration.astro";
 import InheritanceSeriesIllustration from "./InheritanceSeriesIllustration.astro";
 import { hasKoreanText, type BlogPost } from "../data/blog";
-import type { NoteEntry } from "../data/notes";
-import { getMixedSeriesGroups, getSeriesEntryPath, getSeriesEntryTitle } from "../data/seriesEntries";
+import { getCollection } from "astro:content";
+import { miniPostitPath } from "../data/miniPostits";
+import { getSeriesGroups, getSeriesEntryPath, getSeriesEntryTitle } from "../data/seriesEntries";
 import { defaultLanguage, localize, type Language } from "../utils/i18n";
 
-type Props = { posts: BlogPost[]; notes: NoteEntry[]; lang?: Language };
-const { posts, notes, lang = defaultLanguage } = Astro.props;
-const groups = getMixedSeriesGroups(posts, notes)
+type Props = { posts: BlogPost[]; lang?: Language };
+const { posts, lang = defaultLanguage } = Astro.props;
+const groups = getSeriesGroups(posts)
   .sort((a, b) => b.metadata.number - a.metadata.number || a.id.localeCompare(b.id));
 const isKo = lang === "ko";
+const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
 <blog-series-carousel class="series-carousel" aria-label={isKo ? "시리즈" : "Series"}>
   <div class="series-carousel-track" data-series-track>
     {groups.map((group) => (
+      <div class="series-card-stack" data-has-mini={miniPostits.some((item) => item.data.series === group.id) ? "" : undefined}>
       <button
         id={`series-${group.id}`}
         type="button"
@@ -33,6 +36,13 @@ const isKo = lang === "ko";
         </span>
         {group.id !== "child-ai" && group.id !== "ip-inheritance" && <span class="series-card-fallback">{localize(group.metadata.title, lang)}</span>}
       </button>
+      {miniPostits.filter((item) => item.data.series === group.id).map((item) => (
+        <a id={`mini-${item.id}`} class="series-mini-postit" href={miniPostitPath(item.id, lang)} aria-label={isKo ? item.data.title : item.data.titleEn}>
+          <span>{isKo ? item.data.label : item.data.labelEn}</span>
+          <time datetime={item.data.date.toISOString().slice(0, 10)}>{item.data.date.toISOString().slice(0, 7).replace("-", ".")}</time>
+        </a>
+      ))}
+      </div>
     ))}
   </div>
 
@@ -76,9 +86,23 @@ const isKo = lang === "ko";
 <style>
   .series-carousel { display: block; min-width: 0; }
   .series-carousel-track {
-    position: relative; display: flex; align-items: center; flex-wrap: wrap;
+    position: relative; display: flex; align-items: flex-start; flex-wrap: wrap;
     gap: 19px; padding: 11px 7px 12px;
   }
+  .series-card-stack { display: grid; justify-items: start; }
+  .series-mini-postit {
+    display: grid; align-content: center; gap: 3px;
+    min-height: 44px; max-width: 112px; scroll-margin-top: 150px; margin: 9px 0 0 8px; padding: 4px 7px;
+    font-size: 0.7rem; line-height: 1.2; word-break: keep-all; text-decoration: none;
+    border: 1px solid var(--line); color: var(--text);
+    background: color-mix(in srgb, var(--bg) 94%, var(--text));
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
+    transform: rotate(-1.2deg);
+  }
+  .series-mini-postit time { font-size: 0.61rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .series-mini-postit:hover { border-color: var(--muted); }
+  .series-mini-postit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .series-card-stack[data-has-mini] .series-card::after { top: auto; bottom: calc(100% + 7px); }
   .series-card {
     --paper: color-mix(in srgb, var(--bg) 94%, var(--text));
     --tilt: -1.9deg; --drop: 1px;
@@ -90,7 +114,7 @@ const isKo = lang === "ko";
     transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
     scroll-margin-top: 150px;
   }
-  .series-card:nth-child(even) { --tilt: 1.5deg; --drop: 4px; }
+  .series-card-stack:nth-child(even) .series-card { --tilt: 1.5deg; --drop: 4px; }
   .series-card:is(:hover, :focus-visible) {
     background: color-mix(in srgb, var(--bg) 89%, var(--text)); border-color: var(--muted);
     transform: translateY(-1px) rotate(0);
@@ -149,9 +173,10 @@ const isKo = lang === "ko";
   @media (max-width: 680px) {
     .series-carousel-track { gap: 16px; padding: 10px 6px 12px; }
     .series-card { width: 102px; height: 91px; flex-basis: 102px; }
+    .series-mini-postit { max-width: 99px; margin-left: 4px; }
     .series-card-art { width: 82px; height: 52px; }
     .series-card::before { top: 7px; left: 8px; }
-    .series-card:nth-child(even)::after { left: auto; right: 0; }
+    .series-card-stack:nth-child(even) .series-card::after { left: auto; right: 0; }
     .series-drawer { width: 100%; border-left: 0; }
     .series-drawer-top { padding: max(12px, env(safe-area-inset-top)) 0 4px 20px; }
     .series-drawer-intro { padding: 0 20px 18px; }

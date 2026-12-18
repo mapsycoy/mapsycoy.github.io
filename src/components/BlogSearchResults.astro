@@ -4,7 +4,7 @@ import { defaultLanguage, type Language } from "../utils/i18n";
 
 type Props = { lang?: Language };
 const { lang = defaultLanguage } = Astro.props;
-const formats = [...blogTags, "Note"];
+const formats = blogTags;
 const isKo = lang === "ko";
 const languagePrefix = lang === defaultLanguage ? "" : "/" + lang;
 const blogPath = languagePrefix + "/blog/";

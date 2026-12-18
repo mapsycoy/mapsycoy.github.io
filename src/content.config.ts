@@ -167,25 +167,16 @@ const works = defineCollection({
   }),
 });
 
-const notes = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/notes" }),
+const miniPostits = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/mini-postits" }),
   schema: z.object({
-    title: z.string().optional(),
-    titleEn: z.string().optional(),
-    date: z.coerce.date().optional(),
-    updated: z.coerce.date().optional(),
-    status: z.enum(["draft", "working", "settled"]).default("working"),
-    series: seriesIdSchema.optional(),
-    seriesOrder: z.number().int().positive().optional(),
-    seriesHub: z.boolean().default(false),
-  }).superRefine((data, context) => {
-    if (!data.series && data.seriesOrder !== undefined) {
-      context.addIssue({ code: "custom", path: ["series"], message: "series is required when seriesOrder is set." });
-    }
-    if (!data.series && data.seriesHub) {
-      context.addIssue({ code: "custom", path: ["series"], message: "series is required when seriesHub is set." });
-    }
+    title: z.string(),
+    titleEn: z.string(),
+    label: z.string(),
+    labelEn: z.string(),
+    date: z.coerce.date(),
+    series: seriesIdSchema,
   }),
 });
 
-export const collections = { blog, works, notes };
+export const collections = { blog, works, miniPostits };

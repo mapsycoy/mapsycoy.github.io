@@ -1,0 +1,14 @@
+---
+import { getCollection } from "astro:content";
+import MiniPostitArticle from "../../../../components/MiniPostitArticle.astro";
+import { languages } from "../../../../utils/i18n";
+
+export async function getStaticPaths() {
+  const items = await getCollection("miniPostits");
+  return languages.flatMap((lang) => items.map((item) => ({
+    params: { lang, slug: item.id }, props: { item, lang },
+  })));
+}
+const { item, lang } = Astro.props;
+---
+<MiniPostitArticle item={item} lang={lang} />

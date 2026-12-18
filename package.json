@@ -5,7 +5,6 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "generate:note-labels": "node scripts/generate-note-graph-labels.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "build": "node scripts/build-optimized.mjs",
     "preview": "astro preview"

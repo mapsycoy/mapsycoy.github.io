@@ -48,25 +48,23 @@ export async function buildPublicKnowledge(root=process.cwd()) {
       await add('src/data/cv.json','cv',`CV — ${localize(cv.profile.name,lang)}`,lang,[`${heading}. ${descriptions.join(' ')}`],'published',hash(cvRaw),field==='education'?['학력','교육','공부해온 길','education','studied','degree']:field==='experiences'?['경력','일한','career','experience']:['프로젝트','projects'],{cvField:field,cvIdentity:cvEntryIdentity(field,item)});
     }
   }
-  for (const kind of ['blog','works','notes']) {
+  for (const kind of ['blog','works']) {
     const files = (await fs.readdir(path.join(root,'src/content',kind))).filter(f=>f.endsWith('.md')).sort();
     for (const file of files) {
       const source = `src/content/${kind}/${file}`, raw = await read(source);
       const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
       if (!match) continue;
       const meta = yaml.load(match[1],{schema:yaml.JSON_SCHEMA}), id=file.slice(0,-3);
-      const status=meta.status || (kind==='notes'?'working':'published');
-      const publicStatus=kind==='notes'?['working','settled'].includes(status):status==='published';
+      const status=meta.status || 'published';
+      const publicStatus=status==='published';
       const included=publicStatus&&!file.startsWith('_')&&!meta.private&&!meta.draft;
       if (!included) continue;
       revisions[source]=hash(raw);
-      const route=kind==='notes'?`blog/notes/${id}`:`${kind}/${kind==='blog'?meta.slug:id}`;
-      if(kind!=='works'&&meta.series)siteEntries.push({source,kind:kind==='notes'?'note':'article',series:meta.series,order:meta.seriesOrder??null,hub:meta.seriesHub===true,
-        title:kind==='notes'?{ko:meta.title||id,en:meta.titleEn||meta.title||id}:meta.title,status,
+      const route=`${kind}/${kind==='blog'?meta.slug:id}`;
+      if(kind!=='works'&&meta.series)siteEntries.push({source,kind:'article',series:meta.series,order:meta.seriesOrder??null,hub:meta.seriesHub===true,
+        title:meta.title,status,
         publishedAt:String(meta.publishedAt||meta.date||'').match(/^\d{4}-\d{2}-\d{2}/)?.[0]||null,url:`/${route}/`});
       for (const lang of ['ko','en']) {
-        // Notes have Korean body only; never fabricate an English translation.
-        if (kind==='notes'&&lang==='en') continue;
         const textBlocks=(meta.contentBlocks||[]).filter(b=>b.type==='text').map(b=>localize(b.body,lang));
         const info=kind==='works'?[['year','artistOrRole','venue'].map(k=>localize(meta[k],lang)).filter(Boolean).join(' · ')]:[];
         const originalDate=meta.publishedAt||meta.date;

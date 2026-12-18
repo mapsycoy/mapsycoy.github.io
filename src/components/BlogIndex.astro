@@ -16,7 +16,6 @@ import {
   type BlogTag,
 } from "../data/blog";
 import { defaultLanguage, localize, type Language } from "../utils/i18n";
-import { getNotes } from "../data/notes";
 import { getSeriesEntryPosition } from "../data/seriesEntries";
 
 type Props = {
@@ -52,11 +51,10 @@ const toPagePath = (page: number) => {
   return `${normalizedBasePath}/page/${page}/`;
 };
 const languagePrefix = lang === defaultLanguage ? "" : `/${lang}`;
-const notes = await getNotes();
 const nonSeriesPosts = hub ? getNonSeriesPosts(hubPosts) : [];
 const getPostTitle = (post: BlogPost) => formatTitlePunctuation(localize(post.data.title, lang));
 const getPostSeriesPositionLabel = (post: BlogPost) => {
-  const position = getSeriesEntryPosition(seriesPosts, notes, { kind: "blog", item: post });
+  const position = getSeriesEntryPosition(seriesPosts, { kind: "blog", item: post });
   if (!position) return "";
   return `${String(position.index + 1).padStart(2, "0")}/${String(position.entries.length).padStart(2, "0")}`;
 };
@@ -87,7 +85,7 @@ const paginationItems = (() => {
 
 {hub && currentPage === 1 ? (
   <div class="blog-hub">
-    <BlogSeriesCarousel posts={hubPosts} notes={notes} lang={lang} />
+    <BlogSeriesCarousel posts={hubPosts} lang={lang} />
     <div class="blog-hub-lists" data-two-lists={nonSeriesPosts.length > 0 && posts.length > 0 ? "" : undefined}>
       <BlogHubList posts={nonSeriesPosts} lang={lang} sectionId="other-writing" pageParam="writingPage" title={lang === "ko" ? "시리즈 외 글" : "Other writing"} />
       <BlogHubList posts={posts} lang={lang} sectionId="news-archive" pageParam="newsPage" title="News / Archive" />

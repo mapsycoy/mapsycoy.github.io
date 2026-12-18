@@ -5,14 +5,21 @@ import { unified } from "@astrojs/markdown-remark";
 import remarkGfm from "remark-gfm";
 import remarkDistChart from "./src/utils/remarkDistChart.mjs";
 import remarkMarkStrong from "./src/utils/remarkMarkStrong.mjs";
-import remarkWikilinks from "./src/utils/remarkWikilinks.mjs";
 import remarkAiOpinion from "./src/utils/remarkAiOpinion.mjs";
 import rehypeLinkPreviews from "./src/utils/rehypeLinkPreviews.mjs";
 import rehypeSmartTypography from "./src/utils/smartTypography.mjs";
-import rehypeNoteSections from "./src/utils/rehypeNoteSections.mjs";
 
 export default defineConfig({
   site: "https://mapsycoy.com",
+  redirects: Object.fromEntries(["", "/ko", "/en"].flatMap((prefix) => {
+    const base = prefix === "/ko" ? "/ko/blog/" : "/blog/";
+    return [
+      [`${prefix}/blog/notes`, base],
+      [`${prefix}/blog/notes/p4c-and-art-gifted-education`, `${base}#series-child-ai`],
+      [`${prefix}/blog/notes/child-ai-interaction-research-ideas`, `${base}mini/child-ai-interaction-research-ideas/`],
+      [`${prefix}/blog/notes/research-as-shared-inquiry`, base],
+    ];
+  })),
   devToolbar: {
     enabled: false,
   },
@@ -61,13 +68,13 @@ export default defineConfig({
         defaultLocale: "en",
         locales: { en: "en", ko: "ko" },
       },
-      filter: (page) => !page.includes("/admin"),
+      filter: (page) => !page.includes("/admin") && !page.includes("/blog/notes"),
     }),
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkAiOpinion, remarkWikilinks, remarkGfm, remarkMarkStrong, remarkDistChart],
-      rehypePlugins: [rehypeSmartTypography, rehypeLinkPreviews, rehypeNoteSections],
+      remarkPlugins: [remarkAiOpinion, remarkGfm, remarkMarkStrong, remarkDistChart],
+      rehypePlugins: [rehypeSmartTypography, rehypeLinkPreviews],
     }),
   },
 });
