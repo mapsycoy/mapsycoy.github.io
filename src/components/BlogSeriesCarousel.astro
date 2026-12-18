@@ -18,7 +18,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
 <blog-series-carousel class="series-carousel" aria-label={isKo ? "시리즈" : "Series"}>
   <div class="series-carousel-track" data-series-track>
     {groups.map((group) => (
-      <div class="series-card-stack" data-has-mini={miniPostits.some((item) => item.data.series === group.id) ? "" : undefined}>
+      <div class="series-card-stack" data-series-id={group.id} data-has-mini={miniPostits.some((item) => item.data.series === group.id) ? "" : undefined}>
       <button
         id={`series-${group.id}`}
         type="button"
@@ -87,30 +87,62 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
 </blog-series-carousel>
 
 <style>
-  .series-carousel { --series-card-size: 126px; --series-mini-size: 60px; display: block; min-width: 0; }
-  .series-carousel-track {
-    position: relative; display: flex; align-items: flex-start; flex-wrap: wrap;
-    gap: 19px; padding: 11px 7px 12px;
+  .series-carousel {
+    --series-card-size: 126px;
+    --series-mini-size: 60px;
+    --series-dot: #a9b0b6;
+    --series-ip-paper: #e4ddf0;
+    --series-child-paper: #f6edb8;
+    position: relative; display: block; min-width: 0;
+    margin: 8px 0 18px;
   }
-  .series-card-stack { display: grid; justify-items: start; }
+  :global(html[data-theme="dark"]) .series-carousel {
+    --series-dot: #586575;
+    --series-ip-paper: #4b405b;
+    --series-child-paper: #5f5436;
+  }
+  .series-carousel::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle, var(--series-dot) .86px, transparent 1.14px) 9px 9px / 19px 19px repeat;
+    mask-image:
+      linear-gradient(to right, transparent, #000 24px, #000 46%, transparent 94%),
+      linear-gradient(to bottom, transparent, #000 14px, #000 72%, transparent);
+    mask-composite: intersect;
+  }
+  .series-carousel-track {
+    position: relative; display: flex; align-items: flex-start; flex-wrap: nowrap;
+    box-sizing: border-box; min-height: 248px;
+    gap: 36px; padding: 27px 40px 22px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .series-carousel-track::-webkit-scrollbar { display: none; }
+  @media (pointer: fine) {
+    .series-carousel-track[data-pannable] { cursor: grab; }
+    .series-carousel-track[data-panning] { cursor: grabbing; user-select: none; }
+  }
+  .series-card-stack {
+    --series-paper: color-mix(in srgb, var(--bg) 94%, var(--text));
+    display: grid; justify-items: start; flex: 0 0 auto;
+  }
+  .series-card-stack[data-series-id="ip-inheritance"] { --series-paper: var(--series-ip-paper); }
+  .series-card-stack[data-series-id="child-ai"] { --series-paper: var(--series-child-paper); }
   /* The return link scrolls here without focusing the interactive card. */
-  .series-mini-postit-target { scroll-margin-top: 150px; margin: 9px 0 0 8px; }
+  .series-mini-postit-target { scroll-margin-top: 150px; margin: 12px 0 0 27px; }
   .series-mini-postit {
     display: grid; align-content: center; gap: 2px;
     box-sizing: border-box; width: var(--series-mini-size); aspect-ratio: 1; text-align: center; padding: 2px 4px;
     font-size: 0.64rem; line-height: 1.1; word-break: keep-all; text-decoration: none;
     border: 1px solid var(--line); color: var(--text);
-    background: color-mix(in srgb, var(--bg) 94%, var(--text));
+    background: var(--series-paper);
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
-    transform: rotate(-1.2deg);
+    transform: rotate(-2.8deg);
   }
   .series-mini-postit time { font-size: 0.58rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .series-mini-postit:hover { border-color: var(--muted); }
   .series-mini-postit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .series-card-stack[data-has-mini] .series-card::after { top: auto; bottom: calc(100% + 7px); }
+  .series-card-stack[data-has-mini] .series-card::after { top: auto; bottom: calc(100% + 3px); }
   .series-card {
-    --paper: color-mix(in srgb, var(--bg) 94%, var(--text));
-    --tilt: -1.9deg; --level-tilt: -0.02deg; --drop: 1px;
+    --tilt: -2.5deg; --level-tilt: -0.02deg; --drop: 0px;
     position: relative; display: grid; place-items: center;
     box-sizing: border-box; width: var(--series-card-size); aspect-ratio: 1; padding: 0; border: 0; border-radius: 0;
     background: transparent; color: var(--text); font: inherit; cursor: pointer;
@@ -119,17 +151,17 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   /* Keep the hit area still while the paper and its artwork rotate together. */
   .series-card-face {
     position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
-    border: 1px solid var(--line); background: var(--paper);
+    border: 1px solid var(--line); background: var(--series-paper);
     transform: translate3d(0, var(--drop), 0) rotate(var(--tilt));
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
     /* Keep the paper on the same compositing layer after it straightens. */
     will-change: transform;
     transition: transform 180ms ease-out, box-shadow 160ms ease, background-color 160ms ease;
   }
-  .series-card-stack:nth-child(even) .series-card { --tilt: 1.5deg; --level-tilt: 0.02deg; --drop: 4px; }
+  .series-card-stack:nth-child(even) .series-card { --tilt: 2deg; --level-tilt: 0.02deg; --drop: 8px; }
   .series-card:is(:hover, :focus-visible) { z-index: 1; }
   .series-card:is(:hover, :focus-visible) .series-card-face {
-    background: color-mix(in srgb, var(--bg) 89%, var(--text)); border-color: var(--muted);
+    border-color: var(--muted);
     /* Visually level, without switching to axis-aligned SVG rasterization. */
     transform: translate3d(0, var(--drop), 0) rotate(var(--level-tilt));
     box-shadow: 0 2px 5px color-mix(in srgb, var(--text) 10%, transparent);
@@ -185,9 +217,13 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   @keyframes series-drawer-exit { from { transform: translateX(0); opacity: 1; } to { transform: translateX(24px); opacity: 0; } }
   @keyframes series-backdrop-exit { from { opacity: 1; } to { opacity: 0; } }
   @media (max-width: 680px) {
-    .series-carousel-track { gap: 16px; padding: 10px 6px 12px; }
-    .series-carousel { --series-card-size: 102px; --series-mini-size: 56px; }
-    .series-mini-postit-target { margin-left: 4px; }
+    .series-carousel-track { min-height: 202px; gap: 28px; padding: 18px 22px 15px; }
+    .series-carousel { --series-card-size: 102px; --series-mini-size: 56px; margin-top: 5px; }
+    .series-carousel::before {
+      mask-image:
+        linear-gradient(to right, transparent, #000 18px, #000 69%, transparent),
+        linear-gradient(to bottom, transparent, #000 12px, #000 77%, transparent);
+    }
     .series-card-art { width: 82px; height: 52px; }
     .series-card-face::before { top: 7px; left: 8px; }
     .series-card-stack:nth-child(even) .series-card::after { left: auto; right: 0; }
@@ -213,6 +249,33 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
       if (!track) return;
       const controller = new AbortController();
       const options = { signal: controller.signal };
+      const measureOverflow = () => track.toggleAttribute("data-pannable", track.scrollWidth > track.clientWidth + 2);
+      const resize = new ResizeObserver(measureOverflow);
+      resize.observe(track);
+      measureOverflow();
+
+      let pan: { pointerId: number; x: number; left: number } | undefined;
+      track.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0 ||
+            !track.hasAttribute("data-pannable") || !(event.target instanceof Element) ||
+            event.target.closest("button, a")) return;
+        pan = { pointerId: event.pointerId, x: event.clientX, left: track.scrollLeft };
+        track.setPointerCapture(event.pointerId);
+        track.setAttribute("data-panning", "");
+        event.preventDefault();
+      }, options);
+      track.addEventListener("pointermove", (event) => {
+        if (pan?.pointerId === event.pointerId) track.scrollLeft = pan.left + pan.x - event.clientX;
+      }, options);
+      const endPan = (event: PointerEvent) => {
+        if (pan?.pointerId !== event.pointerId) return;
+        pan = undefined;
+        track.removeAttribute("data-panning");
+      };
+      track.addEventListener("pointerup", endPan, options);
+      track.addEventListener("pointercancel", endPan, options);
+      track.addEventListener("lostpointercapture", endPan, options);
+
       const panelFor = (card: HTMLButtonElement) => panels.find((panel) => panel.id === card.dataset.seriesOpen);
       const cardFor = (panel: HTMLDialogElement) => cards.find((card) => card.dataset.seriesOpen === panel.id);
       const scrollBehavior = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" as const : "smooth" as const;
@@ -295,7 +358,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
       });
       window.addEventListener("hashchange", openLinkedSeries, options);
       window.addEventListener("pageshow", openLinkedSeries, options);
-      this.cleanup = () => controller.abort();
+      this.cleanup = () => { resize.disconnect(); controller.abort(); };
       openLinkedSeries();
     }
 
