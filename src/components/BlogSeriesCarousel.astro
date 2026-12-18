@@ -25,16 +25,17 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
         class="series-card"
         data-series-open={`series-panel-${group.id}`}
         data-series-title={localize(group.metadata.title, lang)}
-        data-series-number={String(group.metadata.number).padStart(2, "0")}
         aria-haspopup="dialog"
         aria-controls={`series-panel-${group.id}`}
         aria-label={`${isKo ? "시리즈" : "Series"} ${String(group.metadata.number).padStart(2, "0")}, ${localize(group.metadata.title, lang)} — ${isKo ? "글 목록 열기" : "View posts"}`}
       >
-        <span class="series-card-art" aria-hidden="true">
-          {group.id === "child-ai" && <SeriesOneIllustration />}
-          {group.id === "ip-inheritance" && <InheritanceSeriesIllustration />}
+        <span class="series-card-face" data-series-number={String(group.metadata.number).padStart(2, "0")}>
+          <span class="series-card-art" aria-hidden="true">
+            {group.id === "child-ai" && <SeriesOneIllustration />}
+            {group.id === "ip-inheritance" && <InheritanceSeriesIllustration />}
+          </span>
+          {group.id !== "child-ai" && group.id !== "ip-inheritance" && <span class="series-card-fallback">{localize(group.metadata.title, lang)}</span>}
         </span>
-        {group.id !== "child-ai" && group.id !== "ip-inheritance" && <span class="series-card-fallback">{localize(group.metadata.title, lang)}</span>}
       </button>
       {miniPostits.filter((item) => item.data.series === group.id).map((item) => (
         <a id={`mini-${item.id}`} class="series-mini-postit" href={miniPostitPath(item.id, lang)} aria-label={isKo ? item.data.title : item.data.titleEn}>
@@ -107,22 +108,28 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     --paper: color-mix(in srgb, var(--bg) 94%, var(--text));
     --tilt: -1.9deg; --drop: 1px;
     position: relative; display: grid; place-items: center;
-    box-sizing: border-box; width: var(--series-card-size); aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 0;
-    background: var(--paper); color: var(--text); font: inherit; cursor: pointer;
+    box-sizing: border-box; width: var(--series-card-size); aspect-ratio: 1; padding: 0; border: 0; border-radius: 0;
+    background: transparent; color: var(--text); font: inherit; cursor: pointer;
+    scroll-margin-top: 150px;
+  }
+  /* Keep the hit area still while the paper and its artwork rotate together. */
+  .series-card-face {
+    position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+    border: 1px solid var(--line); background: var(--paper);
     transform: translateY(var(--drop)) rotate(var(--tilt));
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
     transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
-    scroll-margin-top: 150px;
   }
   .series-card-stack:nth-child(even) .series-card { --tilt: 1.5deg; --drop: 4px; }
-  .series-card:is(:hover, :focus-visible) {
+  .series-card:is(:hover, :focus-visible) { z-index: 1; }
+  .series-card:is(:hover, :focus-visible) .series-card-face {
     background: color-mix(in srgb, var(--bg) 89%, var(--text)); border-color: var(--muted);
-    transform: translateY(-1px) rotate(0);
+    transform: translateY(var(--drop)) rotate(0deg);
     box-shadow: 0 2px 5px color-mix(in srgb, var(--text) 10%, transparent);
-    z-index: 1;
   }
-  .series-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .series-card::before {
+  .series-card:focus-visible { outline: none; }
+  .series-card:focus-visible .series-card-face { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .series-card-face::before {
     position: absolute; top: 9px; left: 10px;
     font-size: 0.67rem; font-weight: 500; line-height: 1;
     font-variant-numeric: tabular-nums; color: var(--muted);
@@ -175,7 +182,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     .series-carousel { --series-card-size: 102px; --series-mini-size: 56px; }
     .series-mini-postit { margin-left: 4px; }
     .series-card-art { width: 82px; height: 52px; }
-    .series-card::before { top: 7px; left: 8px; }
+    .series-card-face::before { top: 7px; left: 8px; }
     .series-card-stack:nth-child(even) .series-card::after { left: auto; right: 0; }
     .series-drawer { width: 100%; border-left: 0; }
     .series-drawer-top { padding: max(12px, env(safe-area-inset-top)) 0 4px 20px; }
@@ -184,7 +191,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     .series-drawer-scroll { padding-right: 20px; padding-left: 20px; }
   }
   @media (max-height: 540px) { .series-drawer-art { display: none; } .series-drawer-intro p { margin-top: 8px; } }
-  @media (prefers-reduced-motion: reduce) { .series-card { transition: none; } .series-drawer[open] { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .series-card-face { transition: none; } .series-drawer[open] { animation: none; } }
 </style>
 
 <script>
