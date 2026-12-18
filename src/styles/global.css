@@ -2922,14 +2922,13 @@ html[lang="ko"] .cv-page {
   margin: 5px 0 0;
   color: var(--muted);
   font-size: 0.91rem;
-  line-height: 1.65;
+  line-height: 1.42;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 html[lang="en"] .cv-profile-about p {
   font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
-  line-height: 1.42;
 }
 
 .cv-profile-about p + p { margin-top: 8px; }
