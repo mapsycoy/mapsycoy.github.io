@@ -106,7 +106,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   .series-card-stack[data-has-mini] .series-card::after { top: auto; bottom: calc(100% + 7px); }
   .series-card {
     --paper: color-mix(in srgb, var(--bg) 94%, var(--text));
-    --tilt: -1.9deg; --drop: 1px;
+    --tilt: -1.9deg; --level-tilt: -0.02deg; --drop: 1px;
     position: relative; display: grid; place-items: center;
     box-sizing: border-box; width: var(--series-card-size); aspect-ratio: 1; padding: 0; border: 0; border-radius: 0;
     background: transparent; color: var(--text); font: inherit; cursor: pointer;
@@ -116,15 +116,18 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   .series-card-face {
     position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
     border: 1px solid var(--line); background: var(--paper);
-    transform: translateY(var(--drop)) rotate(var(--tilt));
+    transform: translate3d(0, var(--drop), 0) rotate(var(--tilt));
     box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 7%, transparent);
-    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    /* Keep the paper on the same compositing layer after it straightens. */
+    will-change: transform;
+    transition: transform 180ms ease-out, box-shadow 160ms ease, background-color 160ms ease;
   }
-  .series-card-stack:nth-child(even) .series-card { --tilt: 1.5deg; --drop: 4px; }
+  .series-card-stack:nth-child(even) .series-card { --tilt: 1.5deg; --level-tilt: 0.02deg; --drop: 4px; }
   .series-card:is(:hover, :focus-visible) { z-index: 1; }
   .series-card:is(:hover, :focus-visible) .series-card-face {
     background: color-mix(in srgb, var(--bg) 89%, var(--text)); border-color: var(--muted);
-    transform: translateY(var(--drop)) rotate(0deg);
+    /* Visually level, without switching to axis-aligned SVG rasterization. */
+    transform: translate3d(0, var(--drop), 0) rotate(var(--level-tilt));
     box-shadow: 0 2px 5px color-mix(in srgb, var(--text) 10%, transparent);
   }
   .series-card:focus-visible { outline: none; }
@@ -146,7 +149,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   .series-card:focus-visible::after { opacity: 1; }
   .series-card-art { display: block; width: 99px; height: 62px; }
   .series-card-art:empty { display: none; }
-  .series-card-art :global(.blog-series-illustration) { width: 100%; height: 100%; margin: 0; color: inherit; }
+  .series-card-art :global(.blog-series-illustration) { width: 100%; height: 100%; margin: 0; color: inherit; transform: translateZ(0); }
   .series-card-fallback { font-size: 0.72rem; padding: 8px; word-break: keep-all; }
   .series-drawer-art :global(.blog-series-illustration) { width: 128px; height: 80px; margin: 0; color: inherit; }
   .series-card-kicker { font-size: 0.67rem; font-weight: 400; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
