@@ -22,9 +22,12 @@ type Credential = {
   participation: LocalizedText;
   issued: LocalizedText;
   issuedISO: string;
+  logo: string;
   href?: string;
 };
 
+// Official POLI.design site icon and Korea Radio Promotion Association CI symbol.
+const credentialLogos = "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@8d80be83fbf1/uploads/cv";
 const credentials: Credential[] = [
   {
     title: { ko: "The Future of Retail: Reimagining the Samsung Retail Experience", en: "The Future of Retail: Reimagining the Samsung Retail Experience" },
@@ -32,6 +35,7 @@ const credentials: Credential[] = [
     participation: { ko: "과정 참여", en: "Course participation" },
     issued: { ko: "2026.12", en: "Dec 2026" },
     issuedISO: "2026-12",
+    logo: `${credentialLogos}/cv-logo-polidesign.svg`,
     href: "https://app.myopenbadge.com/receive/KpjATsxYyV-885d9ed8de2ebe43624af6a1f50854b1-a2k7jB8L0Kuc-31797591721/LtxB-9aca508e640715748e4daebb0ca1fd82-vp17GX-4/public",
   },
   {
@@ -40,6 +44,7 @@ const credentials: Credential[] = [
     participation: { ko: "자율전공 수료", en: "Independent Study Track · Completed" },
     issued: { ko: "2024.12", en: "Dec 2024" },
     issuedISO: "2024-12",
+    logo: `${credentialLogos}/cv-logo-rapa.png`,
   },
 ];
 ---
@@ -118,6 +123,9 @@ const credentials: Credential[] = [
   <div class="cv-list">
     {credentials.map((item) => (
       <article class="cv-entry cv-credential">
+        <div class="cv-entry-logo" aria-hidden="true">
+          <img src={item.logo} alt="" width="42" height="42" loading="lazy" decoding="async" />
+        </div>
         <div class="cv-entry-main">
           <h3 class="cv-entry-title">{localize(item.title, lang)}</h3>
           <p class="cv-entry-meta">
@@ -126,10 +134,12 @@ const credentials: Credential[] = [
           </p>
           <p class="cv-entry-period">
             <time datetime={item.issuedISO}>{localize(item.issued, lang)}</time>
-            {item.href && (
-              <span> · <a href={item.href}>{lang === "ko" ? "배지 확인" : "View badge"} <span aria-hidden="true">↗</span></a></span>
-            )}
           </p>
+          {item.href && (
+            <p class="cv-credential-link">
+              <a href={item.href}>{lang === "ko" ? "배지 확인" : "View badge"} <span aria-hidden="true">↗</span></a>
+            </p>
+          )}
         </div>
       </article>
     ))}
@@ -176,15 +186,16 @@ const credentials: Credential[] = [
     border-top: 1px solid var(--line);
   }
 
-  .cv-credential > .cv-entry-main {
-    grid-column: 2;
-  }
-
   .cv-credential .cv-entry-title {
     overflow-wrap: anywhere;
   }
 
-  .cv-credential .cv-entry-period a {
+  .cv-credential-link {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+  }
+
+  .cv-credential-link a {
     text-decoration: underline;
     text-underline-offset: 0.18em;
   }
