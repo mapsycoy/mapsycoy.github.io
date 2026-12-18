@@ -19,16 +19,16 @@
     "number": 2,
     "status": "active",
     "label": {
-      "ko": "IP의 정서적 계승",
-      "en": "IP Across Generations"
+      "ko": "장수 게임 IP의 다음 세대",
+      "en": "A New Generation for Long-Running Game IP"
     },
     "title": {
-      "ko": "IP의 정서적 계승",
-      "en": "The Emotional Legacy of IP"
+      "ko": "장수 게임 IP의 다음 세대",
+      "en": "A New Generation for Long-Running Game IP"
     },
     "description": {
-      "ko": "이전 세대의 애착은 어떻게 다음 세대의 새로운 경험으로 이어질까? 오래된 IP를 둘러싼 기억과 변화의 조건을 살펴봅니다.",
-      "en": "How can one generation’s attachment become a new experience for the next? This series explores memory and change around long-lived IP."
+      "ko": "원작에서 이어진 캐릭터의 특징이 새 이용자에게도 애정의 이유가 될 수 있는지 탐구",
+      "en": "Exploring whether traits carried over from the original game can give new audiences a reason to love the same character"
     }
   }
 }
