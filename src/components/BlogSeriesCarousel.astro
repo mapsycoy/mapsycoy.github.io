@@ -48,6 +48,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
       </div>
     ))}
   </div>
+  <span class="series-card-tooltip" data-series-tooltip aria-hidden="true" hidden></span>
 
   {groups.map((group) => (
     <dialog
@@ -140,7 +141,6 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
   .series-mini-postit time { font-size: 0.58rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .series-mini-postit:hover { border-color: var(--muted); }
   .series-mini-postit:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .series-card-stack[data-has-mini] .series-card::after { top: auto; bottom: calc(100% + 3px); }
   .series-card {
     --tilt: -2.5deg; --level-tilt: -0.02deg; --drop: 0px;
     position: relative; display: grid; place-items: center;
@@ -174,15 +174,15 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     font-variant-numeric: tabular-nums; color: var(--muted);
     content: attr(data-series-number);
   }
-  .series-card::after {
-    position: absolute; top: calc(100% + 12px); left: 0;
+  /* The label is outside the scroll track, so overflow never clips it. */
+  .series-card-tooltip {
+    position: absolute; z-index: 3; box-sizing: border-box;
     padding: 5px 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
-    font-size: 0.72rem; line-height: 1.4; width: max-content; max-width: min(170px, 56vw);
-    word-break: keep-all; opacity: 0; pointer-events: none;
-    content: attr(data-series-title);
+    font-size: 0.72rem; line-height: 1.4; width: max-content;
+    max-width: min(170px, 56vw, 100%); word-break: keep-all; overflow-wrap: anywhere;
+    pointer-events: none;
   }
-  @media (hover: hover) { .series-card:hover::after { opacity: 1; } }
-  .series-card:focus-visible::after { opacity: 1; }
+  .series-card-tooltip[hidden] { display: none; }
   .series-card-art { display: block; width: 99px; height: 62px; }
   .series-card-art:empty { display: none; }
   .series-card-art :global(.blog-series-illustration) { width: 100%; height: 100%; margin: 0; color: inherit; transform: translateZ(0); }
@@ -226,7 +226,6 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
     }
     .series-card-art { width: 82px; height: 52px; }
     .series-card-face::before { top: 7px; left: 8px; }
-    .series-card-stack:nth-child(even) .series-card::after { left: auto; right: 0; }
     .series-drawer { width: 100%; border-left: 0; }
     .series-drawer-top { padding: max(12px, env(safe-area-inset-top)) 0 4px 20px; }
     .series-drawer-intro { padding: 0 20px 18px; }
@@ -249,10 +248,52 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
       if (!track) return;
       const controller = new AbortController();
       const options = { signal: controller.signal };
-      const measureOverflow = () => track.toggleAttribute("data-pannable", track.scrollWidth > track.clientWidth + 2);
+      const tooltip = this.querySelector<HTMLElement>("[data-series-tooltip]");
+      let hoveredCard: HTMLButtonElement | undefined;
+      const updateTooltip = () => {
+        if (!tooltip) return;
+        const focusedCard = cards.find((card) => card === document.activeElement && card.matches(":focus-visible"));
+        const card = hoveredCard ?? focusedCard;
+        if (!card || panels.some((panel) => panel.open)) {
+          tooltip.hidden = true;
+          return;
+        }
+        const position = card.getBoundingClientRect();
+        const viewport = track.getBoundingClientRect();
+        if (position.right <= viewport.left || position.left >= viewport.right) {
+          tooltip.hidden = true;
+          return;
+        }
+        const host = this.getBoundingClientRect();
+        tooltip.textContent = card.dataset.seriesTitle ?? "";
+        tooltip.hidden = !tooltip.textContent;
+        if (tooltip.hidden) return;
+        const maxLeft = Math.max(0, host.width - tooltip.offsetWidth);
+        tooltip.style.left = `${Math.max(0, Math.min(position.left - host.left, maxLeft))}px`;
+        const above = card.closest("[data-has-mini]");
+        tooltip.style.top = `${above
+          ? position.top - host.top - tooltip.offsetHeight - 7
+          : position.bottom - host.top + 12}px`;
+      };
+
+      const measureOverflow = () => {
+        track.toggleAttribute("data-pannable", track.scrollWidth > track.clientWidth + 2);
+        updateTooltip();
+      };
       const resize = new ResizeObserver(measureOverflow);
       resize.observe(track);
       measureOverflow();
+      track.addEventListener("scroll", updateTooltip, { ...options, passive: true });
+      cards.forEach((card) => {
+        card.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") { hoveredCard = card; updateTooltip(); }
+        }, options);
+        card.addEventListener("pointerleave", () => {
+          if (hoveredCard === card) { hoveredCard = undefined; updateTooltip(); }
+        }, options);
+        card.addEventListener("focus", updateTooltip, options);
+        card.addEventListener("blur", () => queueMicrotask(updateTooltip), options);
+      });
 
       let pan: { pointerId: number; x: number; left: number } | undefined;
       track.addEventListener("pointerdown", (event) => {
@@ -306,6 +347,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
           }
         }
         panel.showModal();
+        updateTooltip();
         panel.querySelector<HTMLElement>("[data-series-close]")?.focus({ preventScroll: true });
         if (updateHash) history.replaceState(history.state, "", `${location.pathname}${location.search}#${card.id}`);
       };
@@ -354,6 +396,7 @@ const miniPostits = (await getCollection("miniPostits")).sort((a, b) => b.data.d
           const card = cardFor(panel);
           if (card && location.hash === `#${card.id}`) history.replaceState(history.state, "", `${location.pathname}${location.search}`);
           card?.focus({ preventScroll: true });
+          updateTooltip();
         }, options);
       });
       window.addEventListener("hashchange", openLinkedSeries, options);
