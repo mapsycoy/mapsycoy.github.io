@@ -3094,13 +3094,13 @@ html[lang="en"] .cv-certificate-meta {
   html[lang="en"] .cv-profile-header:has(> .cv-profile-photo) {
     grid-template-columns: min(var(--cv-portrait-track, 144px), 38%) minmax(0, 1fr);
   }
+}
 
-  html[lang="en"] .cv-profile-header > .cv-profile-photo {
-    /* Let the text set the height, not the image's aspect ratio. */
-    contain: size;
-    aspect-ratio: auto;
-    align-self: stretch;
-  }
+html[lang="en"] .cv-profile-header > .cv-profile-photo {
+  /* Match the text alongside the portrait: identity on mobile, full profile on desktop. */
+  contain: size;
+  aspect-ratio: auto;
+  align-self: stretch;
 }
 
 .cv-certificate-meta > span:first-child {
