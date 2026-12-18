@@ -3,15 +3,19 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { parse } from 'parse5';
 globalThis.HTMLElement = class {};
-const { clampPage, pageItems } = await import('../src/utils/blogHubPagination.js');
+const { batchSize, initialVisible, nextVisible } = await import('../src/utils/blogHubPagination.js');
 const find=(n,p)=>[...(p(n)?[n]:[]),...(n.childNodes??[]).flatMap(c=>find(c,p))];
 const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value;
-test('page bounds and bounded navigation',()=>{
-  for(const value of [null,'','abc','-2','1.5']) assert.equal(clampPage(value,4),1);
-  assert.equal(clampPage('99',4),4); assert.equal(clampPage('0',4),1);
-  assert.deepEqual(pageItems(50,100),[1,'…',49,50,51,'…',100]);
+test('responsive initial and subsequent batches, including short lists and legacy links',()=>{
+  assert.equal(batchSize(true),12); assert.equal(batchSize(false),6);
+  assert.equal(initialVisible(25,true,null),12); assert.equal(initialVisible(25,false,null),6);
+  assert.equal(initialVisible(3,true,null),3); assert.equal(initialVisible(6,false,null),6);
+  assert.equal(nextVisible(12,true,25),24); assert.equal(nextVisible(6,false,25),12);
+  assert.equal(nextVisible(24,true,25),25);
+  assert.equal(initialVisible(25,true,'2'),16); assert.equal(initialVisible(25,false,'999'),25);
+  for(const page of [null,'abc','-2','1.5','0']) assert.equal(initialVisible(22,false,page),6);
 });
-for(const route of ['','ko/','en/']) test(`${route||'default'} hub order, independent 8-post limits and no-JS links`,async()=>{
+for(const route of ['','ko/','en/']) test(`${route||'default'} hub order, independent load-more controls and no-JS links`,async()=>{
  const doc=parse(await readFile(new URL(`../dist/${route}blog/index.html`,import.meta.url),'utf8'));
  const cards=find(doc,n=>attr(n,'class')==='series-card');
  assert.equal(find(doc,n=>['data-series-controls','data-series-previous','data-series-next'].some(a=>attr(n,a)!==undefined)).length,0);
@@ -35,5 +39,13 @@ for(const route of ['','ko/','en/']) test(`${route||'default'} hub order, indepe
  const layout=find(doc,n=>attr(n,'class')==='blog-hub-lists')[0];
  assert.deepEqual(find(layout,n=>n.tagName==='blog-hub-list'),lists);
  assert.deepEqual(lists.map(n=>attr(n,'data-page-param')),['writingPage','newsPage']);
- for(const list of lists){assert.equal(attr(list,'data-page-size'),'8');assert.ok(find(list,n=>n.tagName==='a').length>0);assert.ok(find(list,n=>attr(n,'data-hub-entry')!==undefined).every(n=>attr(n,'hidden')===undefined));}
+ for(const list of lists){
+   assert.equal(attr(list,'data-page-size'),'8'); // legacy bookmark stride, not the new batch size
+   const more=find(list,n=>n.tagName==='button'&&attr(n,'data-hub-more')!==undefined);
+   assert.equal(more.length,1);assert.ok(attr(more[0],'hidden')!==undefined);
+   assert.ok(find(list,n=>n.tagName==='ul'&&attr(n,'id')===attr(more[0],'aria-controls'))[0]);
+   assert.ok(find(list,n=>n.tagName==='a').length>0);
+   assert.ok(find(list,n=>attr(n,'data-hub-entry')!==undefined).every(n=>attr(n,'hidden')===undefined));
+   assert.equal(find(list,n=>n.tagName==='nav').length,0);
+ }
 });

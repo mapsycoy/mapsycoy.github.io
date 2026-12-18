@@ -1,61 +1,70 @@
-export const clampPage = (value, count) => /^\d+$/.test(value ?? '') ? Math.min(count, Math.max(1, Number(value))) : 1;
-export const pageItems = (page, count) => {
-  const pages = [...new Set([1, count, page - 1, page, page + 1])].filter(p => p >= 1 && p <= count).sort((a, b) => a - b);
-  return pages.flatMap((p, i) => i && p - pages[i - 1] > 1 ? ['…', p] : [p]);
-};
+export const batchSize = (wide) => wide ? 12 : 6;
+export const nextVisible = (count, wide, total) => Math.min(total, count + batchSize(wide));
+
+// Translate old numbered bookmarks into a minimum visible count. Earlier
+// posts remain visible, and the old URL/hash need not be rewritten.
+export function initialVisible(total, wide, legacyPage, legacyPageSize = 8) {
+  const pages = Math.max(1, Math.ceil(total / legacyPageSize));
+  const page = typeof legacyPage === 'string' && /^\d+$/.test(legacyPage)
+    ? Math.min(pages, Math.max(1, Number(legacyPage))) : 1;
+  return Math.min(total, Math.max(batchSize(wide), page > 1 ? page * legacyPageSize : 0));
+}
+
 export class BlogHubList extends HTMLElement {
   connectedCallback() {
-    this.entries = [...this.querySelectorAll('[data-hub-entry]')];
-    this.pageSize = Number(this.dataset.pageSize) || 8;
-    this.pageCount = Math.max(1, Math.ceil(this.entries.length / this.pageSize));
-    this.nav = this.querySelector('nav');
-    this.onPop = () => this.render();
-    this.onClick = event => {
-      const link = event.target.closest('a[data-hub-page]');
-      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      history.pushState(history.state, '', link.href);
-      window.dispatchEvent(new Event('blog-hub-pagechange'));
-      this.querySelector('h2').focus({ preventScroll: true });
-      this.scrollIntoView({ block: 'start', behavior: 'auto' });
-    };
-    this.addEventListener('click', this.onClick);
-    window.addEventListener('popstate', this.onPop);
-    window.addEventListener('blog-hub-pagechange', this.onPop);
-    this.render();
-  }
-  disconnectedCallback() {
-    this.removeEventListener('click', this.onClick);
-    window.removeEventListener('popstate', this.onPop);
-    window.removeEventListener('blog-hub-pagechange', this.onPop);
-  }
-  render() {
-    const url = new URL(location.href);
-    const page = clampPage(url.searchParams.get(this.dataset.pageParam), this.pageCount);
-    this.entries.forEach((entry, i) => { entry.hidden = i < (page - 1) * this.pageSize || i >= page * this.pageSize; });
-    this.nav.replaceChildren();
-    this.nav.hidden = this.pageCount <= 1;
-    if (this.pageCount <= 1) return;
+    this.cleanup?.();
+    const entries = [...this.querySelectorAll('[data-hub-entry]')];
+    const button = this.querySelector('[data-hub-more]');
+    const status = this.querySelector('[data-hub-status]');
+    if (!button || !status || entries.length === 0) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
     const ko = this.dataset.lang === 'ko';
-    const link = (target, label, aria) => {
-      const a = document.createElement('a');
-      const next = new URL(location.href);
-      if (target === 1) next.searchParams.delete(this.dataset.pageParam);
-      else next.searchParams.set(this.dataset.pageParam, String(target));
-      next.hash = this.id;
-      a.href = next.href;
-      a.dataset.hubPage = String(target);
-      a.textContent = label;
-      a.setAttribute('aria-label', aria);
-      if (target === page) a.setAttribute('aria-current', 'page');
-      this.nav.append(a);
+    const legacySize = Number(this.dataset.pageSize) || 8;
+    const initial = () => initialVisible(entries.length, desktop.matches,
+      new URL(location.href).searchParams.get(this.dataset.pageParam), legacySize);
+    const controller = new AbortController();
+    const options = {signal: controller.signal};
+    let visible = initial();
+    let revealed = false;
+    let auto = false;
+    let observer;
+
+    const render = () => {
+      entries.forEach((entry, index) => { entry.hidden = index >= visible; });
+      button.hidden = visible >= entries.length;
+      if (button.hidden) observer?.disconnect();
     };
-    if (page > 1) link(page - 1, '←', ko ? '이전 페이지' : 'Previous page');
-    for (const item of pageItems(page, this.pageCount)) {
-      if (item === '…') { const span = document.createElement('span'); span.textContent = item; span.setAttribute('aria-hidden', 'true'); this.nav.append(span); }
-      else link(item, String(item), ko ? `${item} 페이지` : `Page ${item}`);
-    }
-    if (page < this.pageCount) link(page + 1, '→', ko ? '다음 페이지' : 'Next page');
-    this.querySelector('.hub-page-status').textContent = ko ? `총 ${this.entries.length}편, ${this.pageCount}페이지 중 ${page}페이지` : `${this.entries.length} posts, page ${page} of ${this.pageCount}`;
+    const reveal = (manual) => {
+      if (button.hidden) return;
+      const previous = visible;
+      visible = nextVisible(visible, desktop.matches, entries.length);
+      revealed = true;
+      render();
+      status.textContent = ko ? (visible === entries.length ? '모든 글 표시' : visible + '편 표시 중, 총 ' + entries.length + '편')
+        : (visible === entries.length ? 'All posts shown' : 'Showing ' + visible + ' of ' + entries.length + ' posts');
+      if (manual) entries[previous]?.querySelector('a')?.focus({preventScroll:true});
+    };
+    const stopAuto = () => {auto = false; observer?.disconnect();};
+    button.addEventListener('click', () => {
+      reveal(true);
+      if (!desktop.matches || button.hidden || auto || typeof IntersectionObserver === 'undefined') return;
+      auto = true;
+      observer ??= new IntersectionObserver(([entry]) => {
+        if (!controller.signal.aborted && auto && desktop.matches && entry?.isIntersecting) reveal(false);
+      }, {rootMargin:'0px 0px 48px 0px'});
+      observer.observe(button);
+    }, options);
+    desktop.addEventListener('change', () => {
+      stopAuto();
+      visible = revealed ? Math.max(visible, initial()) : initial();
+      render();
+    }, options);
+    window.addEventListener('popstate', () => {
+      stopAuto(); revealed = false; visible = initial(); status.textContent = ''; render();
+    }, options);
+    this.cleanup = () => {stopAuto(); controller.abort();};
+    render();
   }
+
+  disconnectedCallback() { this.cleanup?.(); }
 }
