@@ -3252,6 +3252,10 @@ html[lang="en"] .cv-profile-header > .cv-profile-photo {
 
 .cv-project-bridge-label {
   gap: 8px;
+  width: fit-content;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--soft);
   color: var(--muted);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
