@@ -240,7 +240,7 @@ const credentials: Credential[] = [
     dialog.dataset.ready = "true";
 
     let trigger: HTMLAnchorElement | null = null;
-    const awardUrl = /^https:\/\/cdn\.jsdelivr\.net\/gh\/mapsycoy\/mapsycoy-assets@[a-f0-9]+\/uploads\/cv\/kookmin-silver-201[78]\.jpg$/;
+    const awardUrl = /^https:\/\/cdn\.jsdelivr\.net\/gh\/mapsycoy\/mapsycoy-assets@[a-f0-9]+\/uploads\/cv\/kookmin-silver-201[78](?:\.jpg|-corrected\.png)$/;
     for (const link of education.querySelectorAll<HTMLAnchorElement>("a[href]")) {
       if (!awardUrl.test(link.href)) continue;
       const year = link.textContent?.trim();
