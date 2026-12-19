@@ -12,6 +12,8 @@ Drafts, private/hidden files, AI-opinion blocks, code blocks, comments, scripts,
 media contents, and external linked pages are excluded. It never reads the
 private API project or its archives, history records, credentials or transcripts.
 
+Blog excerpts preserve the original `publishedAt` and optional, explicitly declared `updatedAt` (not a Git or filesystem timestamp). Published series entries carry both dates as well. Use the update date when present, and fall back to the original publication date otherwise.
+
 Content revisions and a SHA-256 hash let the API replace changed evidence and
 withdraw removed sources. The file is public, like the pages it is derived from.
 It is generated into `dist`, not committed or indexed by Pagefind.

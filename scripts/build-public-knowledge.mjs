@@ -33,6 +33,7 @@ export async function buildPublicKnowledge(root=process.cwd()) {
     if (remaining.length >= 28) result.push(remaining);
     return result;
   });
+  const dateOf = value => typeof value === 'string' ? value.match(/^\d{4}-\d{2}-\d{2}(?=$|T|\s)/)?.[0] || null : null;
   const add = async (source, route, title, lang, texts, status, sourceHash, aliases = [], metadata = {}) => {
     const url = `${lang === 'ko' ? '/ko' : ''}/${route}/`;
     await fs.access(path.join(root, 'dist', url, 'index.html')); // Must actually have a public built page.
@@ -68,15 +69,15 @@ export async function buildPublicKnowledge(root=process.cwd()) {
       if (!included) continue;
       revisions[source]=hash(raw);
       const route=`${kind}/${kind==='blog'?meta.slug:id}`;
+      const publishedAt=dateOf(meta.publishedAt||meta.date), explicitUpdate=kind==='blog'?dateOf(meta.updatedAt):null;
+      const updatedAt=explicitUpdate&&(!publishedAt||explicitUpdate>=publishedAt)?explicitUpdate:null;
       if(kind!=='works'&&meta.series)siteEntries.push({source,kind:'article',series:meta.series,order:meta.seriesOrder??null,hub:meta.seriesHub===true,
         title:meta.title,status,
-        publishedAt:String(meta.publishedAt||meta.date||'').match(/^\d{4}-\d{2}-\d{2}/)?.[0]||null,url:`/${route}/`});
+        publishedAt,...(updatedAt?{updatedAt}:{}),url:`/${route}/`});
       for (const lang of ['ko','en']) {
         const textBlocks=(meta.contentBlocks||[]).filter(b=>b.type==='text').map(b=>localize(b.body,lang));
         const info=kind==='works'?[['year','artistOrRole','venue'].map(k=>localize(meta[k],lang)).filter(Boolean).join(' · ')]:[];
-        const originalDate=meta.publishedAt||meta.date;
-        const publishedAt=typeof originalDate==='string'&&/^\d{4}-\d{2}-\d{2}/.test(originalDate)?originalDate.slice(0,10):null;
-        await add(source,route,localize(meta.title,lang)||id,lang,[...info,localize(meta.summary,lang),...textBlocks,raw.slice(match[0].length)],status,hash(raw),[],{...(kind==='works'?{workMedia:[...new Set((meta.contentBlocks||[]).map(b=>b.type).filter(t=>['image','video','text'].includes(t)))],workYear:Number(String(meta.year).match(/\d{4}/)?.[0])||0}:{}),publishedAt,dateProvenance:publishedAt?'original publication frontmatter':null,articleKey:source,originalTitle:localize(meta.title,'ko'),...(meta.series?{series:meta.series,seriesOrder:meta.seriesOrder??null,seriesHub:meta.seriesHub===true}:{})});
+        await add(source,route,localize(meta.title,lang)||id,lang,[...info,localize(meta.summary,lang),...textBlocks,raw.slice(match[0].length)],status,hash(raw),[],{...(kind==='works'?{workMedia:[...new Set((meta.contentBlocks||[]).map(b=>b.type).filter(t=>['image','video','text'].includes(t)))],workYear:Number(String(meta.year).match(/\d{4}/)?.[0])||0}:{}),publishedAt,...(updatedAt?{updatedAt}:{}),dateProvenance:publishedAt?'original publication frontmatter':null,articleKey:source,originalTitle:localize(meta.title,'ko'),...(meta.series?{series:meta.series,seriesOrder:meta.seriesOrder??null,seriesHub:meta.seriesHub===true}:{})});
       }
     }
   }

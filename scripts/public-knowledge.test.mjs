@@ -15,7 +15,7 @@ test('published built sources refresh additions, edits and withdrawals without e
     await write('src/data/cv.json',JSON.stringify({profile:{name:{ko:'이름',en:'Name'}},education:[],experiences:[],projects:[],publicChatName:importedCV.publicChatName}));
     await write('src/data/series.json','{}');await write('src/layouts/Layout.astro','public footer');await fs.mkdir(path.join(root,'dist'));
     await write('dist/cv/index.html','English CV');await write('dist/ko/cv/index.html','Korean CV');
-    const article=(status,text)=>`---\nslug: "21"\ntitle: {ko: 새 글, en: New article}\nstatus: ${status}\npublishedAt: "2026-11-06"\n---\n${text}\n\n> [!ai-opinion]
+    const article=(status,text,updated='')=>`---\nslug: "21"\ntitle: {ko: 새 글, en: New article}\nstatus: ${status}\npublishedAt: "2026-11-06"\n${updated?'updatedAt: '+JSON.stringify(updated)+'\n':''}---\n${text}\n\n> [!ai-opinion]
 > PRIVATE AI OPINION SHOULD NOT BECOME AUTHOR EVIDENCE
 
 <!-- PRIVATE COMMENT -->\n\n\`\`\`js\nPRIVATE CODE\n\`\`\`\n`;
@@ -33,14 +33,16 @@ test('published built sources refresh additions, edits and withdrawals without e
       assert(forLang.some(d=>d.text.includes('2019')&&!d.text.includes('CEO of the Year')));
       assert(forLang.some(d=>d.text.includes('CEO of the Year')&&!d.text.includes('2019')));
     }
-    assert(first.documents.some(d=>d.source.endsWith('/21.md')));
+    const firstArticle=first.documents.filter(d=>d.source.endsWith('/21.md'));
+    assert(firstArticle.length&&firstArticle.every(d=>d.publishedAt==='2026-11-06'&&!('updatedAt' in d)));
     assert(!JSON.stringify(first).match(/SECRET|PRIVATE|_hidden|22\.md/));
     const {hash,...payload}=first;assert.equal(hash,createHash('sha256').update(JSON.stringify(payload)).digest('hex'));
     const sourcePath=path.join(root,'src/content/blog/21.md');
     await fs.writeFile(sourcePath,(await fs.readFile(sourcePath,'utf8')).replace(/\r?\n/g,'\r\n'));
     assert.equal((await buildPublicKnowledge(root)).hash,first.hash,'Windows and Linux builds must agree');
-    await write('src/content/blog/21.md',article('published','수정된 글은 세대 사이에 이야기를 건네고 새로운 추억을 쌓는다는 점을 더욱 분명하게 설명합니다.'));
+    await write('src/content/blog/21.md',article('published','수정된 글은 세대 사이에 이야기를 건네고 새로운 추억을 쌓는다는 점을 더욱 분명하게 설명합니다.','2026-12-19'));
     const edited=await buildPublicKnowledge(root);assert.notEqual(edited.hash,first.hash);assert(!edited.documents.some(d=>d.text.includes('새롭게 공개한')));
+    assert(edited.documents.filter(d=>d.source.endsWith('/21.md')).every(d=>d.publishedAt==='2026-11-06'&&d.updatedAt==='2026-12-19'));
     await write('src/content/blog/21.md',article('draft','이제 비공개로 전환된 글의 본문은 최신 공개 자료에 남아 있으면 안 됩니다.'));
     const removed=await buildPublicKnowledge(root);assert.equal(removed.documents.length,6);assert(!removed.revisions['src/content/blog/21.md']);
     await write('src/content/blog/21.md',article('published','실제 공개 페이지 없이 자료만 추가되면 빌드가 실패해야 비공개 노출을 막을 수 있습니다.'));
