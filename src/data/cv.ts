@@ -12,6 +12,7 @@ export type MediaItem = {
 };
 
 export type ExperienceItem = {
+  id?: string;
   role: LocalizedText;
   team?: LocalizedText;
   organization: LocalizedText;
@@ -61,6 +62,7 @@ export type CertificateCompletionItem = {
 };
 
 export type ProjectItem = {
+  id?: string;
   title: LocalizedText;
   period: LocalizedText;
   description?: LocalizedTextLine[];
@@ -115,3 +117,13 @@ const getProjectRecency = (project: ProjectItem) => {
 };
 export const projects = [...(cvData.projects as ProjectItem[])].sort((a, b) => getProjectRecency(b) - getProjectRecency(a));
 export const publications = (cvData.publications ?? []) as PublicationItem[];
+
+export const projectTimeline2024 = {
+  afterExperience: "enuma",
+  year: 2024,
+  label: { ko: "프로젝트", en: "Projects" },
+  links: [
+    { id: "project-atelier-gwanghwa", label: { ko: "아뜰리에 광화", en: "Atelier Gwanghwa" } },
+    { id: "project-red-flight", label: { ko: "RED Flight", en: "RED Flight" } },
+  ],
+};
