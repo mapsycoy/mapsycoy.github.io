@@ -146,7 +146,58 @@ const credentials: Credential[] = [
   </div>
 </section>
 
+
+<dialog class="cv-award-preview" data-cv-award-preview aria-labelledby="cv-award-preview-title">
+  <header class="cv-award-preview-header">
+    <h2 id="cv-award-preview-title"></h2>
+    <button class="cv-award-preview-close" type="button" autofocus aria-label={lang === "ko" ? "작품 미리 보기 닫기" : "Close artwork preview"}>×</button>
+  </header>
+  <img class="cv-award-preview-image" alt="" />
+</dialog>
+
 <script>
+
+  function setupCvAwardPreview() {
+    const dialog = document.querySelector<HTMLDialogElement>("[data-cv-award-preview]");
+    const education = document.querySelector<HTMLElement>(".cv-profile-education");
+    const title = dialog?.querySelector<HTMLElement>("#cv-award-preview-title");
+    const image = dialog?.querySelector<HTMLImageElement>("img");
+    const close = dialog?.querySelector<HTMLButtonElement>("button");
+    if (!dialog || !education || !title || !image || !close || dialog.dataset.ready || typeof dialog.showModal !== "function") return;
+    dialog.dataset.ready = "true";
+
+    let trigger: HTMLAnchorElement | null = null;
+    const awardUrl = /^https:\/\/cdn\.jsdelivr\.net\/gh\/mapsycoy\/mapsycoy-assets@[a-f0-9]+\/uploads\/cv\/kookmin-silver-201[78]\.jpg$/;
+    for (const link of education.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+      if (!awardUrl.test(link.href)) continue;
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        title.textContent = link.title;
+        image.alt = link.title;
+        image.src = link.href;
+        dialog.showModal();
+      });
+    }
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+        dialog.close();
+      }
+    });
+    dialog.addEventListener("close", () => {
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+      trigger = null;
+    });
+  }
+
+  setupCvAwardPreview();
+  document.addEventListener("astro:page-load", setupCvAwardPreview);
+
   // Match the text height in both dimensions when the available width allows.
   function observeEnglishCvPortrait() {
     const header = document.querySelector<HTMLElement>('html[lang="en"] .cv-profile-header');
@@ -181,6 +232,73 @@ const credentials: Credential[] = [
 </script>
 
 <style>
+
+  .cv-award-preview {
+    box-sizing: border-box;
+    margin: auto;
+    width: min(850px, calc(100% - 24px));
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    padding: 10px 14px 14px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .cv-award-preview::backdrop {
+    background: rgb(0 0 0 / 72%);
+  }
+
+  .cv-award-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .cv-award-preview-header h2 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .cv-award-preview-close {
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .cv-award-preview-close:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .cv-award-preview-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 110px);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  :global(html:has(dialog.cv-award-preview[open])) {
+    overflow: hidden;
+  }
+
   .cv-credentials {
     padding-top: 32px;
     border-top: 1px solid var(--line);
