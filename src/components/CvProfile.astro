@@ -189,6 +189,19 @@ const credentials: Credential[] = [
     <h2 id="cv-award-preview-title" class="cv-entry-title"></h2>
     <button class="cv-award-preview-close" type="button" autofocus aria-label={lang === "ko" ? "작품 미리 보기 닫기" : "Close artwork preview"}>×</button>
   </header>
+  <svg class="cv-award-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cv-award-paper-outline" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="expanded" />
+        <feFlood class="cv-award-outline-color" result="outline-color" />
+        <feComposite in="outline-color" in2="expanded" operator="in" result="paper-outline" />
+        <feMerge>
+          <feMergeNode in="paper-outline" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
   <div class="cv-award-preview-layout">
     <img class="cv-award-preview-image" alt="" />
     <section class="cv-award-prompt" aria-labelledby="cv-award-prompt-label">
@@ -393,6 +406,15 @@ const credentials: Credential[] = [
     outline-offset: 2px;
   }
 
+  .cv-award-filter-defs {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .cv-award-outline-color {
+    flood-color: var(--line);
+  }
+
   .cv-award-preview-layout {
     display: grid;
     grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
@@ -409,8 +431,7 @@ const credentials: Credential[] = [
     justify-self: center;
     object-fit: contain;
     /* Use the same outline color as the CV portrait without framing the transparent inset. */
-    filter: drop-shadow(0.5px 0 0 var(--line)) drop-shadow(-0.5px 0 0 var(--line))
-      drop-shadow(0 0.5px 0 var(--line)) drop-shadow(0 -0.5px 0 var(--line)) !important;
+    filter: url(#cv-award-paper-outline) !important;
     mix-blend-mode: normal !important;
     opacity: 1;
   }
