@@ -85,7 +85,7 @@ const { walkSpeed = 1 } = Astro.props;
 </style>
 
 <script>
-  import { FooterAIWorld, aiProjection, flowerStages, flowerForms, leafOpening } from "../utils/footer-sketch";
+  import { FooterAIWorld, aiProjection, flowerStages, flowerForms, leafOpening, footerChatAttending, stepFooterChatFocus, footerChatPose } from "../utils/footer-sketch";
   const SCENE_HEIGHT = 115, FLOOR = 114;
   const TRANSFER_KEY = 'mapsycoy:footer-ai-language-transfer:v2';
   const SESSION_KEY = 'mapsycoy:footer-ai-garden:v2';
@@ -148,15 +148,19 @@ const { walkSpeed = 1 } = Astro.props;
     private leaving = false;
     private pendingLanguage?: string;
     private chatState = 'closed';
-    private chatElapsed = 0;
+    private chatFocus = 0;
 
     connectedCallback() {
       if (this.events) return;
       this.events = new AbortController(); const { signal } = this.events;
       document.addEventListener('mapsycoy:chat-preview-state', event => {
         const next = (event as CustomEvent).detail?.state;
-        if (!['closed','idle','listening','thinking','replying'].includes(next)) return;
-        this.chatState = next; this.chatElapsed = 0; this.dataset.chatState = next;
+        if (!['closed','idle','listening','thinking','replying'].includes(next) || next === this.chatState) return;
+        const wasAttending = footerChatAttending(this.chatState);
+        this.chatState = next; this.dataset.chatState = next;
+        // Keystrokes and transitions between listening and replying must not
+        // restart the turn or the frame clock.
+        if (wasAttending === footerChatAttending(next)) return;
         this.saveSession(); this.sync();
       }, { signal });
       this.character = this.querySelector('[data-character]')!;
@@ -270,21 +274,28 @@ const { walkSpeed = 1 } = Astro.props;
       } catch { return; }
     }
     private onMotionChange = () => this.sync();
+    private canAnimate() {
+      const attending = footerChatAttending(this.chatState);
+      const turning = this.chatFocus !== (attending ? 1 : 0);
+      return !document.hidden && !this.motion.matches && !this.leaving && (turning || (this.inView && !attending));
+    }
     private tick = (now: number) => {
       this.frame = 0; if (!this.running) return;
-      // Honor the current preference even if a browser delays its change event.
-      if (document.hidden || this.motion.matches || (!this.inView && this.chatState === 'closed') || this.leaving) { this.sync(); return; }
+      if (!this.canAnimate()) { this.sync(); return; }
       if (this.lastTime) {
         const delta = Math.min(now - this.lastTime, 100);
-        if (this.chatState === 'closed') this.world.update(delta);
-        else this.chatElapsed += delta; // The garden's phase clock is frozen.
+        const attending = footerChatAttending(this.chatState);
+        if (this.chatFocus !== (attending ? 1 : 0)) this.chatFocus = stepFooterChatFocus(this.chatFocus, attending, delta);
+        else if (!attending) this.world.update(delta);
       }
       this.lastTime = now;
+      if (!this.canAnimate()) { this.sync(); return; }
       if (now - this.lastPaint >= 1000 / 30) { this.render(); this.lastPaint = now; }
       this.frame = requestAnimationFrame(this.tick);
     };
     private sync() {
-      this.running = (this.inView || this.chatState !== 'closed') && !document.hidden && !this.motion.matches && !this.leaving;
+      if (this.motion.matches) this.chatFocus = footerChatAttending(this.chatState) ? 1 : 0;
+      this.running = this.canAnimate();
       cancelAnimationFrame(this.frame); this.frame = 0; this.lastTime = 0; this.render();
       if (this.running) this.frame = requestAnimationFrame(this.tick);
       this.dataset.running = String(this.running); this.dataset.reduced = String(this.motion.matches);
@@ -292,13 +303,9 @@ const { walkSpeed = 1 } = Astro.props;
     }
     private render() {
       const reduced = this.motion.matches, w = this.world;
-      const active = this.chatState !== 'closed';
-      const t = this.chatElapsed / 1000;
-      const listening = this.chatState === 'listening';
-      const replying = this.chatState === 'replying';
-      const gesture = reduced ? 0 : listening ? 2 * Math.min(1,t * 4) : replying ? Math.sin(t * 5) * 1.4 : 0;
-      const x = reduced ? w.width / 2 : w.x, angle = reduced ? 0 : w.angle + gesture;
-      const turn = reduced ? 0 : w.turn, amount = Math.abs(turn);
+      const pose = footerChatPose(w, reduced ? 1 : this.chatFocus);
+      const x = reduced ? w.width / 2 : w.x, { angle, turn } = pose;
+      const amount = Math.abs(turn);
       const { sx, skew, shift, dx, dy } = aiProjection(turn);
       put(this.front, 'transform', `matrix(${f(sx)} ${f(skew)} 0 1 ${f(shift)} 0)`);
       const showSide = amount > .015;
@@ -319,8 +326,8 @@ const { walkSpeed = 1 } = Astro.props;
       }
       put(this.character, 'transform', `translate(${f(x)} ${f(FLOOR - support)})`);
       put(this.body, 'transform', `rotate(${f(angle)})`);
-      put(this.antenna, 'transform', `rotate(${f(reduced ? 0 : w.antenna + (listening ? -gesture * 2 : replying ? Math.sin(t * 6) * 4 : 0))} 24 36.5)`);
-      put(this.face, 'transform', `translate(${f(reduced ? 0 : w.gaze)} 51.5) scale(1 ${reduced || active ? 1 : w.blink}) translate(0 -51.5)`);
+      put(this.antenna, 'transform', `rotate(${f(pose.antenna)} 24 36.5)`);
+      put(this.face, 'transform', `translate(${f(pose.gaze)} 51.5) scale(1 ${pose.blink}) translate(0 -51.5)`);
       const bubbleX = `${Math.max(33, Math.min(this.stageWidth - 33, x * w.displayScale))}px`;
       if (this.style.getPropertyValue('--chat-bubble-x') !== bubbleX) this.style.setProperty('--chat-bubble-x', bubbleX);
       this.renderGarden();

@@ -53,6 +53,31 @@ function validSnapshot(value: unknown): value is Snapshot {
   return true;
 }
 
+// Blend the rendered pose only. The garden and walking phase stay at their
+// exact saved position while the visitor has the robot’s attention.
+const CHAT_TURN_MS = 290;
+export function footerChatAttending(state: string) {
+  return state === 'listening' || state === 'thinking' || state === 'replying';
+}
+export function stepFooterChatFocus(progress: number, attending: boolean, deltaMs: number) {
+  const step = Math.max(0, deltaMs) / CHAT_TURN_MS;
+  return clamp(progress + (attending ? step : -step), 0, 1);
+}
+export function footerChatPose(
+  world: { turn: number; angle: number; gaze: number; antenna: number; blink: number },
+  progress: number
+) {
+  const p = clamp(progress, 0, 1);
+  const blend = p * p * (3 - 2 * p), rest = 1 - blend;
+  return {
+    turn: world.turn * rest,
+    angle: world.angle * rest,
+    gaze: world.gaze * rest,
+    antenna: world.antenna * rest,
+    blink: world.blink + (1 - world.blink) * blend,
+  };
+}
+
 export function aiProjection(turn: number) {
   const yaw = turn * .55, sine = Math.sin(yaw);
   return { sx: Math.cos(yaw), skew: sine * .08, shift: sine * 3, dx: -sine * 14, dy: -Math.abs(sine) * 3 };
