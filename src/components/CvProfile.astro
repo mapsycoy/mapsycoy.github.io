@@ -186,7 +186,6 @@ const credentials: Credential[] = [
 
 <dialog class="cv-award-preview" data-cv-award-preview aria-labelledby="cv-award-preview-title">
   <header class="cv-award-preview-header">
-    <h2 id="cv-award-preview-title" class="cv-entry-title"></h2>
     <button class="cv-award-preview-close" type="button" autofocus aria-label={lang === "ko" ? "작품 미리 보기 닫기" : "Close artwork preview"}>×</button>
   </header>
   <svg class="cv-award-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -203,7 +202,10 @@ const credentials: Credential[] = [
     </defs>
   </svg>
   <div class="cv-award-preview-layout">
-    <img class="cv-award-preview-image" alt="" />
+    <figure class="cv-award-figure">
+      <img class="cv-award-preview-image" alt="" />
+      <figcaption id="cv-award-preview-title"></figcaption>
+    </figure>
     <section class="cv-award-prompt" aria-labelledby="cv-award-prompt-label">
       <h3 id="cv-award-prompt-label" class="cv-entry-title">{lang === "ko" ? "실기 문제" : "Competition prompt"}</h3>
       <div class="cv-entry-description cv-award-prompt-details" data-cv-award-description></div>
@@ -246,25 +248,28 @@ const credentials: Credential[] = [
     const education = document.querySelector<HTMLElement>(".cv-profile-education");
     const title = dialog?.querySelector<HTMLElement>("#cv-award-preview-title");
     const image = dialog?.querySelector<HTMLImageElement>("img");
-    const previewHeader = dialog?.querySelector<HTMLElement>(".cv-award-preview-header");
+    const figure = dialog?.querySelector<HTMLElement>(".cv-award-figure");
     const close = dialog?.querySelector<HTMLButtonElement>("button");
     const description = dialog?.querySelector<HTMLElement>("[data-cv-award-description]");
     const sourceLink = dialog?.querySelector<HTMLAnchorElement>("[data-cv-award-source]");
-    if (!dialog || !education || !title || !image || !previewHeader || !close || !description || !sourceLink || dialog.dataset.ready || typeof dialog.showModal !== "function") return;
+    if (!dialog || !education || !title || !image || !figure || !close || !description || !sourceLink || dialog.dataset.ready || typeof dialog.showModal !== "function") return;
     dialog.dataset.ready = "true";
 
     let trigger: HTMLAnchorElement | null = null;
-    const alignArtworkTitle = () => {
+    const alignArtworkCaption = () => {
       if (!dialog.open || !image.naturalWidth) return;
       const box = image.getBoundingClientRect();
       // The corrected PNGs have a 10px transparent inset around the physical paper.
       const paperInset = image.src.endsWith("-corrected.png") ? 10 * box.width / image.naturalWidth : 0;
-      const offset = Math.max(0, box.left - previewHeader.getBoundingClientRect().left + paperInset);
-      title.style.setProperty("--cv-award-title-offset", `${offset}px`);
+      const frame = figure.getBoundingClientRect();
+      const paperBottom = figure.dataset.awardYear === "2017" ? 528 : image.naturalHeight - 10;
+      const top = box.top - frame.top + paperBottom * box.height / image.naturalHeight + 10;
+      title.style.setProperty("--cv-award-caption-left", `${box.left - frame.left + paperInset}px`);
+      title.style.setProperty("--cv-award-caption-top", `${top}px`);
       dialog.style.setProperty("--cv-award-paper-inset", `${paperInset}px`);
     };
-    const previewResize = new ResizeObserver(alignArtworkTitle);
-    image.addEventListener("load", alignArtworkTitle);
+    const previewResize = new ResizeObserver(alignArtworkCaption);
+    image.addEventListener("load", alignArtworkCaption);
     const awardUrl = /^https:\/\/cdn\.jsdelivr\.net\/gh\/mapsycoy\/mapsycoy-assets@[a-f0-9]+\/uploads\/cv\/kookmin-silver-201[78](?:\.jpg|-corrected\.png)$/;
     for (const link of education.querySelectorAll<HTMLAnchorElement>("a[href]")) {
       if (!awardUrl.test(link.href)) continue;
@@ -278,6 +283,7 @@ const credentials: Credential[] = [
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         trigger = link;
+        figure.dataset.awardYear = year;
         title.textContent = link.title;
         image.alt = link.title;
         image.src = link.href;
@@ -286,8 +292,8 @@ const credentials: Credential[] = [
         dialog.showModal();
         dialog.scrollTop = 0;
         previewResize.observe(image);
-        previewResize.observe(previewHeader);
-        alignArtworkTitle();
+        previewResize.observe(figure);
+        alignArtworkCaption();
       });
     }
     close.addEventListener("click", () => dialog.close());
@@ -300,7 +306,8 @@ const credentials: Credential[] = [
     });
     dialog.addEventListener("close", () => {
       previewResize.disconnect();
-      title.style.removeProperty("--cv-award-title-offset");
+      title.style.removeProperty("--cv-award-caption-left");
+      title.style.removeProperty("--cv-award-caption-top");
       dialog.style.removeProperty("--cv-award-paper-inset");
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
       trigger = null;
@@ -366,17 +373,8 @@ const credentials: Credential[] = [
 
   .cv-award-preview-header {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 12px;
-  }
-
-  .cv-award-preview-header h2 {
-    margin: 0;
-    margin-inline-start: var(--cv-award-title-offset, 0px);
-    font-size: 1.125rem;
-    line-height: 1.4;
+    justify-content: flex-end;
+    margin-bottom: 4px;
   }
 
   .cv-award-preview-close {
@@ -422,13 +420,34 @@ const credentials: Credential[] = [
     gap: 24px;
   }
 
+  .cv-award-figure {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding-block-end: 22px;
+  }
+
+  .cv-award-figure[data-award-year="2017"] {
+    padding-block-end: 0;
+  }
+
+  .cv-award-figure figcaption {
+    position: absolute;
+    inset-inline-start: var(--cv-award-caption-left, 0px);
+    inset-block-start: var(--cv-award-caption-top, 100%);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
   .cv-award-preview-image {
     display: block;
     width: auto;
     max-width: 100%;
     height: auto;
     max-height: max(190px, calc(100dvh - 140px));
-    justify-self: center;
+    margin-inline: auto;
     object-fit: contain;
     /* Use the same outline color as the CV portrait without framing the transparent inset. */
     filter: url(#cv-award-paper-outline) !important;
