@@ -1,5 +1,6 @@
 import type { getChatPreview } from "../data/chatPreview";
 import {isPublicChatLink} from './chat-public-links.mjs';
+import {boundedChatHistory} from './chat-history.mjs';
 import {createServerlessChatClient} from './serverless-chat-client.mjs';
 const publicApiOrigin=import.meta.env.PUBLIC_PORTFOLIO_API_ORIGIN;
 type Content = ReturnType<typeof getChatPreview>;
@@ -129,7 +130,7 @@ class PortfolioChatPreview extends HTMLElement {
       }
       let timedOut=false;
       const timeout=window.setTimeout(()=>{timedOut=true;controller.abort();},25000);
-      const history=conversation.slice(-4);
+      const history=boundedChatHistory(conversation);
       try {
         const body={question,language:document.documentElement.lang==="ko"?"ko":"en",history};
         // Deployment is opt-in at build time. Local previews retain their own
@@ -143,7 +144,7 @@ class PortfolioChatPreview extends HTMLElement {
         if(response.ok&&answer.kind==="answer"){
           renderLinks(notice.body,answer.links);
           conversation.push({role:'user',content:question},{role:'assistant',content:answer.message,...(answer.reference?{reference:answer.reference}:{})});
-          conversation=conversation.slice(-4);
+          conversation=boundedChatHistory(conversation);
           sizeInput();robot("replying");
           reactionTimer=window.setTimeout(()=>robot(input.value?"listening":"closed"),2400);
         }else {robot("closed");scrollTail();}
