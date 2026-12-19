@@ -233,13 +233,24 @@ const credentials: Credential[] = [
     const education = document.querySelector<HTMLElement>(".cv-profile-education");
     const title = dialog?.querySelector<HTMLElement>("#cv-award-preview-title");
     const image = dialog?.querySelector<HTMLImageElement>("img");
+    const previewHeader = dialog?.querySelector<HTMLElement>(".cv-award-preview-header");
     const close = dialog?.querySelector<HTMLButtonElement>("button");
     const description = dialog?.querySelector<HTMLElement>("[data-cv-award-description]");
     const sourceLink = dialog?.querySelector<HTMLAnchorElement>("[data-cv-award-source]");
-    if (!dialog || !education || !title || !image || !close || !description || !sourceLink || dialog.dataset.ready || typeof dialog.showModal !== "function") return;
+    if (!dialog || !education || !title || !image || !previewHeader || !close || !description || !sourceLink || dialog.dataset.ready || typeof dialog.showModal !== "function") return;
     dialog.dataset.ready = "true";
 
     let trigger: HTMLAnchorElement | null = null;
+    const alignArtworkTitle = () => {
+      if (!dialog.open || !image.naturalWidth) return;
+      const box = image.getBoundingClientRect();
+      // The corrected PNGs have a 10px transparent inset around the physical paper.
+      const paperInset = image.src.endsWith("-corrected.png") ? 10 * box.width / image.naturalWidth : 0;
+      const offset = Math.max(0, box.left - previewHeader.getBoundingClientRect().left + paperInset);
+      title.style.setProperty("--cv-award-title-offset", `${offset}px`);
+    };
+    const previewResize = new ResizeObserver(alignArtworkTitle);
+    image.addEventListener("load", alignArtworkTitle);
     const awardUrl = /^https:\/\/cdn\.jsdelivr\.net\/gh\/mapsycoy\/mapsycoy-assets@[a-f0-9]+\/uploads\/cv\/kookmin-silver-201[78](?:\.jpg|-corrected\.png)$/;
     for (const link of education.querySelectorAll<HTMLAnchorElement>("a[href]")) {
       if (!awardUrl.test(link.href)) continue;
@@ -260,6 +271,9 @@ const credentials: Credential[] = [
         sourceLink.href = source;
         dialog.showModal();
         dialog.scrollTop = 0;
+        previewResize.observe(image);
+        previewResize.observe(previewHeader);
+        alignArtworkTitle();
       });
     }
     close.addEventListener("click", () => dialog.close());
@@ -271,6 +285,8 @@ const credentials: Credential[] = [
       }
     });
     dialog.addEventListener("close", () => {
+      previewResize.disconnect();
+      title.style.removeProperty("--cv-award-title-offset");
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
       trigger = null;
     });
@@ -343,6 +359,7 @@ const credentials: Credential[] = [
 
   .cv-award-preview-header h2 {
     margin: 0;
+    margin-inline-start: var(--cv-award-title-offset, 0px);
     font-size: 1.125rem;
     line-height: 1.4;
   }
