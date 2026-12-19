@@ -110,6 +110,13 @@ a {
   text-underline-offset: 0.22em;
 }
 
+/* Remove the browser's tap flash on touch controls, not keyboard focus. */
+@media (any-pointer: coarse) {
+  :where(a[href], button, summary, [role="button"], [role="link"], input[type="button"], input[type="submit"], input[type="reset"]) {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 .ko,
 .ko-title {
   font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
