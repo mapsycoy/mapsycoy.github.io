@@ -1,33 +1,6 @@
 import type { getChatPreview } from "../data/chatPreview";
 import {isPublicChatLink} from './chat-public-links.mjs';
 import {createServerlessChatClient} from './serverless-chat-client.mjs';
-// Site-owner-approved answers. These do not need model calls or external search.
-const brandCopy = {
-  ko: {
-    origin: "준엽은 어릴 때 농구를 하면서 높이 뛴다고 ‘마사이’라는 별명을 얻었어요. 중학교 친구들이 ‘마사이’를 영어로 ma psy라고 쓰는 줄 알고, 붙여 읽어 ‘맵시’라고 불렀죠. 그 별명이 마음에 들어 고등학교 때 인스타그램 작업 계정 이름으로 쓰려 했는데, mapsy는 이미 누가 쓰고 있었어요. 그래서 끝 글자 y를 맞춰 coy를 붙였고, 2017년에 MAPSYCOY라는 이름이 생겼어요. 지금 인스타그램 계정은 첫 작업 계정과는 달라요. 2019년 하반기에 새로 만들었고, 이름은 그대로 써 왔어요.",
-    meaning: "MAPSYCOY는 순우리말 ‘맵시’와 영어 coy를 합친 이름이에요. ‘맵시’는 보기 좋은 모양새를 뜻해요. 준엽은 COY를 ‘CEO of the Year’의 줄임말로도 읽고, 영어 단어 coy의 뜻도 함께 담았어요. coy는 문맥에 따라 수줍어하거나 수줍은 척하는 모습을 뜻해요.",
-  },
-  en: {
-    origin: "As a kid, Junyeop jumped high enough on the basketball court to earn the nickname ‘Masai.’ In middle school, his friends thought it was spelled ‘ma psy’ in English and started calling him ‘Maepsi.’ He liked the name and tried to use mapsy for his first Instagram art account in high school, but it was taken. He added coy to keep the shared final y, and MAPSYCOY was born in 2017. His current Instagram account is a different one, created in the second half of 2019. The name stayed.",
-    meaning: "MAPSYCOY combines 맵시 (maepsi), a native Korean word for a pleasing appearance or style, with the English word coy. Junyeop also reads COY as short for ‘CEO of the Year,’ alongside the English meaning of coy: being shy or acting shy, depending on the context.",
-  },
-};
-function getBrandAnswer(question:string, language:'ko'|'en', followingBrandAnswer:boolean) {
-  const q=question.normalize('NFKC').toLowerCase().replace(/[`"'‘’“”]/g,'').trim();
-  if(q.length>180)return null;
-  const brand=/\bmapsy[\s-]*coy\b|맵시[\s-]*코이/.test(q);
-  const siteName=/(?:웹사이트|사이트|블로그|홈페이지)(?:의)?\s*(?:이름|명칭)|(?:site|website|blog)(?:'s)?\s+name|name\s+of\s+(?:this|the)\s+(?:site|website|blog)|why\s+is\s+(?:this|the)\s+(?:site|website|blog)\s+called/.test(q);
-  const nameOrigin=siteName||/(?:왜|어쩌다)\s*(?:mapsy[\s-]*coy|맵시[\s-]*코이)(?:야|인가요|인가|예요|로 지었어|로 지었나요)?[?.!]*$|^why\s+mapsy[\s-]*coy[?.!]*$/.test(q);
-  const origin=nameOrigin||/유래|어원|비하인드|(?:어떻게|어디서).{0,28}(?:지었|지은|생겼|나왔|시작|나온|만들)|\b(?:origin|etymology)\b|how.{0,45}(?:come up|pick|choose|name|creat)|where.{0,55}come from|story behind/.test(q);
-  const meaning=/뜻|의미|무슨 말|무엇을 의미|줄임말|약자|\b(?:meaning|mean|means)\b|stand\s+for|short\s+for/.test(q);
-  const followup=followingBrandAnswer&&/^(?:(?:그럼|그러면|그 이름은|그 이름의|이름의|그리고)\s*)?(?:무슨\s*)?(?:뜻|의미|유래|어원)(?:은|는|이|가|도)?(?:\s*(?:뭐야|뭔데|무엇이야|뭐예요|야|에요|예요|알려\s*(?:줘|주세요)))?[?.!]*$|^(?:(?:so|and)\s+)?(?:what does (?:it|the name) mean|what about (?:its|the) (?:origin|meaning)|where did it come from)[?.!]*$/.test(q);
-  const coyMeaning=/^(?:그럼\s*|그러면\s*)?coy(?:는|의|가|란)?\s*(?:무슨\s*)?(?:뜻|의미|약자|줄임말)|^(?:what does coy (?:mean|stand for)|coy meaning)\b/.test(q);
-  if(!(brand||siteName||followup||coyMeaning))return null;
-  if(!origin&&!meaning&&!siteName)return null;
-  const copy=brandCopy[language];
-  if(origin&&meaning&&/(?:유래|어원|origin|etymology|story behind)/.test(q))return copy.origin+"\n\n"+copy.meaning;
-  return meaning?copy.meaning:copy.origin;
-}
 const publicApiOrigin=import.meta.env.PUBLIC_PORTFOLIO_API_ORIGIN;
 type Content = ReturnType<typeof getChatPreview>;
 type PublicLink = {label:string;url:string};
@@ -62,7 +35,6 @@ class PortfolioChatPreview extends HTMLElement {
     let reactionTimer: number | undefined;
     let count = 0, composing = false;
     let conversation: HistoryTurn[] = [];
-    let followingBrandAnswer=false;
     let pending: {controller:AbortController; body:HTMLElement} | undefined;
     let placementAnimation:Animation|undefined;
     let followTail=true;
@@ -109,7 +81,7 @@ class PortfolioChatPreview extends HTMLElement {
     };
     const clear = () => {
       placementAnimation?.cancel();placementAnimation=undefined;
-      cancel(false);count = 0; composing = false; conversation=[]; followingBrandAnswer=false; messages.replaceChildren(); error.textContent = "";
+      cancel(false);count = 0; composing = false; conversation=[]; messages.replaceChildren(); error.textContent = "";
       input.value = ""; input.removeAttribute("aria-invalid");
       delete this.dataset.hasMessages; invitation.hidden = false;followTail=true;historyPane.scrollTop=0; sizeInput();
     };
@@ -150,25 +122,16 @@ class PortfolioChatPreview extends HTMLElement {
       error.textContent="";input.removeAttribute("aria-invalid");
       addMessage(copy.you,question,true);count++;this.dataset.hasMessages="true";invitation.hidden=true;
       input.value="";sizeInput();
+      const notice=addMessage(copy.noticeLabel,''), controller=new AbortController();showPending(notice.body);
+      pending={controller,body:notice.body};setBusy(true);robot("thinking");sizeInput();scrollTail();
       if(firstSubmission&&typeof composerArea.animate==='function'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         placementAnimation=composerArea.animate([{transform:`translateY(${initialBottom-composerArea.getBoundingClientRect().bottom}px)`},{transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'});
       }
-      const language=document.documentElement.lang==="ko"?"ko":"en";
-      const brandAnswer=getBrandAnswer(question,language,followingBrandAnswer);
-      followingBrandAnswer=Boolean(brandAnswer);
-      if(brandAnswer){
-        addMessage(copy.noticeLabel,brandAnswer);
-        sizeInput();scrollTail();robot("replying");
-        reactionTimer=window.setTimeout(()=>robot(input.value?"listening":"closed"),2400);
-        return;
-      }
-      const notice=addMessage(copy.noticeLabel,''), controller=new AbortController();showPending(notice.body);
-      pending={controller,body:notice.body};setBusy(true);robot("thinking");sizeInput();scrollTail();
       let timedOut=false;
       const timeout=window.setTimeout(()=>{timedOut=true;controller.abort();},25000);
       const history=conversation.slice(-4);
       try {
-        const body={question,language,history};
+        const body={question,language:document.documentElement.lang==="ko"?"ko":"en",history};
         // Deployment is opt-in at build time. Local previews retain their own
         // endpoint and cumulative test budget; no automatic retry or fallback.
         const response=remote?await remote.send(body,{signal:controller.signal}):await fetch("http://127.0.0.1:4352/api/chat",{method:"POST",mode:"cors",credentials:"omit",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:controller.signal});
