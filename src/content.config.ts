@@ -179,4 +179,9 @@ const miniPostits = defineCollection({
   }),
 });
 
-export const collections = { blog, works, miniPostits };
+const miniPostitTranslations = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/mini-postits-en" }),
+  schema: z.object({}),
+});
+
+export const collections = { blog, works, miniPostits, miniPostitTranslations };
