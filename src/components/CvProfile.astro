@@ -4,6 +4,24 @@ import { artsGiftedEducationCertificate, education, profile } from "../data/cv";
 import { localize, type Language, type LocalizedText } from "../utils/i18n";
 interface Props { lang: Language }
 const { lang } = Astro.props;
+const awardPrompts = [
+  {
+    year: "2017",
+    source: "https://design.kookmin.ac.kr/practical/questions/9?pn=1",
+    prompt: {
+      ko: "아령이 실내 미세먼지를 제거하는 드론으로 변하는 모습을 그리는 문제였다. 가로 도화지의 왼쪽에는 변신 과정을, 오른쪽에는 드론이 작동하는 모습을 그리되 구분선과 배경은 넣지 않는다.",
+      en: "Draw a dumbbell transforming into a drone that removes fine dust indoors. On a landscape sheet, show the transformation on the left and the drone in action on the right, with no dividing line or background.",
+    },
+  },
+  {
+    year: "2018",
+    source: "https://design.kookmin.ac.kr/practical/questions/15",
+    prompt: {
+      ko: "달을 숭배하고 물속에서 사냥하며 빛으로 소통하는 미지의 도시를 상상해, 일부가 찢기고 구겨진 그림으로 표현하는 문제였다. 갯가재, 해파리, 석영, 박쥐, 파리지옥, 네펜데스가 발상 재료로 주어졌다.",
+      en: "Imagine an unknown city where people worship the moon, hunt underwater, and communicate with light. Depict the city in a partly torn and crumpled picture, using the given references as inspiration: a mantis shrimp, a jellyfish, quartz, a bat, a Venus flytrap, and a pitcher plant.",
+    },
+  },
+];
 const descriptionListClass = (lines: unknown[]) =>
   lines.length > 1 ? "cv-entry-description cv-entry-description-bulleted" : "cv-entry-description";
 const educationDescriptionLines = (item: any) => (item.description ?? []).filter((line: any) => {
@@ -153,6 +171,18 @@ const credentials: Credential[] = [
     <button class="cv-award-preview-close" type="button" autofocus aria-label={lang === "ko" ? "작품 미리 보기 닫기" : "Close artwork preview"}>×</button>
   </header>
   <img class="cv-award-preview-image" alt="" />
+  <section class="cv-award-prompt" aria-labelledby="cv-award-prompt-label">
+    <div class="cv-award-prompt-heading">
+      <h3 id="cv-award-prompt-label">{lang === "ko" ? "실기 문제" : "Competition prompt"}</h3>
+      <a class="cv-award-prompt-source" data-cv-award-source target="_blank" rel="noopener noreferrer" hreflang="ko">
+        {lang === "ko" ? "국민대 원문" : "Original prompt (Korean)"} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <p data-cv-award-description></p>
+  </section>
+  {awardPrompts.map(({ year, source, prompt }) => (
+    <template data-cv-award-year={year} data-source={source}>{localize(prompt, lang)}</template>
+  ))}
 </dialog>
 
 <script>
@@ -163,13 +193,20 @@ const credentials: Credential[] = [
     const title = dialog?.querySelector<HTMLElement>("#cv-award-preview-title");
     const image = dialog?.querySelector<HTMLImageElement>("img");
     const close = dialog?.querySelector<HTMLButtonElement>("button");
-    if (!dialog || !education || !title || !image || !close || dialog.dataset.ready || typeof dialog.showModal !== "function") return;
+    const description = dialog?.querySelector<HTMLElement>("[data-cv-award-description]");
+    const sourceLink = dialog?.querySelector<HTMLAnchorElement>("[data-cv-award-source]");
+    if (!dialog || !education || !title || !image || !close || !description || !sourceLink || dialog.dataset.ready || typeof dialog.showModal !== "function") return;
     dialog.dataset.ready = "true";
 
     let trigger: HTMLAnchorElement | null = null;
     const awardUrl = /^https:\/\/cdn\.jsdelivr\.net\/gh\/mapsycoy\/mapsycoy-assets@[a-f0-9]+\/uploads\/cv\/kookmin-silver-201[78]\.jpg$/;
     for (const link of education.querySelectorAll<HTMLAnchorElement>("a[href]")) {
       if (!awardUrl.test(link.href)) continue;
+      const year = link.textContent?.trim();
+      const prompt = Array.from(dialog.querySelectorAll<HTMLTemplateElement>("template[data-cv-award-year]"))
+        .find((entry) => entry.dataset.cvAwardYear === year);
+      const source = prompt?.dataset.source;
+      if (!prompt || !source) continue;
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -178,7 +215,10 @@ const credentials: Credential[] = [
         title.textContent = link.title;
         image.alt = link.title;
         image.src = link.href;
+        description.textContent = prompt.content.textContent?.trim() ?? "";
+        sourceLink.href = source;
         dialog.showModal();
+        dialog.scrollTop = 0;
       });
     }
     close.addEventListener("click", () => dialog.close());
@@ -239,7 +279,7 @@ const credentials: Credential[] = [
     width: min(850px, calc(100% - 24px));
     max-width: none;
     max-height: calc(100dvh - 24px);
-    padding: 10px 14px 14px;
+    padding: 10px clamp(14px, 3.5vw, 26px) 18px;
     overflow: auto;
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -290,9 +330,49 @@ const credentials: Credential[] = [
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: calc(100dvh - 110px);
+    max-height: max(190px, calc(100dvh - 210px));
     margin-inline: auto;
     object-fit: contain;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    opacity: 1;
+  }
+
+  .cv-award-prompt {
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .cv-award-prompt-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-bottom: 6px;
+  }
+
+  .cv-award-prompt-heading h3 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 600;
+  }
+
+  .cv-award-prompt-source {
+    color: inherit;
+    font-size: 0.8125rem;
+    text-underline-offset: 0.2em;
+    text-decoration: underline;
+  }
+
+  .cv-award-prompt p {
+    margin: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   :global(html:has(dialog.cv-award-preview[open])) {
