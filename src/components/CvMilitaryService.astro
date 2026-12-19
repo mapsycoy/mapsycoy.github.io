@@ -36,6 +36,14 @@ const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
     font-family: "Space Grotesk", "Pretendard", system-ui, sans-serif;
   }
 
+  @media (min-width: 541px) {
+    .cv-military-service:lang(en) .cv-project-bridge-body {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+
   .cv-military-details {
     min-width: 0;
     max-width: 100%;
