@@ -364,6 +364,31 @@
         "ko": "수료생",
         "en": "Program alumnus"
       }
+    },
+    {
+      "role": {
+        "ko": "콘텐츠 인턴",
+        "en": "Content Intern"
+      },
+      "organization": {
+        "ko": "채널 좀비왕 크루",
+        "en": "Ch.ZBK Crew"
+      },
+      "period": {
+        "ko": "2018",
+        "en": "2018"
+      },
+      "duration": {
+        "ko": "5주",
+        "en": "5 weeks"
+      },
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@a523648d22410c2b978431f541de5d2c2baf0d47/uploads/cv/cv-logo-chzbk.svg",
+      "description": [
+        {
+          "ko": "단기 웹툰 연재",
+          "en": "Serialized a short webtoon"
+        }
+      ]
     }
   ],
   "projects": [
