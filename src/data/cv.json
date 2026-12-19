@@ -174,6 +174,7 @@
         "ko": "AI 일러스트레이터",
         "en": "AI Illustrator"
       },
+      "id": "enuma",
       "organization": {
         "ko": "에누마코리아",
         "en": "Enuma Inc."
@@ -377,6 +378,7 @@
   ],
   "projects": [
     {
+      "id": "project-atelier-gwanghwa",
       "title": {
         "ko": "아뜰리에 광화: 광장으로의 초대",
         "en": "Atelier Gwanghwa: An Invitation to the Square"
@@ -413,6 +415,7 @@
       ]
     },
     {
+      "id": "project-red-flight",
       "title": {
         "ko": "",
         "en": "RED Flight"
