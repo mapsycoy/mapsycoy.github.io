@@ -3231,7 +3231,7 @@ html[lang="en"] .cv-profile-header > .cv-profile-photo {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 20px;
-  border-inline-start: 1px solid var(--line);
+  border-inline-start: 2px solid var(--line);
 }
 
 .cv-project-bridge-body {
@@ -3256,6 +3256,11 @@ html[lang="en"] .cv-profile-header > .cv-profile-photo {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.cv-project-bridge-label > :first-child,
+.cv-project-bridge-label:lang(en) > :last-child {
+  font-family: "Space Grotesk", "Pretendard", system-ui, sans-serif;
 }
 
 .cv-project-bridge-links {
