@@ -50,7 +50,7 @@ export async function buildPublicKnowledge(root=process.cwd()) {
   }
   // Facts the site owner approved for the public landing chat. Keep origin
   // and meaning separate so the model can answer either or both in context.
-  for(const key of ['origin','meaning']) for(const lang of ['ko','en']){
+  for(const key of ['origin','meaning','account']) for(const lang of ['ko','en']){
     const fact=cv.publicChatName?.[key]?.[lang];
     if(!fact?.title||!fact.text||!Array.isArray(fact.aliases))throw Error('invalid_public_chat_name');
     await add('src/data/cv.json','cv',fact.title,lang,[fact.text],'published',hash(cvRaw),fact.aliases,{cvIdentity:'cv-name-'+key});

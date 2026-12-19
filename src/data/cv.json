@@ -39,15 +39,17 @@
     },
     "meaning": {
       "ko": {
-        "title": "MAPSYCOY 이름의 뜻",
-        "text": "MAPSYCOY는 보기 좋은 모양새를 뜻하는 순우리말 ‘맵시’와 영어 단어 coy를 합친 이름이다. 이름에서 COY는 김준엽이 ‘CEO of the Year’의 줄임말로도 읽는 동시에, 영어 단어 coy 자체의 의미도 담는다. 영어 coy는 문맥에 따라 수줍어하거나 수줍은 척하는 모습을 뜻한다. CEO of the Year는 김준엽이 자기 이름에 담은 해석이지, coy의 사전 뜻이나 수상·직함을 뜻하지 않는다.",
+        "title": "MAPSYCOY 이름의 뜻 · COY의 두 가지 의미",
+        "text": "김준엽의 공개 설명: MAPSYCOY는 보기 좋은 모양새를 뜻하는 순우리말 ‘맵시’와 영어 단어 coy를 합친 이름이다. 뒤의 세 글자 COY에는 두 의미를 담았다. 첫째, 김준엽 자신이 붙인 ‘CEO of the Year’의 줄임말이라는 해석이다. 실제 직함이나 수상 이력이 아니다. 둘째, 영어 단어 coy 자체의 뜻이다. 영어 coy는 문맥에 따라 수줍어하거나 수줍은 척하는 모습을 나타낸다. ‘절제’, ‘속내를 쉽게 드러내지 않는다’, ‘해석의 여백’은 김준엽이 승인한 이 이름의 뜻이 아니다.",
         "aliases": [
-          "MAPSYCOY",
           "맵시코이",
-          "이름 뜻",
-          "이름 의미",
-          "뜻이 뭐야",
-          "coy 뜻"
+          "MAPSYCOY 이름 뜻",
+          "영어 세 글자",
+          "COY의 의미",
+          "CEO of the Year",
+          "COY 약자",
+          "coy 뜻",
+          "무슨 의미"
         ]
       },
       "en": {
@@ -60,6 +62,32 @@
           "what does COY mean",
           "COY stand for",
           "CEO of the Year"
+        ]
+      }
+    },
+    "account": {
+      "ko": {
+        "title": "MAPSYCOY 인스타그램: 첫 작업 계정과 현재 계정의 차이",
+        "text": "김준엽의 현재 MAPSYCOY 인스타그램 계정은 고등학교 때 만든 첫 작업 계정과 같은 계정이 아니다. 첫 작업 계정을 만들면서 MAPSYCOY라는 이름을 2017년에 지었고, 지금 인스타그램 계정은 2019년 하반기에 새로 만들었다. 두 계정은 다르지만 MAPSYCOY라는 이름은 이어서 사용하고 있다.",
+        "aliases": [
+          "지금 인스타",
+          "현재 인스타그램 계정",
+          "처음 작업용 인스타",
+          "지금 것도 그때",
+          "같은 계정",
+          "2019년 하반기"
+        ]
+      },
+      "en": {
+        "title": "MAPSYCOY Instagram: first high-school art account and current account",
+        "text": "Junyeop Kim’s current MAPSYCOY Instagram account is not the original art account he set up in high school. He coined the name MAPSYCOY while setting up the first art account in 2017. He created his current Instagram account in the second half of 2019. They are different accounts, but he kept the same name.",
+        "aliases": [
+          "current Instagram account",
+          "same art account",
+          "high school Instagram",
+          "first Instagram handle",
+          "does he still use the same account",
+          "second half of 2019"
         ]
       }
     }

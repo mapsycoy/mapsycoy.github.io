@@ -25,11 +25,11 @@ test('published built sources refresh additions, edits and withdrawals without e
     for(const p of ['ko/blog/21','blog/21'])await write(`dist/${p}/index.html`,'public page');
     const first=await buildPublicKnowledge(root);
     const nameFacts=first.documents.filter(d=>d.cvIdentity?.startsWith('cv-name-'));
-    assert.equal(nameFacts.length,4);
-    assert.equal(new Set(nameFacts.map(d=>d.id)).size,4);
+    assert.equal(nameFacts.length,6);
+    assert.equal(new Set(nameFacts.map(d=>d.id)).size,6);
     for(const [lang,url] of [['ko','/ko/cv/'],['en','/cv/']]){
       const forLang=nameFacts.filter(d=>d.lang===lang&&d.url===url);
-      assert.equal(forLang.length,2);
+      assert.equal(forLang.length,3);
       assert(forLang.some(d=>d.text.includes('2019')&&!d.text.includes('CEO of the Year')));
       assert(forLang.some(d=>d.text.includes('CEO of the Year')&&!d.text.includes('2019')));
     }
@@ -42,7 +42,7 @@ test('published built sources refresh additions, edits and withdrawals without e
     await write('src/content/blog/21.md',article('published','수정된 글은 세대 사이에 이야기를 건네고 새로운 추억을 쌓는다는 점을 더욱 분명하게 설명합니다.'));
     const edited=await buildPublicKnowledge(root);assert.notEqual(edited.hash,first.hash);assert(!edited.documents.some(d=>d.text.includes('새롭게 공개한')));
     await write('src/content/blog/21.md',article('draft','이제 비공개로 전환된 글의 본문은 최신 공개 자료에 남아 있으면 안 됩니다.'));
-    const removed=await buildPublicKnowledge(root);assert.equal(removed.documents.length,4);assert(!removed.revisions['src/content/blog/21.md']);
+    const removed=await buildPublicKnowledge(root);assert.equal(removed.documents.length,6);assert(!removed.revisions['src/content/blog/21.md']);
     await write('src/content/blog/21.md',article('published','실제 공개 페이지 없이 자료만 추가되면 빌드가 실패해야 비공개 노출을 막을 수 있습니다.'));
     await fs.unlink(path.join(root,'dist/blog/21/index.html'));await assert.rejects(buildPublicKnowledge(root),/ENOENT/);
   }finally{await fs.rm(root,{recursive:true,force:true});}
