@@ -248,6 +248,7 @@ const credentials: Credential[] = [
       const paperInset = image.src.endsWith("-corrected.png") ? 10 * box.width / image.naturalWidth : 0;
       const offset = Math.max(0, box.left - previewHeader.getBoundingClientRect().left + paperInset);
       title.style.setProperty("--cv-award-title-offset", `${offset}px`);
+      dialog.style.setProperty("--cv-award-paper-inset", `${paperInset}px`);
     };
     const previewResize = new ResizeObserver(alignArtworkTitle);
     image.addEventListener("load", alignArtworkTitle);
@@ -287,6 +288,7 @@ const credentials: Credential[] = [
     dialog.addEventListener("close", () => {
       previewResize.disconnect();
       title.style.removeProperty("--cv-award-title-offset");
+      dialog.style.removeProperty("--cv-award-paper-inset");
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
       trigger = null;
     });
@@ -415,12 +417,13 @@ const credentials: Credential[] = [
 
   .cv-award-prompt {
     min-width: 0;
+    margin-block-start: var(--cv-award-paper-inset, 0px);
     padding-inline-start: 24px;
     border-inline-start: 1px solid var(--line);
   }
 
   .cv-award-prompt h3 {
-    margin: 0 0 8px;
+    margin: -0.125rem 0 8px;
     font-size: 0.95rem;
     line-height: 1.4;
   }
@@ -479,9 +482,14 @@ const credentials: Credential[] = [
     }
 
     .cv-award-prompt {
+      margin-block-start: 0;
       border-inline-start: 0;
       border-top: 1px solid var(--line);
       padding: 12px 0 0;
+    }
+
+    .cv-award-prompt h3 {
+      margin-block-start: 0;
     }
   }
 
