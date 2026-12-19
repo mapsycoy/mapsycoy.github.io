@@ -367,12 +367,12 @@
     },
     {
       "role": {
-        "ko": "콘텐츠 인턴",
-        "en": "Content Intern"
+        "ko": "창작 크루 인턴십",
+        "en": "Creative Crew Internship"
       },
       "organization": {
-        "ko": "채널 좀비왕 크루",
-        "en": "Ch.ZBK Crew"
+        "ko": "채널 좀비왕",
+        "en": "Ch.ZBK"
       },
       "period": {
         "ko": "2018",
@@ -382,7 +382,7 @@
         "ko": "5주",
         "en": "5 weeks"
       },
-      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@a523648d22410c2b978431f541de5d2c2baf0d47/uploads/cv/cv-logo-chzbk.svg",
+      "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@9775aefdf313efa70151f5577a621a4fb688830b/uploads/cv/cv-logo-chzbk-symbol.webp",
       "description": [
         {
           "ko": "단기 웹툰 연재",
