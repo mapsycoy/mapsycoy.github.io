@@ -10,6 +10,60 @@
     },
     "photo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@3698d9c/uploads/cv/cv-profile.webp"
   },
+  "publicChatName": {
+    "origin": {
+      "ko": {
+        "title": "MAPSYCOY 이름의 유래",
+        "text": "김준엽은 어릴 때 농구를 하면서 높이 뛴다고 ‘마사이’라는 별명을 얻었다. 중학교 친구들이 ‘마사이’를 영어로 ma psy라고 쓰는 줄 알고 붙여 읽어 ‘맵시’라고 불렀다. 그 별명이 마음에 들어 고등학교 때 첫 인스타그램 작업 계정 이름으로 mapsy를 쓰려고 했지만 이미 사용 중이었다. 끝 글자 y가 같은 영어 단어 coy를 덧붙여 2017년에 MAPSYCOY라는 이름을 지었다. 지금 인스타그램 계정은 고등학교 때의 첫 작업 계정과 다르며, 2019년 하반기에 새로 만들었다. 계정은 바뀌었지만 MAPSYCOY라는 이름은 그대로 쓴다.",
+        "aliases": [
+          "MAPSYCOY",
+          "맵시코이",
+          "웹사이트 이름",
+          "사이트 이름",
+          "이름 유래",
+          "별명"
+        ]
+      },
+      "en": {
+        "title": "How the name MAPSYCOY came about",
+        "text": "Junyeop Kim got the nickname ‘Masai’ as a child because he jumped high when playing basketball. In middle school, friends thought it was written ‘ma psy’ in English. They read it as maepsi (맵시), which became his nickname. He liked maepsi and wanted mapsy for his first Instagram art account in high school, but the handle was taken. He added coy, which also ends in y, and made the name MAPSYCOY in 2017. His current Instagram account is different from the high-school account: he created it in the second half of 2019 and kept the name.",
+        "aliases": [
+          "MAPSYCOY",
+          "name of the site",
+          "origin",
+          "nickname",
+          "handle",
+          "where did the name come from"
+        ]
+      }
+    },
+    "meaning": {
+      "ko": {
+        "title": "MAPSYCOY 이름의 뜻",
+        "text": "MAPSYCOY는 보기 좋은 모양새를 뜻하는 순우리말 ‘맵시’와 영어 단어 coy를 합친 이름이다. 이름에서 COY는 김준엽이 ‘CEO of the Year’의 줄임말로도 읽는 동시에, 영어 단어 coy 자체의 의미도 담는다. 영어 coy는 문맥에 따라 수줍어하거나 수줍은 척하는 모습을 뜻한다. CEO of the Year는 김준엽이 자기 이름에 담은 해석이지, coy의 사전 뜻이나 수상·직함을 뜻하지 않는다.",
+        "aliases": [
+          "MAPSYCOY",
+          "맵시코이",
+          "이름 뜻",
+          "이름 의미",
+          "뜻이 뭐야",
+          "coy 뜻"
+        ]
+      },
+      "en": {
+        "title": "What MAPSYCOY means",
+        "text": "MAPSYCOY combines 맵시 (maepsi), a native Korean word for a pleasing appearance or style, and the English word coy. Junyeop reads COY as short for ‘CEO of the Year’ and also retains the word coy’s English sense of being shy or acting shy, depending on context. ‘CEO of the Year’ is his personal reading of the name, not a dictionary definition of the adjective, a job title, or an award he is claiming.",
+        "aliases": [
+          "MAPSYCOY",
+          "meaning",
+          "what does it mean",
+          "what does COY mean",
+          "COY stand for",
+          "CEO of the Year"
+        ]
+      }
+    }
+  },
   "education": [
     {
       "logo": "https://cdn.jsdelivr.net/gh/mapsycoy/mapsycoy-assets@74849b94e64ad3decb8228cf26d472a27ae7da2d/uploads/cv/cv-logo-yonsei.svg",

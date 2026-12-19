@@ -11,10 +11,10 @@ test('published built sources refresh additions, edits and withdrawals without e
   const write=async(p,s)=>{await fs.mkdir(path.dirname(path.join(root,p)),{recursive:true});await fs.writeFile(path.join(root,p),s);};
   try{
     for(const k of ['blog','notes','works'])await fs.mkdir(path.join(root,'src/content',k),{recursive:true});
-    await write('src/data/cv.json',JSON.stringify({profile:{name:{ko:'이름',en:'Name'}},education:[],experiences:[],projects:[]}));
+    const importedCV=JSON.parse(await fs.readFile(new URL('../src/data/cv.json',import.meta.url),'utf8'));
+    await write('src/data/cv.json',JSON.stringify({profile:{name:{ko:'이름',en:'Name'}},education:[],experiences:[],projects:[],publicChatName:importedCV.publicChatName}));
     await write('src/data/series.json','{}');await write('src/layouts/Layout.astro','public footer');await fs.mkdir(path.join(root,'dist'));
-    await write('src/data/public-chat-name.json',await fs.readFile(new URL('../src/data/public-chat-name.json',import.meta.url),'utf8'));
-    await write('dist/index.html','English landing');await write('dist/ko/index.html','Korean landing');
+    await write('dist/cv/index.html','English CV');await write('dist/ko/cv/index.html','Korean CV');
     const article=(status,text)=>`---\nslug: "21"\ntitle: {ko: 새 글, en: New article}\nstatus: ${status}\npublishedAt: "2026-11-06"\n---\n${text}\n\n> [!ai-opinion]
 > PRIVATE AI OPINION SHOULD NOT BECOME AUTHOR EVIDENCE
 
@@ -24,10 +24,10 @@ test('published built sources refresh additions, edits and withdrawals without e
     await write('src/content/blog/_hidden.md',article('published','SECRET HIDDEN MATERIAL NEVER PUBLISHED'));
     for(const p of ['ko/blog/21','blog/21'])await write(`dist/${p}/index.html`,'public page');
     const first=await buildPublicKnowledge(root);
-    const nameFacts=first.documents.filter(d=>d.source==='src/data/public-chat-name.json');
+    const nameFacts=first.documents.filter(d=>d.cvIdentity?.startsWith('cv-name-'));
     assert.equal(nameFacts.length,4);
     assert.equal(new Set(nameFacts.map(d=>d.id)).size,4);
-    for(const [lang,url] of [['ko','/ko/'],['en','/']]){
+    for(const [lang,url] of [['ko','/ko/cv/'],['en','/cv/']]){
       const forLang=nameFacts.filter(d=>d.lang===lang&&d.url===url);
       assert.equal(forLang.length,2);
       assert(forLang.some(d=>d.text.includes('2019')&&!d.text.includes('CEO of the Year')));

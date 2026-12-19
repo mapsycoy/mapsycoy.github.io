@@ -50,19 +50,10 @@ export async function buildPublicKnowledge(root=process.cwd()) {
   }
   // Facts the site owner approved for the public landing chat. Keep origin
   // and meaning separate so the model can answer either or both in context.
-  const nameSource='src/data/public-chat-name.json';
-  const nameRaw=await read(nameSource);
-  const nameFacts=JSON.parse(nameRaw);
-  const nameHash=hash(nameRaw);
-  revisions[nameSource]=nameHash;
-  for(const lang of ['ko','en']){
-    const url=lang==='ko'?'/ko/':'/';
-    await fs.access(path.join(root,'dist',url,'index.html'));
-    for(const key of ['origin','meaning']){
-      const fact=nameFacts[key]?.[lang];
-      if(!fact?.title||!fact.text||!Array.isArray(fact.aliases))throw Error('invalid_public_chat_name');
-      documents.push({id:stableId('site-name',key,lang),source:nameSource,title:fact.title,lang,url,status:'published',sourceHash:nameHash,text:fact.text,aliases:fact.aliases,passageOrder:0});
-    }
+  for(const key of ['origin','meaning']) for(const lang of ['ko','en']){
+    const fact=cv.publicChatName?.[key]?.[lang];
+    if(!fact?.title||!fact.text||!Array.isArray(fact.aliases))throw Error('invalid_public_chat_name');
+    await add('src/data/cv.json','cv',fact.title,lang,[fact.text],'published',hash(cvRaw),fact.aliases,{cvIdentity:'cv-name-'+key});
   }
   for (const kind of ['blog','works']) {
     const files = (await fs.readdir(path.join(root,'src/content',kind))).filter(f=>f.endsWith('.md')).sort();
