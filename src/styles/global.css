@@ -3218,6 +3218,70 @@ html[lang="en"] .cv-profile-header > .cv-profile-photo {
 
 .cv-project-entry {
   grid-template-columns: minmax(0, 1fr);
+  scroll-margin-block-start: 100px;
+}
+
+.cv-entry.cv-project-bridge {
+  margin-block: 4px 5px;
+  padding-block: 8px;
+}
+
+.cv-project-bridge::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 20px;
+  border-inline-start: 1px solid var(--line);
+}
+
+.cv-project-bridge-body {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 16px;
+  min-width: 0;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+}
+
+.cv-project-bridge-label,
+.cv-project-bridge-links {
+  display: flex;
+  align-items: baseline;
+}
+
+.cv-project-bridge-label {
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cv-project-bridge-links {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.875rem;
+}
+
+.cv-project-bridge-links a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+}
+
+.cv-project-bridge-links a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+.cv-project-bridge-links a span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 540px) {
+  .cv-project-bridge-body { flex-direction: column; }
 }
 
 .cv-publication-entry {
