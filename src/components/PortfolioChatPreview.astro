@@ -86,7 +86,7 @@ const content = getChatPreview(Astro.props.lang as Language);
   @media(prefers-reduced-motion:reduce) { :global(.chat-loading path) { animation:none; opacity:1; } }
   :global(.chat-citations), :global(.chat-source) { display:none !important; }
   :global(.chat-message-body a) { color:inherit; text-underline-offset:3px; }
-  :global(.chat-message-question) { width:fit-content; max-width:85%; min-width:0; margin-left:auto; padding:10px 14px; border-radius:5px; background:var(--soft); }
+  :global(.chat-message-question) { width:fit-content; max-width:85%; min-width:0; margin-left:auto; padding:10px 14px; border-radius:18px 18px 0 18px; background:var(--soft); }
   @media(max-width:780px) {
     :global(.home-main:has(portfolio-chat-preview)) { padding:12px 0 110px; }
     portfolio-chat-preview { max-width:660px; padding:0 7px; }

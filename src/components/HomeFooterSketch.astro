@@ -69,8 +69,8 @@ const { walkSpeed = 1 } = Astro.props;
   .sketch-antenna-waves path:nth-child(2) { animation-delay:.35s; }
   .sketch-antenna-waves path:nth-child(3) { animation-delay:.7s; }
   @keyframes antenna-wave { 0%,85%,100% { opacity:0; } 25%,45% { opacity:1; } 65% { opacity:.4; } }
-  .sketch-chat-bubble { display:none; position:absolute; left:var(--chat-bubble-x,50%); bottom:50px; transform:translateX(-50%); width:64px; height:38px; padding-bottom:8px; color:var(--bg); align-items:center; justify-content:center; gap:5px; }
-  .sketch-chat-bubble svg { position:absolute; inset:0; width:100%; height:100%; fill:var(--muted); stroke:none; }
+  .sketch-chat-bubble { display:none; position:absolute; left:var(--chat-bubble-x,50%); bottom:50px; transform:translateX(-50%); width:64px; height:38px; padding-bottom:8px; color:var(--muted); align-items:center; justify-content:center; gap:5px; }
+  .sketch-chat-bubble svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
   .sketch-chat-bubble i { position:relative; display:block; width:3px; height:3px; border-radius:50%; background:currentColor; animation:chat-dot 1.5s ease-in-out infinite; }
   .sketch-chat-bubble i:nth-of-type(2) { animation-delay:.18s; }
   .sketch-chat-bubble i:nth-of-type(3) { animation-delay:.36s; }
