@@ -10,39 +10,35 @@ interface Props {
 const { item, lang } = Astro.props;
 const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
 ---
-<article class="cv-entry cv-military-service">
-  <div class="cv-military-body">
-    <div class="cv-military-heading">
-      <h3 class="cv-entry-title">{localize(item.role, lang)}</h3>
-      <p class="cv-entry-period cv-military-period">{localize(item.period, lang)}</p>
+<article class="cv-entry cv-project-bridge cv-military-service">
+  <div class="cv-project-bridge-body">
+    <span class="cv-project-bridge-label cv-military-label">{title}</span>
+    <div class="cv-military-details">
+      <div class="cv-military-heading">
+        <h3 class="cv-military-summary">
+          {localize(item.organization, lang)} · {localize(item.role, lang)}
+        </h3>
+        <p class="cv-entry-period cv-military-period">{localize(item.period, lang)}</p>
+      </div>
+      {(item.description ?? []).map((entry) => (
+        <p class="cv-military-description">{localize("line" in entry ? entry.line : entry, lang)}</p>
+      ))}
     </div>
-    <p class="cv-entry-meta cv-military-meta">
-      <span class="cv-entry-organization">{localize(item.organization, lang)}</span>
-      <span> · {title}</span>
-    </p>
-    {(item.description ?? []).map((entry) => (
-      <p class="cv-military-description">{localize("line" in entry ? entry.line : entry, lang)}</p>
-    ))}
   </div>
 </article>
 
 <style>
   .cv-entry.cv-military-service {
-    padding-block: 5px;
     margin-block: 12px;
   }
 
-  .cv-military-service::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 20px;
-    border-inline-start: 2px solid var(--line);
+  .cv-military-label:lang(en) {
+    font-family: "Space Grotesk", "Pretendard", system-ui, sans-serif;
   }
 
-  .cv-military-body {
-    grid-column: 2;
+  .cv-military-details {
     min-width: 0;
+    max-width: 100%;
   }
 
   .cv-military-heading {
@@ -50,29 +46,23 @@ const title = lang === "ko" ? "의무복무" : "Mandatory Military Service";
     flex-wrap: wrap;
     gap: 2px 9px;
     align-items: baseline;
-    margin: 0 0 2px;
   }
 
-  .cv-military-heading > .cv-entry-title,
+  .cv-military-summary {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
   .cv-military-heading > .cv-military-period {
     margin: 0;
+    white-space: nowrap;
   }
 
-  .cv-military-period { white-space: nowrap; }
-
-  .cv-military-body > .cv-military-meta,
-  .cv-military-body > .cv-military-description {
-    display: block;
-    white-space: normal;
-    margin: 0;
-  }
-
-  .cv-military-description:lang(en) {
-    font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
-  }
-
-  .cv-military-body > .cv-military-description {
-    margin-top: 4px;
+  .cv-military-description {
+    margin: 4px 0 0;
     color: var(--muted);
     font-size: 0.77rem;
     line-height: 1.45;
