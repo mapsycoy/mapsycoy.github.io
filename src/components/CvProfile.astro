@@ -406,7 +406,9 @@ const credentials: Credential[] = [
     max-height: max(190px, calc(100dvh - 140px));
     justify-self: center;
     object-fit: contain;
-    filter: none !important;
+    /* Use the same outline color as the CV portrait without framing the transparent inset. */
+    filter: drop-shadow(0.5px 0 0 var(--line)) drop-shadow(-0.5px 0 0 var(--line))
+      drop-shadow(0 0.5px 0 var(--line)) drop-shadow(0 -0.5px 0 var(--line)) !important;
     mix-blend-mode: normal !important;
     opacity: 1;
   }
