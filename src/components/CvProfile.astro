@@ -8,18 +8,38 @@ const awardPrompts = [
   {
     year: "2017",
     source: "https://design.kookmin.ac.kr/practical/questions/9?pn=1",
-    prompt: {
-      ko: "아령이 실내 미세먼지를 제거하는 드론으로 변하는 모습을 그리는 문제였다. 가로 도화지의 왼쪽에는 변신 과정을, 오른쪽에는 드론이 작동하는 모습을 그리되 구분선과 배경은 넣지 않는다.",
-      en: "Draw a dumbbell transforming into a drone that removes fine dust indoors. On a landscape sheet, show the transformation on the left and the drone in action on the right, with no dividing line or background.",
+    task: {
+      ko: "아령이 실내 미세먼지 제거용 드론으로 변하는 모습을 표현한다.",
+      en: "Show a dumbbell transforming into a drone designed to remove fine dust indoors.",
     },
+    conditions: [
+      { ko: "도화지를 가로로 놓고 좌우 두 영역으로 나눈다. 구분선을 긋거나 종이를 접지 않는다.", en: "Use the sheet in landscape orientation. Divide the composition into two halves without drawing a dividing line or folding the sheet." },
+      { ko: "왼쪽(A)에는 아령이 드론으로 변하는 과정을, 오른쪽(B)에는 변신을 마친 드론이 작동하는 모습을 그린다.", en: "On the left (A), show the dumbbell in the process of transforming. On the right (B), depict the transformed drone in operation." },
+      { ko: "아령의 모양과 수량에는 제한이 없다. 배경은 그리지 않는다.", en: "There are no restrictions on the shape or number of dumbbells. Leave out the background." },
+    ],
+    tools: { ko: "연필, 색연필, 파스텔", en: "Pencil, coloured pencils, and pastels" },
   },
   {
     year: "2018",
     source: "https://design.kookmin.ac.kr/practical/questions/15",
-    prompt: {
-      ko: "달을 숭배하고 물속에서 사냥하며 빛으로 소통하는 미지의 도시를 상상해, 일부가 찢기고 구겨진 그림으로 표현하는 문제였다. 갯가재, 해파리, 석영, 박쥐, 파리지옥, 네펜데스가 발상 재료로 주어졌다.",
-      en: "Imagine an unknown city where people worship the moon, hunt underwater, and communicate with light. Depict the city in a partly torn and crumpled picture, using the given references as inspiration: a mantis shrimp, a jellyfish, quartz, a bat, a Venus flytrap, and a pitcher plant.",
+    task: {
+      ko: "제시문과 발상 재료를 바탕으로 미지의 도시를 상상하고, 그 도시의 모습이 담긴 훼손된 그림을 표현한다.",
+      en: "Use the scenario and the visual references to imagine an unknown city and depict it in a damaged picture.",
     },
+    context: {
+      ko: "미지의 도시 문명을 보여 주는 그림이 발견됐다. 그림은 일부가 찢기고 구겨져 있었다. 이 도시의 주민들은 신전에서 달을 숭배하고, 땅이 아닌 물속에서 사냥해 의식주를 해결했다. 사회에는 계급이 없었고, 소가족들은 집합 주거 공간에서 살았다. 공공 교통수단과 개인 교통수단을 모두 이용했으며, 빛으로 서로 소통했다.",
+      en: "A picture bearing traces of an unknown urban civilisation was discovered, partly torn and crumpled. Its inhabitants worshipped the moon in temples and hunted underwater, rather than on land, to meet their needs for food, clothing, and shelter. They lived in an egalitarian society without social classes, with small families housed in collective dwellings. They travelled by public and private means of transport and communicated using light.",
+    },
+    references: {
+      ko: "갯가재, 해파리, 석영, 박쥐, 파리지옥, 네펜데스",
+      en: "Mantis shrimp, jellyfish, quartz, bat, Venus flytrap, and Nepenthes (pitcher plant)",
+    },
+    conditions: [
+      { ko: "도화지는 가로로 놓고, 감독자 확인란이 왼쪽 위에 오게 한다.", en: "Use the sheet in landscape orientation, with the supervisor’s verification box at the upper left." },
+      { ko: "첨부 사진을 참고해 발상 재료를 자유롭게 활용한다.", en: "Consult the photographs provided and use the visual references freely when imagining the city." },
+      { ko: "도시가 그려진 훼손된 그림 바깥에는 배경을 그리지 않는다.", en: "Do not draw any background outside the damaged picture that contains the city." },
+    ],
+    tools: { ko: "연필, 색연필, 파스텔", en: "Pencil, coloured pencils, and pastels" },
   },
 ];
 const descriptionListClass = (lines: unknown[]) =>
@@ -174,14 +194,36 @@ const credentials: Credential[] = [
     <img class="cv-award-preview-image" alt="" />
     <section class="cv-award-prompt" aria-labelledby="cv-award-prompt-label">
       <h3 id="cv-award-prompt-label" class="cv-entry-title">{lang === "ko" ? "실기 문제" : "Competition prompt"}</h3>
-      <p class="cv-entry-description" data-cv-award-description></p>
+      <div class="cv-entry-description cv-award-prompt-details" data-cv-award-description></div>
       <a class="cv-award-prompt-source" data-cv-award-source target="_blank" rel="noopener noreferrer" hreflang="ko">
         {lang === "ko" ? "국민대 원문" : "Original prompt (Korean)"} <span aria-hidden="true">↗</span>
       </a>
     </section>
   </div>
-  {awardPrompts.map(({ year, source, prompt }) => (
-    <template data-cv-award-year={year} data-source={source}>{localize(prompt, lang)}</template>
+  {awardPrompts.map(({ year, source, task, context, references, conditions, tools }) => (
+    <template data-cv-award-year={year} data-source={source}>
+      <p class="cv-award-task">{localize(task, lang)}</p>
+      {context && (
+        <div>
+          <h4>{lang === "ko" ? "제시문" : "Scenario"}</h4>
+          <p>{localize(context, lang)}</p>
+        </div>
+      )}
+      {references && (
+        <div>
+          <h4>{lang === "ko" ? "발상 재료" : "Visual references"}</h4>
+          <p>{localize(references, lang)}</p>
+        </div>
+      )}
+      <div>
+        <h4>{lang === "ko" ? "조건 및 주의사항" : "Requirements"}</h4>
+        <ul>{conditions.map((line) => <li>{localize(line, lang)}</li>)}</ul>
+      </div>
+      <div>
+        <h4>{lang === "ko" ? "표현 도구" : "Drawing materials"}</h4>
+        <p>{localize(tools, lang)}</p>
+      </div>
+    </template>
   ))}
 </dialog>
 
@@ -215,7 +257,7 @@ const credentials: Credential[] = [
         title.textContent = link.title;
         image.alt = link.title;
         image.src = link.href;
-        description.textContent = prompt.content.textContent?.trim() ?? "";
+        description.replaceChildren(prompt.content.cloneNode(true));
         sourceLink.href = source;
         dialog.showModal();
         dialog.scrollTop = 0;
@@ -363,6 +405,32 @@ const credentials: Credential[] = [
     margin: 0 0 8px;
     font-size: 0.95rem;
     line-height: 1.4;
+  }
+
+  .cv-award-prompt-details {
+    display: grid;
+    gap: 12px;
+  }
+
+  .cv-award-prompt-details h4 {
+    margin: 0 0 3px;
+    font-size: inherit;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .cv-award-prompt-details .cv-award-task {
+    color: var(--text);
+  }
+
+  .cv-award-prompt-details ul {
+    margin: 0;
+    padding-inline-start: 1.1em;
+    list-style: disc;
+  }
+
+  .cv-award-prompt-details li + li {
+    margin-top: 3px;
   }
 
   .cv-award-prompt p {
